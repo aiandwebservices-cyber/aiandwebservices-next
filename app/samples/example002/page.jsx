@@ -6,6 +6,7 @@ import ChatWidget from '@/components/ChatWidget';
 const EM = '#10B981';
 const DARK = '#0F1923';
 const LIGHT = '#E8F0F7';
+const EM_BTN = '#047857';
 
 const LISTINGS = [
   { badge: 'Featured', addr: '2847 Palmetto Bay Drive', city: 'Coral Gables, FL', beds: 5, baths: 4, sqft: '4,820', price: '$3,200,000', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=85&auto=format,compress' },
@@ -14,7 +15,7 @@ const LISTINGS = [
 ];
 
 const SERVICES = [
-  { icon: '🏡', title: 'Buyer Representation', desc: 'From pre-approval to closing day — precision negotiation to get you the right home at the right price.' },
+  { icon: '🏡', title: 'Buyer Representation', desc: 'From pre-approval to closing day, precision negotiation to get you the right home at the right price.' },
   { icon: '📈', title: 'Seller Strategy', desc: 'Professional staging, photography, targeted marketing, and aggressive negotiation on your behalf.' },
   { icon: '🏢', title: 'Investment Properties', desc: 'Cap rate analysis, rental projections, and off-market access for portfolio growth.' },
   { icon: '🌴', title: 'Luxury Waterfront', desc: 'Specialists in South Florida waterfront estates, private docks, and intracoastal properties.' },
@@ -104,17 +105,17 @@ export default function AriaRealty() {
         ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:${DARK}}::-webkit-scrollbar-thumb{background:${EM}66}
         ::selection{background:${EM}33}
 
-        .ar-nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;transition:background .5s,border-color .5s}
+        .ar-nav{background-image:linear-gradient(to bottom,rgba(15,25,35,.85),rgba(15,25,35,.4));position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;transition:background .5s,border-color .5s}
         .ar-nav.scrolled{background:rgba(15,25,35,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(16,185,129,.15)}
         .ar-logo{font-family:'Playfair Display',serif;font-size:1.35rem;color:${LIGHT};text-decoration:none;letter-spacing:.02em}
         .ar-logo em{color:${EM};font-style:italic}
         .ar-links{display:flex;gap:2.5rem;list-style:none}
-        .ar-links a{font-size:.75rem;font-weight:500;letter-spacing:.06em;color:${LIGHT}77;text-decoration:none;transition:color .25s}
+        .ar-links a{font-size:.75rem;font-weight:500;letter-spacing:.06em;color:${LIGHT}cc;text-decoration:none;transition:color .25s}
         .ar-links a:hover{color:${EM}}
-        .ar-cta{background:${EM};color:#fff;border:none;padding:.65rem 1.6rem;font-size:.75rem;font-weight:600;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:all .25s;border-radius:2px;display:inline-block}
-        .ar-cta:hover{background:#0ea472}
+        .ar-cta{background:${EM_BTN};color:#fff;border:none;padding:.65rem 1.6rem;font-size:.75rem;font-weight:600;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:all .25s;border-radius:2px;display:inline-block}
+        .ar-cta:hover{background:#065f46}
         .ar-cta-out{background:transparent;color:${EM};border:1px solid ${EM};padding:.75rem 2rem;font-size:.8rem;font-weight:500;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:all .25s;border-radius:2px;display:inline-block}
-        .ar-cta-out:hover{background:${EM};color:#fff}
+        .ar-cta-out:hover{background:${EM_BTN};color:#fff}
 
         /* HERO - cinematic full-bleed */
         .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:flex-start}
@@ -132,7 +133,7 @@ export default function AriaRealty() {
         .hero-h1-right{font-family:'Playfair Display',serif;font-size:clamp(3rem,6.5vw,7rem);font-weight:700;font-style:italic;color:${EM};white-space:nowrap;line-height:1.05;text-align:right;transition:opacity 1.2s .3s,transform 1.2s .3s cubic-bezier(.16,1,.3,1)}
         .hero-h1-right.hidden{opacity:0;transform:translateY(40px)}
         .hero-h1.hidden{opacity:0;transform:translateY(40px)}
-        .hero-p{font-size:.875rem;line-height:1.85;color:${LIGHT}77;max-width:380px;margin-bottom:0;transition:opacity 1s .6s,transform 1s .6s cubic-bezier(.16,1,.3,1)}
+        .hero-p{font-size:.875rem;line-height:1.85;color:${LIGHT}88;max-width:380px;margin-bottom:0;transition:opacity 1s .6s,transform 1s .6s cubic-bezier(.16,1,.3,1)}
         .hero-p.hidden{opacity:0;transform:translateY(20px)}
         .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;transition:opacity 1s .85s,transform 1s .85s cubic-bezier(.16,1,.3,1)}
         .hero-btns.hidden{opacity:0;transform:translateY(20px)}
@@ -141,7 +142,7 @@ export default function AriaRealty() {
         .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05)}
         .stat-cell{background:rgba(15,25,35,.97);padding:3rem 2rem;text-align:center}
         .stat-val{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:${EM};line-height:1}
-        .stat-lbl{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:${LIGHT}44;margin-top:.6rem}
+        .stat-lbl{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:${LIGHT}88;margin-top:.6rem}
 
         /* LISTINGS */
         .section{padding:8rem 3rem;max-width:1200px;margin:0 auto}
@@ -156,13 +157,13 @@ export default function AriaRealty() {
         .listing-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden}
         .listing-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
         .listing-card:hover .listing-img-wrap img{transform:scale(1.08)}
-        .listing-badge{position:absolute;top:.85rem;left:.85rem;background:${EM};color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .65rem;border-radius:2px}
+        .listing-badge{position:absolute;top:.85rem;left:.85rem;background:${EM_BTN};color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .65rem;border-radius:2px}
         .listing-badge.sold{background:#4B5563}
         .listing-info{padding:1.5rem}
         .listing-price{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:${LIGHT};margin-bottom:.4rem}
         .listing-addr{font-size:.875rem;color:${LIGHT};margin-bottom:.2rem}
-        .listing-city{font-size:.75rem;color:${LIGHT}44;margin-bottom:1rem}
-        .listing-meta{display:flex;gap:1.25rem;font-size:.75rem;color:${LIGHT}66}
+        .listing-city{font-size:.75rem;color:${LIGHT}88;margin-bottom:1rem}
+        .listing-meta{display:flex;gap:1.25rem;font-size:.75rem;color:${LIGHT}88}
 
         /* SERVICES */
         .svc-bg{background:#0a1219;padding:8rem 3rem}
@@ -171,7 +172,7 @@ export default function AriaRealty() {
         .svc-card:hover{background:rgba(16,185,129,.06)}
         .svc-icon{font-size:2.25rem;margin-bottom:1.25rem}
         .svc-title{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:.75rem}
-        .svc-desc{font-size:.875rem;line-height:1.85;color:${LIGHT}66}
+        .svc-desc{font-size:.875rem;line-height:1.85;color:${LIGHT}88}
 
         /* AGENT */
         .agent-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:650px}
@@ -180,6 +181,7 @@ export default function AriaRealty() {
         .agent-img-col::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,#0a1219 100%)}
         .agent-text-col{background:#0a1219;display:flex;align-items:center;padding:6rem 5rem;position:relative}
         .agent-big{font-size:10rem;font-weight:700;color:${EM}08;line-height:1;position:absolute;bottom:2rem;right:2rem;pointer-events:none;font-family:'Playfair Display',serif}
+        .agent-big::after{content:attr(data-n)}
         .badge-pill{background:${EM}15;border:1px solid ${EM}33;color:${EM};font-size:.72rem;padding:.35rem .9rem;border-radius:99px;display:inline-block;margin-right:.4rem;margin-bottom:.4rem}
 
         /* CONTACT */
@@ -190,14 +192,14 @@ export default function AriaRealty() {
 
         /* FOOTER */
         .footer{background:#040c12;padding:2rem 3rem;border-top:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between}
-        .footer-note{font-size:.65rem;color:${LIGHT}33;letter-spacing:.06em}
+        .footer-note{font-size:.65rem;color:${LIGHT}88;letter-spacing:.06em}
         .back-link{font-size:.7rem;color:${EM};text-decoration:none;letter-spacing:.06em}
         .back-link:hover{text-decoration:underline}
 
         /* MARQUEE */
         .ticker{background:${EM}10;border-top:1px solid ${EM}22;border-bottom:1px solid ${EM}22;padding:.65rem 0;overflow:hidden;white-space:nowrap}
         .ticker-inner{display:inline-flex;animation:tick 30s linear infinite}
-        .ticker-item{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:${EM}88;padding:0 2rem}
+        .ticker-item{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:${EM}dd;padding:0 2rem}
         @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
         @media(max-width:960px){
@@ -323,8 +325,8 @@ export default function AriaRealty() {
             <Reveal><div className="eyebrow">Meet Your Agent</div></Reveal>
             <Reveal delay={.1}><h2 className="section-title">Sophia <em>Whitmore</em></h2></Reveal>
             <Reveal delay={.15}><div className="em-line" /></Reveal>
-            <Reveal delay={.2}><p style={{ fontSize: '.9rem', lineHeight: 1.85, color: `${LIGHT}77`, marginBottom: '1.25rem' }}>With 14 years navigating South Florida's luxury market, Sophia brings unmatched local knowledge, a network of off-market opportunities, and a track record that speaks for itself.</p></Reveal>
-            <Reveal delay={.25}><p style={{ fontSize: '.875rem', lineHeight: 1.85, color: `${LIGHT}55`, fontStyle: 'italic', marginBottom: '2rem' }}>"I don't just sell homes — I match families with their futures."</p></Reveal>
+            <Reveal delay={.2}><p style={{ fontSize: '.9rem', lineHeight: 1.85, color: `${LIGHT}88`, marginBottom: '1.25rem' }}>With 14 years navigating South Florida's luxury market, Sophia brings unmatched local knowledge, a network of off-market opportunities, and a track record that speaks for itself.</p></Reveal>
+            <Reveal delay={.25}><p style={{ fontSize: '.875rem', lineHeight: 1.85, color: `${LIGHT}88`, fontStyle: 'italic', marginBottom: '2rem' }}>"I don't just sell homes, I match families with their futures."</p></Reveal>
             <Reveal delay={.3}>
               <div style={{ marginBottom: '2.5rem' }}>
                 {['$183M+ Closed','Top 1% Broward','247 Transactions'].map(b => <span key={b} className="badge-pill">{b}</span>)}
@@ -332,7 +334,7 @@ export default function AriaRealty() {
             </Reveal>
             <Reveal delay={.35}><Link href="/samples/example002/book" className="ar-cta-out">Work with Sophia</Link></Reveal>
           </div>
-          <div className="agent-big">14</div>
+          <div aria-hidden className="agent-big" data-n="14" />
         </div>
       </section>
 
@@ -342,14 +344,14 @@ export default function AriaRealty() {
         <div style={{ position: 'relative', zIndex: 2 }}>
           <Reveal><div className="eyebrow">Let's Find Your Home</div></Reveal>
           <Reveal delay={.1}><h2 className="contact-title">Ready for Your<br /><em>Dream Home?</em></h2></Reveal>
-          <Reveal delay={.2}><p style={{ fontSize: '.9rem', color: `${LIGHT}66`, maxWidth: 460, margin: '1.25rem auto 3rem', lineHeight: 1.85 }}>Book a free 30-minute consultation and we'll map out a custom strategy — whether you're buying, selling, or investing.</p></Reveal>
+          <Reveal delay={.2}><p style={{ fontSize: '.9rem', color: `${LIGHT}88`, maxWidth: 460, margin: '1.25rem auto 3rem', lineHeight: 1.85 }}>Book a free 30-minute consultation and we'll map out a custom strategy, whether you're buying, selling, or investing.</p></Reveal>
           <Reveal delay={.3}>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
               <a href="tel:+15559876543" className="ar-cta" style={{ padding: '1rem 2.5rem', fontSize: '.9rem' }}>📞 (555) 987-6543</a>
               <a href="mailto:sophia@ariarealty.com" className="ar-cta-out" style={{ padding: '1rem 2.5rem', fontSize: '.9rem' }}>✉️ Email Sophia</a>
               <Link href="/samples/example002/book" className="ar-cta-out" style={{ padding: '1rem 2.5rem', fontSize: '.9rem' }}>📅 Book Online</Link>
             </div>
-            <div style={{ width: '100%', textAlign: 'center', fontSize: '.78rem', color: `${LIGHT}44`, letterSpacing: '.08em', display: 'block' }}>
+            <div style={{ width: '100%', textAlign: 'center', fontSize: '.78rem', color: `${LIGHT}88`, letterSpacing: '.08em', display: 'block' }}>
               <span style={{ color: EM, marginRight: '.4rem' }}>✓</span> Guaranteed response within 2 hours · 7 days a week
             </div>
           </Reveal>
@@ -370,7 +372,7 @@ export default function AriaRealty() {
         quickReplies={['Browse listings', 'Book a consultation', 'Sell my home']}
         autoReplies={{
           'Browse listings': "We have waterfront homes from $1.8M in Miami Beach, Coral Gables, and Brickell. Any area or budget in mind?",
-          'Book a consultation': "Our agents are available 7 days a week. Call (555) 987-6543 or I can schedule a callback — what works for you?",
+          'Book a consultation': "Our agents are available 7 days a week. Call (555) 987-6543 or I can schedule a callback, what works for you?",
           'Sell my home': "We average 97% of asking price and 21 days on market. Want a free home valuation? Takes 2 minutes.",
         }}
       />

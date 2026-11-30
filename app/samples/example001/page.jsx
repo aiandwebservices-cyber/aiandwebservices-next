@@ -103,12 +103,12 @@ export default function EmberOak() {
         ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:${GOLD}88}
         ::selection{background:${GOLD}33}
 
-        .eo-nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3rem;transition:background .5s,backdrop-filter .5s}
+        .eo-nav{background-image:linear-gradient(to bottom,rgba(13,13,13,.85),rgba(13,13,13,.4));position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3rem;transition:background .5s,backdrop-filter .5s}
         .eo-nav.scrolled{background:rgba(13,13,13,.97);backdrop-filter:blur(16px);border-bottom:1px solid ${GOLD}22}
         .eo-logo{font-size:1.4rem;font-weight:300;letter-spacing:.2em;text-decoration:none;color:${CREAM}}
         .eo-logo em{color:${GOLD};font-style:italic}
         .eo-links{display:flex;gap:2.5rem;list-style:none}
-        .eo-links a{font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:${CREAM}88;text-decoration:none;transition:color .3s}
+        .eo-links a{font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:${CREAM}cc;text-decoration:none;transition:color .3s}
         .eo-links a:hover{color:${GOLD}}
         .btn-gold{font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:.7rem 1.75rem;border:1px solid ${GOLD};color:${GOLD};background:transparent;cursor:pointer;text-decoration:none;transition:all .35s;display:inline-block}
         .btn-gold:hover,.btn-solid:hover{background:transparent;color:${GOLD};border-color:${GOLD}}
@@ -142,7 +142,7 @@ export default function EmberOak() {
         /* MARQUEE */
         .marquee-wrap{overflow:hidden;border-top:1px solid ${GOLD}22;border-bottom:1px solid ${GOLD}22;padding:.75rem 0;background:rgba(201,168,76,.04)}
         .marquee-inner{display:flex;white-space:nowrap;animation:marquee 28s linear infinite}
-        .marquee-item{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:${GOLD}88;padding:0 2.5rem}
+        .marquee-item{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:${GOLD}cc;padding:0 2.5rem}
         .marquee-dot{color:${GOLD};margin-right:2.5rem}
         @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -152,16 +152,17 @@ export default function EmberOak() {
         .about-img-col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.9)}
         .about-text-col{display:flex;align-items:center;padding:6rem 5rem;background:#0a0a0a}
         .about-big-num{font-size:8rem;font-weight:300;color:${GOLD}11;line-height:1;position:absolute;top:2rem;right:3rem;pointer-events:none}
+        .about-big-num::after{content:attr(data-n)}
 
         /* MENU */
         .tab-strip{display:flex;border-bottom:1px solid ${GOLD}22;margin-bottom:3rem;gap:0}
-        .tab{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.85rem 2rem;border:none;background:transparent;color:${CREAM}55;cursor:pointer;transition:all .3s;position:relative}
+        .tab{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.85rem 2rem;border:none;background:transparent;color:${CREAM}88;cursor:pointer;transition:all .3s;position:relative}
         .tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:${GOLD};transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
         .tab.active{color:${GOLD}}.tab.active::after{transform:scaleX(1)}
         .menu-item{display:flex;align-items:baseline;justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid ${CREAM}08;gap:1.5rem;transition:background .25s}
         .menu-item:hover{background:${GOLD}05}
         .menu-name{font-size:1.3rem;font-weight:400}
-        .menu-desc{font-family:'Montserrat',sans-serif;font-size:.72rem;color:${CREAM}55;margin-top:.35rem;line-height:1.6}
+        .menu-desc{font-family:'Montserrat',sans-serif;font-size:.72rem;color:${CREAM}88;margin-top:.35rem;line-height:1.6}
         .menu-price{font-family:'Montserrat',sans-serif;font-size:1rem;color:${GOLD};white-space:nowrap;font-weight:300}
         .menu-dots{flex:1;border-bottom:1px dashed ${CREAM}18;margin-bottom:.35rem;min-width:20px}
 
@@ -176,16 +177,16 @@ export default function EmberOak() {
         .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:${GOLD}18}
         .stat-cell{background:${DARK};padding:4rem 2.5rem;text-align:center}
         .stat-num{font-size:4.5rem;font-weight:300;color:${GOLD};line-height:1;letter-spacing:-.02em}
-        .stat-label{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:${CREAM}44;margin-top:.6rem}
+        .stat-label{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:${CREAM}88;margin-top:.6rem}
 
         /* TESTIMONIALS */
         .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
-        .testi-card{padding:2.5rem;border:1px solid ${CREAM}0a;position:relative;transition:border-color .4s}
+        .testi-card{background:#080808;padding:2.5rem;border:1px solid ${CREAM}0a;position:relative;transition:border-color .4s}
         .testi-card:hover{border-color:${GOLD}44}
         .testi-quote-mark{font-size:5rem;color:${GOLD}22;line-height:.8;font-family:Georgia;position:absolute;top:1.5rem;left:2rem}
         .testi-text{font-style:italic;font-size:1.05rem;line-height:1.75;color:${CREAM}cc;margin-bottom:1.75rem}
         .testi-name{font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:${GOLD}}
-        .testi-role{font-family:'Montserrat',sans-serif;font-size:.65rem;color:${CREAM}33;margin-top:.3rem}
+        .testi-role{font-family:'Montserrat',sans-serif;font-size:.65rem;color:${CREAM}88;margin-top:.3rem}
 
         /* RESERVATION */
         .reserve-band{background:linear-gradient(135deg,#120d04 0%,#0d0d0d 40%,#04100a 100%);padding:9rem 3rem;text-align:center;position:relative;overflow:hidden}
@@ -194,13 +195,13 @@ export default function EmberOak() {
         .reserve-title em{font-style:italic;color:${GOLD}}
         .hours-row{display:flex;justify-content:center;gap:4rem;margin:3rem 0;flex-wrap:wrap}
         .hours-item{text-align:center}
-        .hours-day{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:${CREAM}44;margin-bottom:.5rem}
+        .hours-day{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:${CREAM}88;margin-bottom:.5rem}
         .hours-time{font-size:1.15rem;font-weight:300}
         .ctas-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 
         /* FOOTER */
         .footer{padding:2.5rem 3rem;border-top:1px solid ${CREAM}08;display:flex;align-items:center;justify-content:space-between;background:#070707}
-        .footer-note{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.08em;color:${CREAM}33}
+        .footer-note{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.08em;color:${CREAM}88}
         .back-link{font-family:'Montserrat',sans-serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:${GOLD};text-decoration:none}
         .back-link:hover{text-decoration:underline}
 
@@ -219,6 +220,7 @@ export default function EmberOak() {
           .stats-row{grid-template-columns:1fr}
           .testi-grid{grid-template-columns:1fr}
           .hours-row{gap:2rem}
+          .tab-strip{overflow-x:auto}.tab{flex:none;padding:.85rem 1.25rem}
           .footer{flex-direction:column;gap:1rem;text-align:center}
         }
       `}</style>
@@ -266,7 +268,7 @@ export default function EmberOak() {
         <Reveal><div className="eyebrow">Our Philosophy</div></Reveal>
         <Reveal delay={.1}><div className="gold-line gold-line-center" /></Reveal>
         <Reveal delay={.15}><h2 style={{ fontSize: 'clamp(1.9rem,3.5vw,3rem)', fontWeight: 300, lineHeight: 1.25, marginBottom: '1.5rem' }}>Every dish tells the story of<br /><em style={{ color: GOLD }}>fire, season, and craft.</em></h2></Reveal>
-        <Reveal delay={.2}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}77` }}>We source within 200 miles, change our menu with the seasons, and believe the table is the most sacred space in any home — or restaurant.</p></Reveal>
+        <Reveal delay={.2}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}88` }}>We source within 200 miles, change our menu with the seasons, and believe the table is the most sacred space in any home, or restaurant.</p></Reveal>
       </div>
 
       <div style={{ maxWidth: 1100, margin: '5rem auto', padding: '0 3rem' }}>
@@ -337,11 +339,11 @@ export default function EmberOak() {
             <Reveal><div className="eyebrow">The Chef</div></Reveal>
             <Reveal delay={.1}><h2 className="section-title">Marcus <em>Laurent</em></h2></Reveal>
             <Reveal delay={.15}><div className="gold-line" /></Reveal>
-            <Reveal delay={.2}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}77`, marginBottom: '1.25rem' }}>Trained at Le Cordon Bleu Paris and seasoned in Michelin-starred kitchens from Lyon to New York, Chef Laurent brings Old World precision to South Florida's vibrant ingredient story.</p></Reveal>
-            <Reveal delay={.25}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}55`, fontStyle: 'italic', marginBottom: '2.5rem' }}>"I don't cook food. I translate the land, the farmer, and the season into something you'll remember for years."</p></Reveal>
+            <Reveal delay={.2}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}88`, marginBottom: '1.25rem' }}>Trained at Le Cordon Bleu Paris and seasoned in Michelin-starred kitchens from Lyon to New York, Chef Laurent brings Old World precision to South Florida's vibrant ingredient story.</p></Reveal>
+            <Reveal delay={.25}><p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.875rem', lineHeight: 1.9, color: `${CREAM}88`, fontStyle: 'italic', marginBottom: '2.5rem' }}>"I don't cook food. I translate the land, the farmer, and the season into something you'll remember for years."</p></Reveal>
             <Reveal delay={.3}><a href="#reserve" className="btn-gold">Book the Chef's Table</a></Reveal>
           </div>
-          <div className="about-big-num">12</div>
+          <div aria-hidden className="about-big-num" data-n="12" />
         </div>
       </section>
 
@@ -405,7 +407,7 @@ export default function EmberOak() {
         autoReplies={{
           'Reserve a table': "We'd love to have you! Call us at (555) 123-4567 or book online. Tables go fast on weekends!",
           "Tonight's menu": "Chef's specials tonight include Wagyu Tenderloin and Truffle Risotto. Want the full menu or to reserve a table?",
-          'Private events': "We host private dinners for 10–80 guests. I'll connect you with our events team — what date do you have in mind?",
+          'Private events': "We host private dinners for 10–80 guests. I'll connect you with our events team, what date do you have in mind?",
         }}
       />
     </div>

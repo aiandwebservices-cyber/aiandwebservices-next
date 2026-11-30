@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { fillForWhiteText } from '@/lib/contrast';
 
 export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assistant', greeting = "Hi! How can I help you today?", quickReplies = ['Learn more', 'Get a quote', 'Contact us'], autoReplies = {} }) {
   const [open, setOpen]       = useState(false);
@@ -9,6 +10,7 @@ export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assista
   const [input, setInput]     = useState('');
   const [isPreview, setIsPreview] = useState(false);
   const endRef                = useRef(null);
+  const fill = fillForWhiteText(accent); // surfaces that carry white text
 
   // Auto-open the full chat at 3.5s — skip the plain bubble
   useEffect(() => {
@@ -79,16 +81,16 @@ export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assista
           animation: 'cwSlideIn .35s cubic-bezier(.16,1,.3,1)',
         }}>
           {/* Header */}
-          <div style={{ background: accent, padding: headerPad, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ background: fill, padding: headerPad, display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{ width: avatarSz, height: avatarSz, borderRadius: '50%', background: 'rgba(255,255,255,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: avatarFont }}>🤖</div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: nameFnt, fontWeight: 700, color: '#fff' }}>{agentName}</div>
-              <div style={{ fontSize: statusFnt, color: 'rgba(255,255,255,.75)', display: 'flex', alignItems: 'center', gap: 3 }}>
+              <div style={{ fontSize: statusFnt, color: '#fff', display: 'flex', alignItems: 'center', gap: 3 }}>
                 <span style={{ width: dotSz, height: dotSz, borderRadius: '50%', background: '#4ade80', display: 'inline-block' }} />
                 Online · Replies instantly
               </div>
             </div>
-            <button onClick={() => setOpen(false)} style={{ background: 'rgba(255,255,255,.2)', border: 'none', borderRadius: '50%', width: closeSz, height: closeSz, cursor: 'pointer', color: '#fff', fontSize: nameFnt, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+            <button onClick={() => setOpen(false)} aria-label="Close chat" style={{ background: 'rgba(255,255,255,.2)', border: 'none', borderRadius: '50%', width: closeSz, height: closeSz, cursor: 'pointer', color: '#fff', fontSize: nameFnt, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
           </div>
 
           {/* Messages */}
@@ -97,8 +99,8 @@ export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assista
               <div key={i} style={{ display: 'flex', justifyContent: m.from === 'user' ? 'flex-end' : 'flex-start' }}>
                 <div style={{
                   maxWidth: '82%', padding: msgPad, borderRadius: m.from === 'user' ? '10px 10px 3px 10px' : '10px 10px 10px 3px',
-                  background: m.from === 'user' ? accent : lighter,
-                  color: m.from === 'user' ? '#fff' : 'rgba(255,255,255,.85)',
+                  background: m.from === 'user' ? fill : lighter,
+                  color: m.from === 'user' ? '#fff' : '#fff',
                   fontSize: msgFnt, lineHeight: 1.5, fontWeight: 400,
                 }}>
                   {m.text}
@@ -143,6 +145,7 @@ export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assista
             />
             <button
               onClick={handleSend}
+              aria-label="Send message"
               style={{ width: sendSz, height: sendSz, borderRadius: '50%', background: accent, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
             >
               <svg width={sendIcon} height={sendIcon} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -154,6 +157,7 @@ export default function ChatWidget({ accent = '#2AA5A0', agentName = 'AI Assista
       {/* Toggle button */}
       <button
         onClick={() => setOpen(o => !o)}
+        aria-label={open ? 'Close chat' : 'Open chat'}
         style={{
           width: toggleSz, height: toggleSz, borderRadius: '50%',
           background: `linear-gradient(135deg, ${accent}, ${accent}cc)`,

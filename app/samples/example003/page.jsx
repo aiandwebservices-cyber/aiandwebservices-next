@@ -24,7 +24,7 @@ const BARBERS = [
 ];
 
 const REVIEWS = [
-  { name: 'Carlos M.', text: 'Marcus gave me the cleanest fade I\'ve ever had. Been coming every two weeks for a year — won\'t go anywhere else.' },
+  { name: 'Carlos M.', text: 'Marcus gave me the cleanest fade I\'ve ever had. Been coming every two weeks for a year, won\'t go anywhere else.' },
   { name: 'DeShawn T.', text: 'The hot towel shave is next level. You walk in looking decent, you walk out looking like you have your life together.' },
   { name: 'Ryan K.', text: 'Easy booking, no wait, Diego nailed my beard sculpt exactly how I described it. This is my shop now.' },
 ];
@@ -109,12 +109,12 @@ export default function BladeRoom() {
         ::selection{background:${GOLD}33}
 
         /* NAV */
-        .br-nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;transition:background .5s,border-color .5s}
+        .br-nav{background-image:linear-gradient(to bottom,rgba(12,12,12,.85),rgba(12,12,12,.4));position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;transition:background .5s,border-color .5s}
         .br-nav.scrolled{background:rgba(12,12,12,.97);backdrop-filter:blur(12px);border-bottom:1px solid ${GOLD}22}
         .br-logo{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.12em;color:${OFF};text-decoration:none}
         .br-logo span{color:${GOLD}}
         .br-links{display:flex;gap:2.5rem;list-style:none}
-        .br-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:${OFF}77;text-decoration:none;transition:color .25s}
+        .br-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:${OFF}cc;text-decoration:none;transition:color .25s}
         .br-links a:hover{color:${GOLD}}
         .btn-book{font-family:'Barlow',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.65rem 1.75rem;background:${GOLD};color:${BLACK};border:none;cursor:pointer;text-decoration:none;transition:background .25s;display:inline-block}
         .btn-book:hover{background:#e8ba55}
@@ -135,7 +135,7 @@ export default function BladeRoom() {
         .hero-h1 .line{display:block;transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity 1.3s cubic-bezier(.16,1,.3,1)}
         .hero-h1 .line.hidden{transform:translateY(80px);opacity:0}
         .hero-h1 .gold{color:${GOLD}}
-        .hero-sub{font-size:1rem;font-weight:300;color:${OFF}77;max-width:440px;line-height:1.75;margin:0 auto 2.5rem;transition:opacity 1.1s .5s,transform 1.1s .5s cubic-bezier(.16,1,.3,1)}
+        .hero-sub{font-size:1rem;font-weight:300;color:${OFF}88;max-width:440px;line-height:1.75;margin:0 auto 2.5rem;transition:opacity 1.1s .5s,transform 1.1s .5s cubic-bezier(.16,1,.3,1)}
         .hero-sub.hidden{opacity:0;transform:translateY(20px)}
         .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:0 auto;transition:opacity 1.1s .75s,transform 1.1s .75s cubic-bezier(.16,1,.3,1)}
         .hero-btns.hidden{opacity:0;transform:translateY(20px)}
@@ -148,7 +148,7 @@ export default function BladeRoom() {
         .hero-gallery-badge{position:absolute;top:7px;left:7px;background:rgba(12,12,12,.82);backdrop-filter:blur(8px);border:1px solid ${GOLD}30;border-radius:5px;padding:4px 8px;text-align:center}
         .hero-gallery-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
         .hero-gallery-sm{width:100%;height:115px;object-fit:cover;border-radius:5px;display:block;filter:brightness(.85)}
-        .hero-gallery-label{font-size:.55rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:${GOLD}77;text-align:center;padding-top:2px}
+        .hero-gallery-label{font-size:.55rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:${GOLD}bb;text-align:center;padding-top:2px}
 
         @media(max-width:900px){
           .hero{display:flex;flex-direction:column;justify-content:flex-end}
@@ -159,7 +159,7 @@ export default function BladeRoom() {
         /* TICKER */
         .ticker{overflow:hidden;border-top:1px solid ${GOLD}22;border-bottom:1px solid ${GOLD}22;padding:.7rem 0;background:${GOLD}08}
         .ticker-inner{display:inline-flex;animation:tick 25s linear infinite}
-        .ticker-item{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.2em;color:${GOLD}88;padding:0 2.5rem;white-space:nowrap}
+        .ticker-item{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.2em;color:${GOLD}bb;padding:0 2.5rem;white-space:nowrap}
         @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
         /* SERVICES */
@@ -175,11 +175,11 @@ export default function BladeRoom() {
         .svc-name{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.06em;margin-bottom:.35rem}
         .svc-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
         .svc-price{font-size:1.4rem;font-weight:700;color:${GOLD}}
-        .svc-dur{font-size:.7rem;color:${OFF}44;letter-spacing:.08em;text-transform:uppercase}
-        .svc-desc{font-size:.83rem;color:${OFF}66;line-height:1.65;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .45s ease,opacity .45s ease,margin-top .45s ease}
+        .svc-dur{font-size:.7rem;color:${OFF}88;letter-spacing:.08em;text-transform:uppercase}
+        .svc-desc{font-size:.83rem;color:${OFF}88;line-height:1.65;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .45s ease,opacity .45s ease,margin-top .45s ease}
         .svc-card.open .svc-desc{max-height:80px;opacity:1;margin-top:.85rem}
-        .svc-hint{font-size:.65rem;color:${GOLD}55;letter-spacing:.08em;text-transform:uppercase;margin-top:.65rem;transition:color .25s}
-        .svc-card:hover .svc-hint{color:${GOLD}99}
+        .svc-hint{font-size:.65rem;color:${GOLD}bb;letter-spacing:.08em;text-transform:uppercase;margin-top:.65rem;transition:color .25s}
+        .svc-card:hover .svc-hint{color:${GOLD}}
 
         /* PHOTO GRID */
         .photo-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:290px 290px;gap:4px;max-width:1200px;margin:0 auto;padding:0 3rem 8rem}
@@ -187,7 +187,7 @@ export default function BladeRoom() {
         .ph img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) grayscale(15%);transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s}
         .ph:hover img{transform:scale(1.07);filter:brightness(.95) grayscale(0%)}
         .ph-tall{grid-row:span 2}
-        .ph-caption{position:absolute;bottom:0;left:0;right:0;padding:.75rem 1rem;background:linear-gradient(to top,rgba(12,12,12,.85) 0%,transparent 100%);font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${GOLD}99;opacity:0;transition:opacity .4s}
+        .ph-caption{position:absolute;bottom:0;left:0;right:0;padding:.75rem 1rem;background:linear-gradient(to top,rgba(12,12,12,.85) 0%,transparent 100%);font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${GOLD}bb;opacity:0;transition:opacity .4s}
         .ph:hover .ph-caption{opacity:1}
 
         /* TEAM */
@@ -200,7 +200,7 @@ export default function BladeRoom() {
         .barber-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,${GRAY} 0%,transparent 100%)}
         .barber-name{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.08em}
         .barber-title{font-size:.7rem;color:${GOLD};letter-spacing:.1em;text-transform:uppercase;margin:.25rem 0 .35rem}
-        .barber-spec{font-size:.78rem;color:${OFF}55}
+        .barber-spec{font-size:.78rem;color:${OFF}88}
 
         /* REVIEWS */
         .reviews-wrap{background:${BLACK};padding:8rem 3rem}
@@ -219,16 +219,16 @@ export default function BladeRoom() {
         .book-title .gold{color:${GOLD}}
         .hours-list{list-style:none;margin-bottom:3rem}
         .hours-item{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid rgba(240,234,224,.07);max-width:340px}
-        .hours-day{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${OFF}55}
+        .hours-day{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${OFF}88}
         .hours-time{font-size:.9rem;font-weight:500;color:${OFF}}
-        .address-line{font-size:.8rem;color:${OFF}44;letter-spacing:.06em;margin-top:1.75rem}
-        .address-line span{color:${GOLD}88}
+        .address-line{font-size:.8rem;color:${OFF}88;letter-spacing:.06em;margin-top:1.75rem}
+        .address-line span{color:${GOLD}bb}
 
         /* FOOTER */
         .footer{background:#070707;padding:2rem 3rem;border-top:1px solid ${GOLD}12;display:flex;align-items:center;justify-content:space-between}
-        .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.12em;color:${OFF}33}
-        .footer-logo span{color:${GOLD}55}
-        .footer-note{font-size:.65rem;color:${OFF}33;letter-spacing:.08em;text-transform:uppercase}
+        .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.12em;color:${OFF}88}
+        .footer-logo span{color:${GOLD}bb}
+        .footer-note{font-size:.65rem;color:${OFF}88;letter-spacing:.08em;text-transform:uppercase}
         .back-link{font-size:.68rem;color:${GOLD};text-decoration:none;letter-spacing:.1em;text-transform:uppercase}
         .back-link:hover{text-decoration:underline}
 
@@ -311,7 +311,7 @@ export default function BladeRoom() {
         <Reveal><div className="eyebrow">What We Do</div></Reveal>
         <Reveal delay={.1}><div className="big-title">Services &amp;<br /><span className="gold">Pricing</span></div></Reveal>
         <Reveal delay={.15}><div className="gold-bar" /></Reveal>
-        <Reveal delay={.2}><p style={{ fontSize: '.875rem', color: `${OFF}55`, maxWidth: 420, lineHeight: 1.8, fontWeight: 300, marginBottom: 0 }}>Click any service for full details. All cuts include hot towel neck treatment and blow-dry styling.</p></Reveal>
+        <Reveal delay={.2}><p style={{ fontSize: '.875rem', color: `${OFF}88`, maxWidth: 420, lineHeight: 1.8, fontWeight: 300, marginBottom: 0 }}>Click any service for full details. All cuts include hot towel neck treatment and blow-dry styling.</p></Reveal>
         <div className="svc-grid">
           {SERVICES.map((s, i) => (
             <Reveal key={s.name} delay={i * .07}>
@@ -445,7 +445,7 @@ export default function BladeRoom() {
         greeting="Hey! Want to book a cut? Next slot is today at 3pm with Marcus 💈"
         quickReplies={['Book a cut', 'See services & pricing', 'Walk-ins today?']}
         autoReplies={{
-          'Book a cut': "Easy — call (555) 456-7890 or book online. Marcus, Diego, and Jordan all have slots this week. Any preference?",
+          'Book a cut': "Easy: call (555) 456-7890 or book online. Marcus, Diego, and Jordan all have slots this week. Any preference?",
           'See services & pricing': "Classic Cut $45 · Skin Fade $55 · Cut & Beard $75 · Hot Lather Shave $50 · The Works $110. All cuts include hot towel finish!",
           'Walk-ins today?': "Yes! We accept walk-ins Mon–Fri 9am–8pm, Sat 8am–7pm, Sun 10am–5pm. Usually 15–30 min wait on weekdays.",
         }}

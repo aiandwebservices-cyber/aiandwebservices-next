@@ -17,7 +17,7 @@ export default function Footer() {
 
         {/* Column 2 — Services */}
         <div className="footer-col">
-          <h4 className="footer-heading">Services</h4>
+          <h2 className="footer-heading">Services</h2>
           <nav className="footer-links">
             <Link href="/services/presence">Presence</Link>
             <Link href="/services/growth">Growth</Link>
@@ -30,9 +30,9 @@ export default function Footer() {
 
         {/* Column 3 — Resources */}
         <div className="footer-col">
-          <h4 className="footer-heading">Resources</h4>
+          <h2 className="footer-heading">Resources</h2>
           <nav className="footer-links">
-            <a href="https://blog.aiandwebservices.com" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true" style={{fontSize:'0.75em',opacity:0.6}}>↗</span></a>
+            <a href="https://blog.aiandwebservices.com" target="_blank" rel="noopener noreferrer">Blog <span aria-hidden="true" style={{fontSize:'0.75em'}}>↗</span></a>
             <Link href="/intro">Free 30-Min Intro Call</Link>
             <Link href="/checklist">AI Readiness Checklist</Link>
             <a href="#faq" onClick={() => window.go && window.go(5)}>FAQ</a>
@@ -41,7 +41,7 @@ export default function Footer() {
 
         {/* Column 4 — Contact */}
         <div className="footer-col">
-          <h4 className="footer-heading">Contact</h4>
+          <h2 className="footer-heading">Contact</h2>
           <div className="footer-contact">
             <div className="footer-contact-item">
               <a href={`mailto:${CONTACT_EMAIL}`} className="footer-contact-link">

@@ -51,6 +51,8 @@ export default function CalInlineEmbed() {
   return (
     <div
       id="cal-inline-embed"
+      tabIndex={0}
+      aria-label="Booking calendar"
       style={{ width: '100%', height: '730px', overflow: 'scroll' }}
     />
   );

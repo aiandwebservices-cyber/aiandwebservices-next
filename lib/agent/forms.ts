@@ -19,7 +19,7 @@ function readCookie(req: Request): string | null {
 function formHtml(message = ''): string {
   const options = CONTACT_SERVICE_OPTIONS.map((option) => `<option>${escapeHtml(option)}</option>`).join('');
   const err = message ? `<p role="alert">${escapeHtml(message)}</p>` : '';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Contact</title></head><body>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Plain HTML contact form for AIandWEBservices. Send David Pulis an inquiry without JavaScript."><title>Contact | AIandWEBservices</title></head><body>
 <main>
 <h1>Contact AIandWEBservices</h1>
 ${err}
@@ -37,7 +37,7 @@ ${err}
 }
 
 function confirmHtml(): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Confirm inquiry</title></head><body>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Confirm inquiry</title></head><body>
 <main>
 <h1>Confirm your inquiry</h1>
 <p>David reviews inquiries within 6 hours.</p>
@@ -63,7 +63,7 @@ export function getContactConfirm(): Response {
 
 export function getContactThanks(ref: string): Response {
   const safe = escapeHtml(ref.slice(0, 40));
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Inquiry received</title></head><body><main><h1>Inquiry received</h1><p>Reference ${safe}. David reviews it within 6 hours.</p></main></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inquiry received</title></head><body><main><h1>Inquiry received</h1><p>Reference ${safe}. David reviews it within 6 hours.</p></main></body></html>`;
   return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 

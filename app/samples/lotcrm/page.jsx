@@ -28,8 +28,8 @@ const THEMES = {
     '--c-rule':    '#1F1F2A',
     '--c-rule2':   '#2A2A38',
     '--c-ink':     '#F2F2EC',
-    '--c-inkDim':  'rgba(242,242,236,0.55)',
-    '--c-inkLow':  'rgba(242,242,236,0.32)',
+    '--c-inkDim':  'rgba(242,242,236,0.75)',
+    '--c-inkLow':  'rgba(242,242,236,0.56)',
     '--c-cyan':    '#5BE3FF',
     '--c-shadow':  '0 0 0 transparent',
     '--c-glass':   'rgba(8,8,10,0.78)',
@@ -41,8 +41,8 @@ const THEMES = {
     '--c-rule':    '#E5E5E5',
     '--c-rule2':   '#D0D0D0',
     '--c-ink':     '#1A1A1A',
-    '--c-inkDim':  'rgba(26,26,26,0.65)',
-    '--c-inkLow':  'rgba(26,26,26,0.40)',
+    '--c-inkDim':  'rgba(26,26,26,0.78)',
+    '--c-inkLow':  'rgba(26,26,26,0.68)',
     '--c-cyan':    '#0077A5',
     '--c-shadow':  '0 1px 3px rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.06)',
     '--c-glass':   'rgba(255,255,255,0.85)',
@@ -55,7 +55,7 @@ const I18N = {
     title1:  'Premium',
     title2:  'pre-owned',
     body:    'Luxury for less. No games. No hidden fees.',
-    body2:   'Hand-picked inventory, full mechanical certification, financing engineered for everyone — even the credit-rebuilding crowd.',
+    body2:   'Hand-picked inventory, full mechanical certification, financing engineered for everyone, even the credit-rebuilding crowd.',
     cta1:    'Browse Fleet',
     cta2:    'Get Pre-Approved →',
   },
@@ -215,7 +215,7 @@ function SideRail({ active, onJump, theme, onThemeToggle, lang, onLangToggle, sa
             <span style={{
               position: 'absolute', top: -6, right: -6,
               minWidth: 18, height: 18, padding: '0 4px',
-              background: C.red, color: '#FFF',
+              background: C.redDeep, color: '#FFF',
               borderRadius: 9, fontSize: 10, fontWeight: 700,
               display: 'grid', placeItems: 'center',
               border: `2px solid ${C.bg}`,
@@ -279,7 +279,7 @@ function Ticker() {
   return (
     <div style={{
       position: 'fixed', top: 0, left: 96, right: 0,
-      height: 28, background: C.red, color: C.ink,
+      height: 28, background: C.redDeep, color: C.ink,
       borderBottom: `1px solid ${C.redDeep}`,
       overflow: 'hidden', zIndex: 35,
       display: 'flex', alignItems: 'center',
@@ -407,7 +407,7 @@ function Hero({ onCTA, lang = 'en' }) {
             opacity: 0, animation: 'fadeIn 700ms 780ms forwards',
           }}>
             <a href="#fleet" onClick={(e)=>{e.preventDefault();onCTA('fleet');}} style={{
-              padding: '18px 28px', background: C.red, color: C.ink,
+              padding: '18px 28px', background: C.redDeep, color: C.ink,
               fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14,
               letterSpacing: 2, textTransform: 'uppercase', textDecoration: 'none',
               clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)',
@@ -415,7 +415,7 @@ function Hero({ onCTA, lang = 'en' }) {
               transition: 'background 180ms, color 180ms',
             }}
             onMouseEnter={e => e.currentTarget.style.background = C.gold}
-            onMouseLeave={e => e.currentTarget.style.background = C.red}
+            onMouseLeave={e => e.currentTarget.style.background = C.redDeep}
             >{t.cta1}</a>
             <a href="#finance" onClick={(e)=>{e.preventDefault();onCTA('finance');}} style={{
               padding: '18px 28px 18px 14px', background: 'transparent',
@@ -582,7 +582,7 @@ function Fleet({ priceMode, setPriceMode, onView, onBuildDeal, saved, onToggleSa
               padding: 16, borderRight: `1px solid ${C.rule}`,
             }}>
               <div style={{ fontFamily: FONT_MONO, fontSize: 8, letterSpacing: 2, color: C.inkLow, marginBottom: 6 }}>{d.lab}</div>
-              <select style={{
+              <select aria-label={d.lab} style={{
                 width: '100%', appearance: 'none',
                 background: 'transparent', border: 'none',
                 color: C.ink, fontSize: 13, fontFamily: FONT_DISPLAY, fontWeight: 600,
@@ -591,7 +591,7 @@ function Fleet({ priceMode, setPriceMode, onView, onBuildDeal, saved, onToggleSa
             </div>
           ))}
           <button style={{
-            background: C.red, color: C.ink, border: 'none',
+            background: C.redDeep, color: C.ink, border: 'none',
             padding: '0 32px', cursor: 'pointer',
             fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 13,
             letterSpacing: 2, textTransform: 'uppercase',
@@ -870,7 +870,7 @@ function FleetCard({ v, feature, span, priceMode, onView, onBuildDeal, isSaved, 
         {/* price/payment */}
         <div style={{
           marginTop: 'auto',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
+          display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'flex-end',
           paddingTop: 10, borderTop: `1px dashed ${C.rule2}`,
         }}>
           {priceMode === 'payment' ? (
@@ -899,7 +899,7 @@ function FleetCard({ v, feature, span, priceMode, onView, onBuildDeal, isSaved, 
               whiteSpace: 'nowrap',
             }}>★ BUILD DEAL</button>
             <button onClick={(e) => { stop(e); onView(v); }} style={{
-              background: C.red, color: '#FFFFFF',
+              background: C.redDeep, color: '#FFFFFF',
               fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 11,
               letterSpacing: 1.5, textTransform: 'uppercase',
               padding: '8px 12px', border: 'none', cursor: 'pointer',
@@ -1105,7 +1105,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
             {/* corner badge */}
             <div style={{
               position: 'absolute', top: 12, left: 12,
-              background: C.red, color: '#FFF',
+              background: C.redDeep, color: '#FFF',
               fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 1.5, fontWeight: 700,
               padding: '4px 8px',
             }}>● LIVE WALKAROUND</div>
@@ -1291,7 +1291,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
                   fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 1.5, color: C.inkDim,
                   marginBottom: 8,
                 }}>CREDIT BAND</div>
-                <select value={credit} onChange={e => setCredit(e.target.value)} style={{
+                <select aria-label="Credit band" value={credit} onChange={e => setCredit(e.target.value)} style={{
                   width: '100%', appearance: 'none',
                   background: C.panel, border: `1px solid ${C.rule2}`,
                   color: C.ink, fontFamily: FONT_BODY, fontSize: 13, padding: '12px 14px',
@@ -1392,7 +1392,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
               </div>
               <button style={{
                 width: '100%', padding: '16px 20px',
-                background: C.red, color: C.ink, border: 'none', cursor: 'pointer',
+                background: C.redDeep, color: C.ink, border: 'none', cursor: 'pointer',
                 fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14,
                 letterSpacing: 2, textTransform: 'uppercase',
               }}>Send Me My E-Price ▸</button>
@@ -1431,7 +1431,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 2, color: C.inkLow, marginBottom: 6 }}>DATE</div>
-                    <input type="date" style={{
+                    <input type="date" aria-label="Appointment date" style={{
                       width: '100%', background: C.panel, border: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_BODY, fontSize: 13, padding: '12px 14px',
                       colorScheme: 'dark',
@@ -1439,7 +1439,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
                   </div>
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 2, color: C.inkLow, marginBottom: 6 }}>TIME SLOT</div>
-                    <select style={{
+                    <select aria-label="Time slot" style={{
                       width: '100%', appearance: 'none',
                       background: C.panel, border: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_BODY, fontSize: 13, padding: '12px 14px',
@@ -1564,7 +1564,7 @@ function DetailDrawer({ v, onClose, onBuildDeal, onReserve, isReserved }) {
                   }}>Scan to view this vehicle on your phone.</div>
                   <div style={{
                     fontFamily: FONT_BODY, fontSize: 12, color: C.inkDim, lineHeight: 1.5,
-                  }}>Print this QR for your lot windshield sticker — physical-to-digital bridge.</div>
+                  }}>Print this QR for your lot windshield sticker. It bridges physical and digital.</div>
                 </div>
               </div>
             </div>
@@ -1653,7 +1653,7 @@ function TradeIn() {
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 15,
             lineHeight: 1.55, margin: 0, marginBottom: 24,
           }}>
-            Drop your VIN — or pick year/make/model — and we'll bounce it against three live wholesale auctions in 60 seconds.
+            Drop your VIN, or pick year/make/model, and we'll bounce it against three live wholesale auctions in 60 seconds.
             Bring it in for the precise number.
           </p>
 
@@ -1700,7 +1700,7 @@ function TradeIn() {
                 alignItems: 'center', marginBottom: 12,
               }}>
                 <span style={{ color: C.cyan, fontSize: 11, letterSpacing: 1.5 }}>$ {d.lab}</span>
-                <select style={{
+                <select aria-label={d.lab} style={{
                   appearance: 'none', background: 'transparent',
                   border: 'none', borderBottom: `1px dashed ${C.rule2}`,
                   color: C.ink, fontFamily: FONT_MONO, fontSize: 13, padding: '6px 4px',
@@ -1795,7 +1795,7 @@ function Finance() {
           <p style={{
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 15, lineHeight: 1.55, margin: 0,
           }}>
-            Soft credit pull. No SSN required. No impact to your score. We work with five major lenders — <strong style={{ color: C.ink }}>excellent, fair, rebuilding, all of it.</strong>
+            Soft credit pull. No SSN required. No impact to your score. We work with five major lenders: <strong style={{ color: C.ink }}>excellent, fair, rebuilding, all of it.</strong>
           </p>
         </div>
 
@@ -1821,7 +1821,7 @@ function Finance() {
                   marginBottom: 4,
                 }}>{f.lab}</div>
                 {f.t === 'select' ? (
-                  <select style={{
+                  <select aria-label={f.lab} style={{
                     width: '100%', appearance: 'none',
                     background: 'transparent', border: 'none',
                     borderBottom: `1px solid ${C.rule2}`,
@@ -1858,7 +1858,7 @@ function Finance() {
                 {[
                   ['256-BIT', 'Bank-grade end-to-end encryption'],
                   ['NO SSN', 'Quote without disclosing your SSN'],
-                  ['SOFT', 'Soft credit pull only — zero impact'],
+                  ['SOFT', 'Soft credit pull only. Zero impact'],
                   ['SECURE', 'No data resold or shared, ever'],
                 ].map(([k, v]) => (
                   <li key={k} style={{ display: 'grid', gridTemplateColumns: '70px 1fr', gap: 10, alignItems: 'baseline' }}>
@@ -1910,7 +1910,7 @@ function Charter() {
   const [ref, seen] = useInView();
   const items = [
     { n: '01', t: '150-Point Inspection',     d: 'Every vehicle passes our certified inspection before it hits the lot. No shortcuts. No exceptions.' },
-    { n: '02', t: 'No Hidden Fees — Ever',    d: 'The price you see is the price you pay. No surprise dealer fees, no nickel-and-diming at signing.' },
+    { n: '02', t: 'No Hidden Fees, Ever',    d: 'The price you see is the price you pay. No surprise dealer fees, no nickel-and-diming at signing.' },
     { n: '03', t: 'Financing from 2.9% APR',  d: 'Top-tier credit gets top-tier rates. Five lender partners, one quick application.' },
     { n: '04', t: '7-Day Money-Back',         d: 'Drive it. Live with it. If it\'s not right, return it within 7 days. No questions.' },
     { n: '05', t: 'Free CARFAX Report',       d: 'Full vehicle history report on every car, free. No accidents, no surprises.' },
@@ -2068,8 +2068,8 @@ function Voices() {
   const [ref, seen] = useInView();
   const REV = [
     { name: 'Marcus J.',  car: '2023 BMW X5',           date: '2026-04-18', text: 'Found my BMW online, got pre-approved in literally 90 seconds, and drove it home the next day. Zero pressure. The CARFAX was clean and the price was already below market.' },
-    { name: 'Daniela R.', car: '2022 Mercedes GLE',     date: '2026-04-11', text: 'I was dreading the dealership experience. LOTCRM was a different planet. Sam in finance got me 4.1% APR with my 680 score — better than my credit union. They delivered to my house in Coral Gables.' },
-    { name: 'Anthony C.', car: '2024 Audi Q5',          date: '2026-04-03', text: 'Test drove three SUVs in one afternoon. No salesperson hovering. Honest answers, transparent pricing. Bought the Q5, took the trade-in offer for my Civic — all-in done in under 3 hours.' },
+    { name: 'Daniela R.', car: '2022 Mercedes GLE',     date: '2026-04-11', text: 'I was dreading the dealership experience. LOTCRM was a different planet. Sam in finance got me 4.1% APR with my 680 score, better than my credit union. They delivered to my house in Coral Gables.' },
+    { name: 'Anthony C.', car: '2024 Audi Q5',          date: '2026-04-03', text: 'Test drove three SUVs in one afternoon. No salesperson hovering. Honest answers, transparent pricing. Bought the Q5, took the trade-in offer for my Civic, all-in done in under 3 hours.' },
     { name: 'Priya S.',   car: '2023 Tesla Model Y',    date: '2026-03-28', text: 'Honestly the best used car experience I\'ve had. Inspection report was on the windshield. They even let me bring it to my own mechanic for a second look before signing.' },
     { name: 'Jorge L.',   car: '2022 Cadillac Escalade',date: '2026-03-21', text: 'Hablan español, lo cual fue clave para mi mamá. Trato profesional, sin presión, y el precio fue justo. Recomiendo LotCRM a cualquier familia latina.' },
   ];
@@ -2203,11 +2203,11 @@ function Alerts() {
             fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', lineHeight: 0.95,
             letterSpacing: '-1.2px', color: C.ink, margin: 0,
             textTransform: 'uppercase', marginBottom: 14,
-          }}>The car you want — <span style={{ color: C.gold }}>before it's listed.</span></h2>
+          }}>The car you want, <span style={{ color: C.gold }}>before it's listed.</span></h2>
           <p style={{
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 14, lineHeight: 1.55, margin: 0,
           }}>
-            Tell us your spec. We'll text you the second it lands at auction or trades in. No spam, no pressure — kill the alert anytime.
+            Tell us your spec. We'll text you the second it lands at auction or trades in. No spam, no pressure. Kill the alert anytime.
           </p>
         </div>
 
@@ -2227,7 +2227,7 @@ function Alerts() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
               <div>
                 <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>MAKE</div>
-                <select style={{
+                <select aria-label="Make" style={{
                   width: '100%', appearance: 'none',
                   background: 'transparent', border: 'none',
                   borderBottom: `1px solid ${C.rule2}`,
@@ -2244,7 +2244,7 @@ function Alerts() {
               </div>
               <div>
                 <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>BUDGET</div>
-                <select style={{
+                <select aria-label="Budget" style={{
                   width: '100%', appearance: 'none',
                   background: 'transparent', border: 'none',
                   borderBottom: `1px solid ${C.rule2}`,
@@ -2279,7 +2279,7 @@ function Notebook() {
     {
       d: '2026-04-22', tag: 'BUYER TIPS', mins: 4,
       t: '5 things to check before buying a used car',
-      ex: 'A no-nonsense list — what to inspect, what to ignore, and the one document you should always demand.',
+      ex: 'A no-nonsense list of what to inspect, what to ignore, and the one document you should always demand.',
       img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85&auto=format,compress',
     },
     {
@@ -2396,7 +2396,7 @@ function Contact() {
   let driveMsg = null, driveTone = C.cyan;
   if (driveZipValid) {
     if (/^33\d{3}$/.test(driveZip)) { driveMsg = "You're about 15-25 minutes away."; driveTone = C.gold; }
-    else if (/^34\d{3}$/.test(driveZip)) { driveMsg = 'About 45 minutes — worth the drive!'; driveTone = C.gold; }
+    else if (/^34\d{3}$/.test(driveZip)) { driveMsg = 'About 45 minutes. Worth the drive!'; driveTone = C.gold; }
     else if (/^3[0-2]\d{3}$/.test(driveZip)) { driveMsg = 'We deliver statewide! Schedule delivery in any vehicle drawer.'; driveTone = C.cyan; }
     else { driveMsg = 'We ship nationwide! Call for a quote.'; driveTone = C.red; }
   }
@@ -2573,7 +2573,7 @@ function Contact() {
               ))}
               <button style={{
                 marginTop: 8, padding: 16,
-                background: C.red, color: C.ink, border: 'none', cursor: 'pointer',
+                background: C.redDeep, color: C.ink, border: 'none', cursor: 'pointer',
                 fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14, letterSpacing: 2,
                 textTransform: 'uppercase',
               }}>▸ TRANSMIT</button>
@@ -2665,7 +2665,7 @@ function Footer() {
         fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 1.5, color: C.inkLow,
       }}>
         <div>© {new Date().getFullYear()} LOTCRM AUTO GROUP · ALL RIGHTS RESERVED</div>
-        <div style={{ display: 'flex', gap: 18 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
           {['PRIVACY POLICY', 'TERMS', 'ACCESSIBILITY', 'SITEMAP'].map(l => (
             <a key={l} href="#" style={{ color: C.inkLow, textDecoration: 'none' }}>{l}</a>
           ))}
@@ -2682,7 +2682,7 @@ function Footer() {
         <a href="https://aiandwebservices.com" target="_blank" rel="noreferrer" style={{
           color: C.gold, textDecoration: 'none', fontWeight: 700,
         }}>AIANDWEBSERVICES</a>
-        {' '}— MIAMI'S #1 AUTO DEALER WEBSITE BUILDER
+        {' '}| MIAMI'S #1 AUTO DEALER WEBSITE BUILDER
       </div>
     </footer>
   );
@@ -2770,7 +2770,7 @@ function BeatPriceBadge({ onClick }) {
   return (
     <button onClick={onClick} className="beat-badge" style={{
       position: 'fixed', right: 0, bottom: 220, zIndex: 36,
-      background: C.red, color: '#FFFFFF',
+      background: C.redDeep, color: '#FFFFFF',
       border: `2px solid ${C.gold}`, borderRight: 'none', cursor: 'pointer',
       padding: '14px 18px', textAlign: 'left', maxWidth: 220,
       fontFamily: FONT_DISPLAY, fontWeight: 700,
@@ -2780,12 +2780,12 @@ function BeatPriceBadge({ onClick }) {
     onMouseEnter={e => e.currentTarget.style.transform = 'translateX(-4px)'}
     onMouseLeave={e => e.currentTarget.style.transform = 'translateX(0)'}
     >
-      <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.gold, marginBottom: 4 }}>
+      <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.ink, marginBottom: 4 }}>
         ★ PRICE-MATCH
       </div>
       <div style={{ fontSize: 14, lineHeight: 1.2, letterSpacing: -0.3, textTransform: 'uppercase' }}>
         Found it cheaper?<br />
-        <span style={{ color: C.gold }}>We beat by $500.</span>
+        <span style={{ color: C.ink }}>We beat by $500.</span>
       </div>
     </button>
   );
@@ -2853,7 +2853,7 @@ function BeatPriceModal({ onClose }) {
               marginTop: 16, padding: '12px 16px',
               background: `${C.gold}15`, border: `1px dashed ${C.gold}`,
               fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 1, color: C.gold, fontWeight: 700, lineHeight: 1.6,
-            }}>★ We beat competitors by $500 — or your first oil change is free.</div>
+            }}>★ We beat competitors by $500, or your first oil change is free.</div>
           </div>
         ) : (
           <div style={{ padding: 24, display: 'grid', gap: 14 }}>
@@ -2902,10 +2902,10 @@ function AIChatWidget({ open, onToggle }) {
   const reply = (text) => {
     const lower = text.toLowerCase();
     if (lower.includes('suv') && (lower.includes('40') || lower.includes('under'))) {
-      return "Yes! We have 3 SUVs under $40K — the 2021 Lexus RX at $31,995, the 2023 Tesla Model Y at $36,500, and the 2022 Mercedes GLE on sale at $38,750. Want to schedule a test drive?";
+      return "Yes! We have 3 SUVs under $40K: the 2021 Lexus RX at $31,995, the 2023 Tesla Model Y at $36,500, and the 2022 Mercedes GLE on sale at $38,750. Want to schedule a test drive?";
     }
     if (lower.includes('rate') || lower.includes('financ') || lower.includes('credit')) {
-      return "Pre-approval is 60 seconds, soft pull only — no impact to your score. APRs start at 2.9% for top-tier credit, and we work with all credit situations down to rebuilding. Want me to start your application?";
+      return "Pre-approval is 60 seconds, soft pull only. No impact to your score. APRs start at 2.9% for top-tier credit, and we work with all credit situations down to rebuilding. Want me to start your application?";
     }
     if (lower.includes('test drive') || lower.includes('schedule') || lower.includes('appointment')) {
       return "Easy. Pick a slot Monday–Saturday 9–8 or Sunday 10–6. The car will be detailed and ready when you arrive. Which vehicle, and what time works?";
@@ -2971,7 +2971,7 @@ function AIChatWidget({ open, onToggle }) {
           }}>
             <div style={{
               width: 32, height: 32,
-              background: C.red,
+              background: C.redDeep,
               clipPath: 'polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%)',
               display: 'grid', placeItems: 'center',
               color: '#FFF', fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 16,
@@ -3167,7 +3167,7 @@ function CompareModal({ onClose, initialIds = [] }) {
                 background: `url('${v.img}') center/cover`,
                 border: `1px solid ${C.rule}`,
               }} />
-              <select value={v.id} onChange={e => setSlot(i, e.target.value)} style={{
+              <select aria-label={`Compare slot ${i + 1}`} value={v.id} onChange={e => setSlot(i, e.target.value)} style={{
                 appearance: 'none', background: C.panel, border: `1px solid ${C.rule2}`,
                 color: C.ink, fontFamily: FONT_MONO, fontSize: 11, padding: '8px 10px',
                 cursor: 'pointer', letterSpacing: 0.5,
@@ -3247,7 +3247,7 @@ function CompareModal({ onClose, initialIds = [] }) {
         }}>
           <div style={{
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 13,
-          }}>Can't decide? Test-drive both — schedule both back-to-back in 30 minutes.</div>
+          }}>Can't decide? Test-drive both. Schedule both back-to-back in 30 minutes.</div>
           <button style={{
             padding: '14px 24px', background: C.gold, color: '#08080A',
             border: 'none', cursor: 'pointer',
@@ -3415,7 +3415,7 @@ function DealWizard({ vehicle, onClose }) {
   const ADDONS = [
     { key: 'extWarranty', name: 'Extended Warranty',     price: 1200, mo: 22, desc: 'Bumper-to-bumper coverage up to 100,000 miles.' },
     { key: 'paint',       name: 'Paint Protection Film', price: 599,  mo: 11, desc: 'Invisible shield against chips, scratches, and UV damage.' },
-    { key: 'tint',        name: 'Window Tint',           price: 299,  mo: 5,  desc: 'Premium ceramic — blocks 99% UV, keeps interior cool.' },
+    { key: 'tint',        name: 'Window Tint',           price: 299,  mo: 5,  desc: 'Premium ceramic, blocks 99% UV, keeps interior cool.' },
     { key: 'gap',         name: 'GAP Insurance',         price: 495,  mo: 9,  desc: 'Covers the gap between your loan balance and vehicle value.' },
   ];
   const selectedAddons = ADDONS.filter(a => addons[a.key]);
@@ -3599,7 +3599,7 @@ function DealWizard({ vehicle, onClose }) {
                   ].map(([lab, val, setter, opts]) => (
                     <div key={lab}>
                       <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>{lab}</div>
-                      <select value={val} onChange={e => setter(e.target.value)} style={{
+                      <select aria-label={lab} value={val} onChange={e => setter(e.target.value)} style={{
                         width: '100%', appearance: 'none', background: 'transparent', border: 'none',
                         borderBottom: `1px solid ${C.rule2}`,
                         color: C.ink, fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 600,
@@ -3739,7 +3739,7 @@ function DealWizard({ vehicle, onClose }) {
                   letterSpacing: -0.3, textTransform: 'uppercase',
                 }}>Protect your investment.</div>
                 <p style={{ fontFamily: FONT_BODY, color: C.inkDim, fontSize: 13, marginTop: 8, marginBottom: 0, lineHeight: 1.55 }}>
-                  Optional add-ons — keep what you want, skip what you don't. Your monthly recalculates instantly.
+                  Optional add-ons: keep what you want, skip what you don't. Your monthly recalculates instantly.
                 </p>
               </div>
 
@@ -4190,7 +4190,7 @@ function WhyPreOwned() {
             }}>$9,500<span style={{ fontSize: '0.5em' }}>+</span></div>
             <div style={{
               fontFamily: FONT_BODY, fontSize: 13, color: C.inkDim, lineHeight: 1.5,
-            }}>Average savings vs. buying new — money you keep, invest, or use for upgrades, gas, insurance.</div>
+            }}>Average savings vs. buying new: money you keep, invest, or use for upgrades, gas, insurance.</div>
             <div style={{
               marginTop: 16, fontFamily: FONT_MONO, fontSize: 11, letterSpacing: 1.5, color: C.gold, fontWeight: 700,
             }}>★ Smart buyers choose pre-owned.</div>
@@ -4318,7 +4318,7 @@ function ServiceSchedule() {
           <p style={{
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 15, lineHeight: 1.55, margin: 0,
           }}>
-            Keep your vehicle running like new. Factory-trained technicians. Competitive pricing. We service all makes — yours doesn't have to come from us.
+            Keep your vehicle running like new. Factory-trained technicians. Competitive pricing. We service all makes. Yours doesn't have to come from us.
           </p>
         </div>
 
@@ -4375,7 +4375,7 @@ function ServiceSchedule() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14, marginBottom: 14 }} className="srv-row3">
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>VEHICLE YEAR</div>
-                    <select style={{
+                    <select aria-label="Vehicle year" style={{
                       width: '100%', appearance: 'none', background: 'transparent',
                       border: 'none', borderBottom: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15,
@@ -4388,7 +4388,7 @@ function ServiceSchedule() {
                   </div>
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>MAKE</div>
-                    <select style={{
+                    <select aria-label="Make" style={{
                       width: '100%', appearance: 'none', background: 'transparent',
                       border: 'none', borderBottom: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15,
@@ -4413,7 +4413,7 @@ function ServiceSchedule() {
                 {/* service type */}
                 <div style={{ marginBottom: 14 }}>
                   <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>SERVICE TYPE</div>
-                  <select required style={{
+                  <select aria-label="Service type" required style={{
                     width: '100%', appearance: 'none', background: 'transparent',
                     border: 'none', borderBottom: `1px solid ${C.rule2}`,
                     color: C.ink, fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15,
@@ -4431,7 +4431,7 @@ function ServiceSchedule() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>PREFERRED DATE</div>
-                    <input type="date" required style={{
+                    <input type="date" aria-label="Preferred date" required style={{
                       width: '100%', background: 'transparent', border: 'none',
                       borderBottom: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_MONO, fontSize: 14,
@@ -4440,7 +4440,7 @@ function ServiceSchedule() {
                   </div>
                   <div>
                     <div style={{ fontFamily: FONT_MONO, fontSize: 9, letterSpacing: 2, color: C.inkLow, marginBottom: 4 }}>PREFERRED TIME</div>
-                    <select required style={{
+                    <select aria-label="Preferred time" required style={{
                       width: '100%', appearance: 'none', background: 'transparent',
                       border: 'none', borderBottom: `1px solid ${C.rule2}`,
                       color: C.ink, fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15,
@@ -4539,7 +4539,7 @@ function Warranty() {
       title: '90 Days · 3,000 mi',
       sub: 'Powertrain coverage on every vehicle',
       bullets: ['Engine', 'Transmission', 'Drive Axle'],
-      foot: 'Included with every purchase — no extra cost',
+      foot: 'Included with every purchase. No extra cost',
       featured: false,
     },
     {
@@ -4587,7 +4587,7 @@ function Warranty() {
           <p style={{
             fontFamily: FONT_BODY, color: C.inkDim, fontSize: 15, lineHeight: 1.55, margin: 0,
           }}>
-            Every vehicle ships with powertrain coverage. Want more peace of mind? Two upgrade tiers, no upsell pressure — just real protection.
+            Every vehicle ships with powertrain coverage. Want more peace of mind? Two upgrade tiers, no upsell pressure. Just real protection.
           </p>
         </div>
 
@@ -5002,7 +5002,7 @@ function AccessibilityWidget({ a11y, setA11y }) {
           <div style={{
             marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.rule}`,
             fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 1, color: C.gold, lineHeight: 1.6,
-          }}>★ ADA COMPLIANT — Accessibility matters to us.</div>
+          }}>★ ADA COMPLIANT. Accessibility matters to us.</div>
         </div>
       )}
     </>
@@ -5290,7 +5290,12 @@ export default function LotCRMAutoGroup() {
           .team-grid > div { border-right: none !important; border-bottom: 1px solid ${C.rule} !important; }
           .team-grid > div:last-child { border-bottom: none !important; }
           .srv-row3 { grid-template-columns: 1fr !important; }
-          .hero-grid > div:first-child { padding: 80px 24px 40px 60px !important; }
+          .hero-grid > div:first-child { padding: 80px 20px 40px 20px !important; min-width: 0; }
+          .hero-grid h1 { font-size: clamp(2.75rem, 13vw, 3.5rem) !important; letter-spacing: -2px !important; overflow-wrap: anywhere; }
+          .page-main [style*="padding-left: 96px"], .page-main [style*="padding: 48px 48px 24px 96px"] { padding-left: 20px !important; }
+          .page-main [style*="padding-right: 48px"] { padding-right: 20px !important; }
+          .page-main [style*="grid-template-columns"]:not([style*="gap: 4px"]):not([style*="gap: 6px"]):is([style*="repeat(3"], [style*="repeat(4"], [style*="repeat(7"], [style*="repeat(12"], [style*="1fr 1fr 1fr"], [style*="fr 1.2fr"], [style*="fr 1.15fr"], [style*="1fr 2.5fr"], [style*="1.4fr"], [style*="120px 1fr 2fr"], [style*="gap: 0"][style*="1fr 1fr"], [style*="gap: 24px"][style*="1fr 1fr"]) { grid-template-columns: 1fr !important; }
+          .page-main [style*="grid-template-columns"] > * { min-width: 0; }
           .charter-row { grid-template-columns: 60px 1fr !important; gap: 16px !important; }
           .charter-row > div:nth-child(3), .charter-row > div:nth-child(4) {
             grid-column: 1 / -1; padding-left: 76px;
@@ -5298,6 +5303,11 @@ export default function LotCRMAutoGroup() {
           .process-grid { grid-template-columns: 1fr !important; }
           .footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
           .voices-grid { grid-template-columns: 1fr !important; }
+          .search-row { grid-template-columns: 1fr 1fr !important; }
+          .search-row > div:nth-child(n+5):not(:last-child) { grid-column: auto; }
+          .search-row > :last-child { grid-column: 1 / -1; }
+          .counters-grid { padding-left: 20px !important; padding-right: 20px !important; }
+          .counters-grid > div:last-child { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

@@ -7,6 +7,7 @@ const ORANGE = '#FF6B2B';
 const DARK   = '#0A0D14';
 const NAVY   = '#0D1117';
 const STEEL  = '#1A2035';
+const ORANGE_BTN = '#C2410C';
 
 const SERVICES = [
   { icon: '🏗️', title: 'New Construction',    desc: 'Ground-up residential and commercial builds. Design-build delivery from permit to handover.' },
@@ -34,7 +35,7 @@ const PROJECTS = [
 ];
 
 const REVIEWS = [
-  { name: 'Marcus T.', stars: 5, text: 'Ironclad handled our entire home build — foundation to finishing. Flawless execution, zero surprises on cost. The project manager was on site every day.' },
+  { name: 'Marcus T.', stars: 5, text: 'Ironclad handled our entire home build, foundation to finishing. Flawless execution, zero surprises on cost. The project manager was on site every day.' },
   { name: 'Sandra L.', stars: 5, text: 'They pulled every permit, handled every trade, and delivered 3 days early. I never had to chase anyone. This is how construction should work.' },
   { name: 'James O.',  stars: 5, text: 'Our commercial remodel had to be done in phases to keep us open. Ironclad nailed the schedule every single phase. Highly recommend.' },
 ];
@@ -189,7 +190,7 @@ function Counter({ target, suffix = '' }) {
 /* ── Estimate form ── */
 const PROJECT_TYPES = ['New Home Build', 'Full Renovation', 'Room Addition', 'Kitchen Remodel', 'Bathroom Remodel', 'Roofing', 'Electrical', 'Plumbing', 'HVAC', 'Concrete / Foundation', 'Commercial Build-Out', 'Storm Damage Repair', 'Other'];
 const PROPERTY_TYPES = ['Single Family Home', 'Multi-Family / Duplex', 'Condo / Townhouse', 'Commercial Building', 'Warehouse / Industrial', 'Mixed Use'];
-const TIMELINES = ['ASAP — urgent', 'Within 1 month', '1–3 months', '3–6 months', '6–12 months', 'Just planning / getting quotes'];
+const TIMELINES = ['ASAP, urgent', 'Within 1 month', '1–3 months', '3–6 months', '6–12 months', 'Just planning / getting quotes'];
 const BUDGETS = ['Under $25K', '$25K–$75K', '$75K–$150K', '$150K–$500K', '$500K–$1M', '$1M+', 'Not sure yet'];
 const HEARD = ['Google Search', 'Referral from friend/family', 'Drove past a job site', 'Social media', 'Home show / event', 'Other'];
 
@@ -210,8 +211,8 @@ function EstimateForm() {
     <div style={{ background:'rgba(255,107,43,.06)', border:`1px solid ${ORANGE}30`, borderRadius:8, padding:'3rem 2.5rem', textAlign:'center' }}>
       <div style={{ fontSize:'3rem', marginBottom:'1rem' }}>🏗️</div>
       <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontSize:'2rem', fontWeight:900, textTransform:'uppercase', color:ORANGE, letterSpacing:'.04em', marginBottom:'.5rem' }}>Request Received</div>
-      <p style={{ fontSize:'.88rem', color:'rgba(226,232,240,.55)', lineHeight:1.8 }}>We'll review your project details and get back to you within 24 hours with a no-obligation estimate.</p>
-      <div style={{ marginTop:'2rem', fontSize:'.75rem', color:'rgba(226,232,240,.3)', letterSpacing:'.08em', textTransform:'uppercase' }}>📞 Need it faster? Call (555) 123-4567</div>
+      <p style={{ fontSize:'.88rem', color:'rgba(226,232,240,.6)', lineHeight:1.8 }}>We'll review your project details and get back to you within 24 hours with a no-obligation estimate.</p>
+      <div style={{ marginTop:'2rem', fontSize:'.75rem', color:'rgba(226,232,240,.6)', letterSpacing:'.08em', textTransform:'uppercase' }}>📞 Need it faster? Call (555) 123-4567</div>
     </div>
   );
 
@@ -225,7 +226,7 @@ function EstimateForm() {
 
       {/* Step header */}
       <div style={{ padding:'1.5rem 2rem .5rem', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-        <div style={{ fontSize:'.6rem', fontWeight:700, letterSpacing:'.18em', textTransform:'uppercase', color:`${ORANGE}88` }}>Step {step} of 3</div>
+        <div style={{ fontSize:'.6rem', fontWeight:700, letterSpacing:'.18em', textTransform:'uppercase', color:`${ORANGE}cc` }}>Step {step} of 3</div>
         <div style={{ display:'flex', gap:6 }}>
           {[1,2,3].map(n => (
             <div key={n} style={{ width:24, height:4, borderRadius:2, background: n <= step ? ORANGE : 'rgba(255,255,255,.1)', transition:'background .3s' }} />
@@ -266,7 +267,7 @@ function EstimateForm() {
             </div>
           </div>
           <button type="button" onClick={() => setStep(2)} disabled={!form.name || !form.phone || !form.email || !form.address || !form.propertyType} className="ic-btn ic-btn-primary" style={{ width:'100%', justifyContent:'center', opacity: (!form.name || !form.phone || !form.email || !form.address || !form.propertyType) ? .4 : 1 }}>
-            Next — Project Details →
+            Next: Project Details →
           </button>
         </div>
       )}
@@ -278,7 +279,7 @@ function EstimateForm() {
             Project <span style={{ color:ORANGE }}>details</span>
           </div>
           <div style={{ marginBottom:'1.25rem' }}>
-            <label style={labelStyle}>Type of Work * <span style={{ color:'rgba(226,232,240,.3)', fontWeight:400, textTransform:'none', letterSpacing:0 }}>(select all that apply)</span></label>
+            <label style={labelStyle}>Type of Work * <span style={{ color:'rgba(226,232,240,.6)', fontWeight:400, textTransform:'none', letterSpacing:0 }}>(select all that apply)</span></label>
             <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginTop:'.25rem' }}>
               {PROJECT_TYPES.map(t => {
                 const active = form.projectType.includes(t);
@@ -298,7 +299,7 @@ function EstimateForm() {
           </div>
           <div style={{ marginBottom:'1.25rem' }}>
             <label style={labelStyle}>Describe the scope of work</label>
-            <textarea rows={3} style={{ ...inputStyle, resize:'vertical', lineHeight:1.6 }} placeholder="E.g. Full kitchen gut and remodel — new cabinets, counters, plumbing rough-in, electrical panel upgrade, tile throughout..." value={form.description} onChange={e => set('description', e.target.value)} onFocus={e => e.target.style.borderColor=ORANGE} onBlur={e => e.target.style.borderColor='rgba(255,107,43,.2)'} />
+            <textarea rows={3} style={{ ...inputStyle, resize:'vertical', lineHeight:1.6 }} placeholder="E.g. Full kitchen gut and remodel, new cabinets, counters, plumbing rough-in, electrical panel upgrade, tile throughout..." value={form.description} onChange={e => set('description', e.target.value)} onFocus={e => e.target.style.borderColor=ORANGE} onBlur={e => e.target.style.borderColor='rgba(255,107,43,.2)'} />
           </div>
           <div style={{ marginBottom:'1.25rem' }}>
             <label style={labelStyle}>Permits & Plans</label>
@@ -311,7 +312,7 @@ function EstimateForm() {
           <div style={{ marginBottom:'1.25rem' }}>
             <label style={labelStyle}>Is the property currently occupied?</label>
             <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
-              {['Yes — occupied', 'No — vacant', 'Partially occupied', 'Commercial / open for business'].map(o => (
+              {['Yes, occupied', 'No, vacant', 'Partially occupied', 'Commercial / open for business'].map(o => (
                 <button key={o} type="button" onClick={() => set('existing', o)} style={chipStyle(form.existing === o)}>{o}</button>
               ))}
             </div>
@@ -319,7 +320,7 @@ function EstimateForm() {
           <div style={{ display:'flex', gap:'1rem' }}>
             <button type="button" onClick={() => setStep(1)} style={{ ...chipStyle(false), padding:'.75rem 1.5rem', flex:'0 0 auto' }}>← Back</button>
             <button type="button" onClick={() => setStep(3)} disabled={form.projectType.length === 0} className="ic-btn ic-btn-primary" style={{ flex:1, justifyContent:'center', opacity: form.projectType.length === 0 ? .4 : 1 }}>
-              Next — Timeline & Budget →
+              Next: Timeline & Budget →
             </button>
           </div>
         </div>
@@ -350,7 +351,7 @@ function EstimateForm() {
           <div style={{ marginBottom:'1.25rem' }}>
             <label style={labelStyle}>Are you considering financing?</label>
             <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
-              {['Yes — interested in options', 'No — paying cash / own funds', 'Already pre-approved', 'Not sure yet'].map(o => (
+              {['Yes, interested in options', 'No, paying cash / own funds', 'Already pre-approved', 'Not sure yet'].map(o => (
                 <button key={o} type="button" onClick={() => set('financing', o)} style={chipStyle(form.financing === o)}>{o}</button>
               ))}
             </div>
@@ -358,19 +359,19 @@ function EstimateForm() {
           <div style={{ marginBottom:'1.25rem' }}>
             <label style={labelStyle}>Have you gotten other quotes?</label>
             <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
-              {['No — you are my first call', 'Yes — 1 or 2 others', 'Yes — comparing multiple bids', 'Had a quote, looking for better'].map(o => (
+              {['No, you are my first call', 'Yes, 1 or 2 others', 'Yes, comparing multiple bids', 'Had a quote, looking for better'].map(o => (
                 <button key={o} type="button" onClick={() => set('heard', o)} style={chipStyle(form.heard === o)}>{o}</button>
               ))}
             </div>
           </div>
           <div style={{ marginBottom:'1rem', padding:'1rem', background:'rgba(255,107,43,.05)', border:'1px solid rgba(255,107,43,.12)', borderRadius:4 }}>
-            <div style={{ fontSize:'.65rem', fontWeight:700, letterSpacing:'.12em', textTransform:'uppercase', color:`${ORANGE}88`, marginBottom:'.5rem' }}>Your Request Summary</div>
+            <div style={{ fontSize:'.65rem', fontWeight:700, letterSpacing:'.12em', textTransform:'uppercase', color:`${ORANGE}cc`, marginBottom:'.5rem' }}>Your Request Summary</div>
             <div style={{ fontSize:'.8rem', color:'rgba(226,232,240,.6)', lineHeight:1.9 }}>
-              <div><span style={{ color:'rgba(226,232,240,.4)', minWidth:90, display:'inline-block' }}>Name</span> <span style={{ color:'#e2e8f0' }}>{form.name}</span></div>
-              <div><span style={{ color:'rgba(226,232,240,.4)', minWidth:90, display:'inline-block' }}>Property</span> {form.propertyType} · {form.address}</div>
-              <div><span style={{ color:'rgba(226,232,240,.4)', minWidth:90, display:'inline-block' }}>Work</span> {form.projectType.join(', ') || '—'}</div>
-              <div><span style={{ color:'rgba(226,232,240,.4)', minWidth:90, display:'inline-block' }}>Timeline</span> {form.timeline || '—'}</div>
-              <div><span style={{ color:'rgba(226,232,240,.4)', minWidth:90, display:'inline-block' }}>Budget</span> {form.budget || '—'}</div>
+              <div><span style={{ color:'rgba(226,232,240,.6)', minWidth:90, display:'inline-block' }}>Name</span> <span style={{ color:'#e2e8f0' }}>{form.name}</span></div>
+              <div><span style={{ color:'rgba(226,232,240,.6)', minWidth:90, display:'inline-block' }}>Property</span> {form.propertyType} · {form.address}</div>
+              <div><span style={{ color:'rgba(226,232,240,.6)', minWidth:90, display:'inline-block' }}>Work</span> {form.projectType.join(', ') || 'n/a'}</div>
+              <div><span style={{ color:'rgba(226,232,240,.6)', minWidth:90, display:'inline-block' }}>Timeline</span> {form.timeline || 'n/a'}</div>
+              <div><span style={{ color:'rgba(226,232,240,.6)', minWidth:90, display:'inline-block' }}>Budget</span> {form.budget || 'n/a'}</div>
             </div>
           </div>
           <div style={{ display:'flex', gap:'1rem' }}>
@@ -419,15 +420,15 @@ export default function IroncladConstruction() {
         ::selection{background:${ORANGE}33}
 
         /* NAV */
-        .ic-nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;transition:all .4s}
+        .ic-nav{background-image:linear-gradient(to bottom,rgba(10,13,20,.85),rgba(10,13,20,.4));position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;transition:all .4s}
         .ic-nav.scrolled{background:rgba(10,13,20,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,107,43,.15);box-shadow:0 4px 32px rgba(0,0,0,.4)}
         .ic-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.6rem}
         .ic-logo-mark{width:32px;height:32px;background:${ORANGE};clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .ic-links{display:flex;gap:2rem;list-style:none}
-        .ic-links a{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(226,232,240,.5);text-decoration:none;transition:color .2s}
+        .ic-links a{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(226,232,240,.8);text-decoration:none;transition:color .2s}
         .ic-links a:hover{color:${ORANGE}}
-        .ic-cta{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.5rem;background:${ORANGE};color:#fff;border:none;cursor:pointer;text-decoration:none;transition:all .2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
-        .ic-cta:hover{background:#ff8450;transform:translateY(-1px)}
+        .ic-cta{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.5rem;background:${ORANGE_BTN};color:#fff;border:none;cursor:pointer;text-decoration:none;transition:all .2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+        .ic-cta:hover{background:#9A3412;transform:translateY(-1px)}
 
         /* HERO */
         .ic-hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;overflow:hidden;background:${DARK}}
@@ -442,15 +443,15 @@ export default function IroncladConstruction() {
         .ic-h1 .line{display:block;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s cubic-bezier(.16,1,.3,1)}
         .ic-h1 .line.hide{transform:translateY(60px);opacity:0}
         .ic-h1 .orange{color:${ORANGE}}
-        .ic-hero-sub{font-size:1rem;font-weight:400;color:rgba(226,232,240,.55);max-width:500px;line-height:1.75;margin-bottom:2.25rem;transition:opacity .9s .55s,transform .9s .55s cubic-bezier(.16,1,.3,1)}
+        .ic-hero-sub{font-size:1rem;font-weight:400;color:rgba(226,232,240,.6);max-width:500px;line-height:1.75;margin-bottom:2.25rem;transition:opacity .9s .55s,transform .9s .55s cubic-bezier(.16,1,.3,1)}
         .ic-hero-sub.hide{opacity:0;transform:translateY(16px)}
         .ic-hero-btns{display:flex;gap:1rem;flex-wrap:wrap;transition:opacity .9s .75s,transform .9s .75s cubic-bezier(.16,1,.3,1)}
         .ic-hero-btns.hide{opacity:0;transform:translateY(16px)}
 
         /* TICKER */
-        .ic-ticker{overflow:hidden;background:${ORANGE};padding:.6rem 0}
+        .ic-ticker{overflow:hidden;background:${ORANGE_BTN};padding:.6rem 0}
         .ic-ticker-inner{display:inline-flex;animation:icTick 22s linear infinite}
-        .ic-ticker-item{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0 2rem;white-space:nowrap}
+        .ic-ticker-item{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:0 2rem;white-space:nowrap}
         @keyframes icTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
         /* STATS BAR */
@@ -458,7 +459,7 @@ export default function IroncladConstruction() {
         .ic-stat{padding:2.5rem 2rem;text-align:center;border-right:1px solid rgba(255,255,255,.05)}
         .ic-stat:last-child{border-right:none}
         .ic-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:${ORANGE};line-height:1;margin-bottom:.35rem}
-        .ic-stat-label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(226,232,240,.4)}
+        .ic-stat-label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(226,232,240,.6)}
 
         /* SECTIONS */
         .ic-section{padding:6rem 3rem;max-width:1280px;margin:0 auto}
@@ -473,7 +474,7 @@ export default function IroncladConstruction() {
         .ic-svc-card:hover{background:${STEEL};border-left-color:${ORANGE}}
         .ic-svc-icon{font-size:2rem;margin-bottom:1rem;display:block}
         .ic-svc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;color:#fff}
-        .ic-svc-desc{font-size:.8rem;color:rgba(226,232,240,.45);line-height:1.7}
+        .ic-svc-desc{font-size:.8rem;color:rgba(226,232,240,.6);line-height:1.7}
 
         /* PROJECTS */
         .ic-projects{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:320px 320px;gap:4px;margin-top:3rem}
@@ -483,15 +484,16 @@ export default function IroncladConstruction() {
         .ic-proj-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(10,13,20,.95) 0%,transparent 100%)}
         .ic-proj-tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${ORANGE};background:${ORANGE}18;border:1px solid ${ORANGE}40;padding:.2rem .7rem;border-radius:2px;margin-bottom:.5rem}
         .ic-proj-title{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;line-height:1.1}
-        .ic-proj-sub{font-size:.72rem;color:rgba(226,232,240,.5);margin-top:.25rem}
+        .ic-proj-sub{font-size:.72rem;color:rgba(226,232,240,.6);margin-top:.25rem}
 
         /* PROCESS */
         .ic-process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:${STEEL};margin-top:3rem}
         .ic-step{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.05);position:relative}
         .ic-step:last-child{border-right:none}
         .ic-step-num{font-family:'Barlow Condensed',sans-serif;font-size:5rem;font-weight:900;color:${ORANGE};opacity:.1;line-height:1;margin-bottom:-.5rem}
+        .ic-step-num::after{content:attr(data-n)}
         .ic-step-title{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#fff;margin-bottom:.6rem}
-        .ic-step-desc{font-size:.8rem;color:rgba(226,232,240,.45);line-height:1.7}
+        .ic-step-desc{font-size:.8rem;color:rgba(226,232,240,.6);line-height:1.7}
 
         /* REVIEWS */
         .ic-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.05);margin-top:3rem}
@@ -504,27 +506,28 @@ export default function IroncladConstruction() {
         /* CTA SECTION */
         .ic-cta-section{position:relative;overflow:hidden;background:${STEEL};padding:8rem 3rem;border-top:1px solid rgba(255,107,43,.15)}
         @media(max-width:900px){.ic-cta-section .ic-form-grid{grid-template-columns:1fr !important;gap:3rem !important}}
+        @media(max-width:600px){.ic-cta-section .ic-form-grid form > div > div[style*="grid-template-columns"]{grid-template-columns:1fr !important}}
         .ic-cta-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80&auto=format,compress');background-size:cover;background-position:center right;filter:brightness(.55)}
         .ic-cta-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,${STEEL} 0%,rgba(26,32,53,.85) 40%,rgba(26,32,53,.4) 100%)}
         .ic-cta-content{position:relative;z-index:2;max-width:700px}
         .ic-cta-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3rem,8vw,7rem);text-transform:uppercase;line-height:.9;letter-spacing:.02em;margin-bottom:2rem}
         .ic-cta-title .orange{color:${ORANGE}}
         .ic-trust{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
-        .ic-trust-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;color:rgba(226,232,240,.5);letter-spacing:.05em}
+        .ic-trust-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;color:rgba(226,232,240,.6);letter-spacing:.05em}
         .ic-trust-item::before{content:'✓';color:${ORANGE};font-weight:800}
 
         /* BUTTONS */
         .ic-btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 2rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
-        .ic-btn-primary{background:${ORANGE};color:#fff}
-        .ic-btn-primary:hover{background:#ff8450;transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,107,43,.4)}
+        .ic-btn-primary{background:${ORANGE_BTN};color:#fff}
+        .ic-btn-primary:hover{background:#9A3412;transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,107,43,.4)}
         .ic-btn-outline{background:transparent;color:${ORANGE};border:1px solid ${ORANGE}60}
         .ic-btn-outline:hover{background:${ORANGE}15;border-color:${ORANGE};transform:translateY(-2px)}
 
         /* FOOTER */
         .ic-footer{background:#060810;padding:1.75rem 3rem;border-top:1px solid rgba(255,107,43,.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-        .ic-footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:rgba(226,232,240,.25)}
-        .ic-footer-logo span{color:${ORANGE}66}
-        .ic-footer-note{font-size:.65rem;color:rgba(226,232,240,.25);letter-spacing:.08em;text-transform:uppercase}
+        .ic-footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:rgba(226,232,240,.6)}
+        .ic-footer-logo span{color:${ORANGE}cc}
+        .ic-footer-note{font-size:.65rem;color:rgba(226,232,240,.6);letter-spacing:.08em;text-transform:uppercase}
         .back-link{font-size:.68rem;color:${ORANGE};text-decoration:none;letter-spacing:.1em;text-transform:uppercase}
         .back-link:hover{text-decoration:underline}
 
@@ -580,7 +583,7 @@ export default function IroncladConstruction() {
             <span className={`line orange${heroIn ? '' : ' hide'}`} style={{ transitionDelay: '.4s' }}>Deliver.</span>
           </h1>
           <p className={`ic-hero-sub${heroIn ? '' : ' hide'}`}>
-            From ground-up construction to full remodels, roofing to HVAC — Ironclad handles every trade under one contract. 24 years. 900+ projects. Zero excuses.
+            From ground-up construction to full remodels, roofing to HVAC, Ironclad handles every trade under one contract. 24 years. 900+ projects. Zero excuses.
           </p>
           <div className={`ic-hero-btns${heroIn ? '' : ' hide'}`}>
             <a href="/contact" className="ic-btn ic-btn-primary">Get a Free Estimate</a>
@@ -615,8 +618,8 @@ export default function IroncladConstruction() {
           <div className="ic-big-title">Every Trade.<br /><span className="orange">One Contractor.</span></div>
         </Reveal>
         <Reveal delay={.15}>
-          <p style={{ fontSize: '.875rem', color: 'rgba(226,232,240,.45)', maxWidth: 500, lineHeight: 1.8, marginTop: '.75rem' }}>
-            We self-perform the core trades and manage the rest. No subcontractor surprises — one point of contact for every phase.
+          <p style={{ fontSize: '.875rem', color: 'rgba(226,232,240,.6)', maxWidth: 500, lineHeight: 1.8, marginTop: '.75rem' }}>
+            We self-perform the core trades and manage the rest. No subcontractor surprises, one point of contact for every phase.
           </p>
         </Reveal>
         <div className="ic-svc-grid">
@@ -670,7 +673,7 @@ export default function IroncladConstruction() {
             ].map((s, i) => (
               <Reveal key={s.n} delay={i * .1}>
                 <div className="ic-step">
-                  <div className="ic-step-num">{s.n}</div>
+                  <div aria-hidden className="ic-step-num" data-n={s.n} />
                   <div className="ic-step-title">{s.title}</div>
                   <p className="ic-step-desc">{s.desc}</p>
                 </div>
@@ -702,7 +705,7 @@ export default function IroncladConstruction() {
       {/* CTA / CONTACT FORM */}
       <section className="ic-cta-section" id="contact">
         <div className="ic-cta-bg" />
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '5rem', alignItems: 'start' }}>
+        <div className="ic-form-grid" style={{ position: 'relative', zIndex: 2, maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '5rem', alignItems: 'start' }}>
 
           {/* LEFT — pitch */}
           <div>
@@ -713,7 +716,7 @@ export default function IroncladConstruction() {
             <Reveal delay={.2}>
               <div className="ic-trust" style={{ flexDirection: 'column', gap: '1rem' }}>
                 {[
-                  { icon: '✓', text: 'No obligation — ever' },
+                  { icon: '✓', text: 'No obligation, ever' },
                   { icon: '✓', text: 'Detailed written quote in 48 hrs' },
                   { icon: '✓', text: 'Licensed, bonded & fully insured' },
                   { icon: '✓', text: 'One contractor for every trade' },
@@ -724,11 +727,11 @@ export default function IroncladConstruction() {
             </Reveal>
             <Reveal delay={.3}>
               <div style={{ marginTop: '2.5rem', paddingTop: '2rem', borderTop: '1px solid rgba(255,107,43,.15)' }}>
-                <p style={{ fontSize: '.72rem', color: 'rgba(226,232,240,.35)', letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: '.75rem' }}>Or call us directly</p>
+                <p style={{ fontSize: '.72rem', color: 'rgba(226,232,240,.6)', letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: '.75rem' }}>Or call us directly</p>
                 <a href="tel:+15551234567" style={{ fontSize: '1.6rem', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 900, color: ORANGE, textDecoration: 'none', letterSpacing: '.04em' }}>
                   (555) 123-4567
                 </a>
-                <p style={{ marginTop: '1rem', fontSize: '.72rem', color: 'rgba(226,232,240,.3)', letterSpacing: '.05em' }}>
+                <p style={{ marginTop: '1rem', fontSize: '.72rem', color: 'rgba(226,232,240,.6)', letterSpacing: '.05em' }}>
                   📍 Miami-Dade · Broward · Palm Beach
                 </p>
               </div>
@@ -753,12 +756,12 @@ export default function IroncladConstruction() {
       <ChatWidget
         accent={ORANGE}
         agentName="Ironclad AI"
-        greeting="Need a contractor? We cover every trade — new builds, roofing, electrical, HVAC and more. Get a free estimate! 🏗️"
+        greeting="Need a contractor? We cover every trade: new builds, roofing, electrical, HVAC and more. Get a free estimate! 🏗️"
         quickReplies={['Get a free estimate', 'What do you build?', 'Are you licensed?']}
         autoReplies={{
-          'Get a free estimate': "We'll come to you — free, no obligation. Call (555) 123-4567 or drop your details and we'll call you back within 2 hours.",
+          'Get a free estimate': "We'll come to you, free, no obligation. Call (555) 123-4567 or drop your details and we'll call you back within 2 hours.",
           'What do you build?': "Everything: new homes, commercial builds, remodels, roofing, electrical, plumbing, HVAC, foundations, and framing. One contractor, every trade.",
-          'Are you licensed?': "Yes — fully licensed general contractor in Miami-Dade, Broward, and Palm Beach. Fully insured. We pull every permit and handle all inspections.",
+          'Are you licensed?': "Yes, fully licensed general contractor in Miami-Dade, Broward, and Palm Beach. Fully insured. We pull every permit and handle all inspections.",
         }}
       />
     </div>
