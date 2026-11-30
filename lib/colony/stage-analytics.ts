@@ -172,13 +172,13 @@ export async function fetchStageAnalytics(window: TimeWindow = '90d'): Promise<S
     if (m === null || s < 3) continue;
 
     if (stage === 'Audit Scheduled' && m > 7) {
-      insights.push(`Leads sit in Audit Scheduled for ${m}d median — consider faster scheduling tools`);
+      insights.push(`Leads sit in Audit Scheduled for ${m}d median. Consider faster scheduling tools.`);
     }
     if (stage === 'Audit Complete' && m > 14) {
-      insights.push(`${m}d median between audit completion and proposal — large gap may lose momentum`);
+      insights.push(`${m}d median between audit completion and proposal. A gap this large can lose momentum.`);
     }
     if (stage === 'Proposal Sent' && m > 21) {
-      insights.push(`Proposals sit ${m}d median without response — follow-up cadence may need tightening`);
+      insights.push(`Proposals sit ${m}d median without a response. Follow up sooner.`);
     }
   }
 

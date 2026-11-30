@@ -28,7 +28,7 @@ function MetricTile({ icon, label, value, unit, qualifier }: TileProps) {
       </div>
       <div className="mt-1">
         <span className="text-2xl font-bold tabular-nums" style={{ color: 'var(--colony-text-primary)' }}>
-          {value !== null ? value.toFixed(1) : '—'}
+          {value !== null ? value.toFixed(1) : 'n/a'}
         </span>
         <span className="text-sm ml-1" style={{ color: 'var(--colony-text-secondary)' }}>{unit}</span>
       </div>

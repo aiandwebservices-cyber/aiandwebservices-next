@@ -113,7 +113,7 @@ export function StageAnalyticsCard() {
                 <div style={{ height: '100%', width: `${pct}%`, background: 'var(--colony-accent, #10b981)', transition: 'width 0.3s' }} />
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--colony-text-primary)', width: '5rem', textAlign: 'right' as const, flexShrink: 0 }}>
-                {med !== null ? `${med}d` : '—'}
+                {med !== null ? `${med}d` : 'n/a'}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--colony-text-muted)', width: '3rem', textAlign: 'right' as const, flexShrink: 0 }}>
                 n={samples}

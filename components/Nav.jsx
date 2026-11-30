@@ -117,7 +117,7 @@ export default function Nav() {
           href="/"
           className="logo logo-link"
           onClick={() => { closeMenu(); if (isHomepage) window.go && window.go(0); }}
-          aria-label="AIandWEBservices — go to home"
+          aria-label="AIandWEBservices, go to home"
         >
           <LogoInner />
         </Link>

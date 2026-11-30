@@ -30,7 +30,7 @@ export default function HealthCheckCard({ check }: { check: HealthCheck }) {
         </span>
       </div>
       <p className="text-xs" style={{ color: 'var(--colony-text-secondary)' }}>
-        {check.detail ?? '—'}
+        {check.detail ?? 'n/a'}
         {check.latency_ms !== undefined && ` · ${check.latency_ms}ms`}
       </p>
     </div>

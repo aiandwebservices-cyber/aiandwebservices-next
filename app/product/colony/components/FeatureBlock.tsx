@@ -41,7 +41,7 @@ export default function FeatureBlock({
       </div>
       <div className="lg:flex-1">
         <h3 className="text-2xl font-bold text-white mb-4">{title}</h3>
-        <p className="text-lg leading-relaxed" style={{ color: '#94a3b8' }}>
+        <p className="text-lg leading-relaxed" style={{ color: '#fff' }}>
           {description}
         </p>
       </div>

@@ -14,9 +14,9 @@ const STATS = [
 function TerminalMockup() {
   const lines = [
     { delay: 0.5,  text: '> voice_ai.deploy(number="+1-555-xxx")', color: '#2AA5A0' },
-    { delay: 1.0,  text: '  ✓ Voice AI online — answering calls', color: '#10b981' },
+    { delay: 1.0,  text: '  ✓ Voice AI online, answering calls', color: '#10b981' },
     { delay: 1.5,  text: '> ai_assistant.train(kb="your_business")', color: '#2AA5A0' },
-    { delay: 2.0,  text: '  ✓ Advanced AI online — handling complex queries', color: '#10b981' },
+    { delay: 2.0,  text: '  ✓ Advanced AI online, handling complex queries', color: '#10b981' },
     { delay: 2.5,  text: '> social.schedule(posts_per_day=1)', color: '#2AA5A0' },
     { delay: 3.0,  text: '  ✓ 365 posts queued and ready', color: '#10b981' },
     { delay: 3.5,  text: '> automation.deploy(workflows="all")', color: '#2AA5A0' },
@@ -26,7 +26,7 @@ function TerminalMockup() {
     <div style={{ borderRadius: '20px', background: '#0d1117', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 24px 72px rgba(0,0,0,0.6)', overflow: 'hidden', maxWidth: '420px', margin: '0 auto', fontFamily: 'monospace' }}>
       <div style={{ background: '#161b22', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         {['#ef4444','#f59e0b','#22c55e'].map(col => <div key={col} style={{ width: '10px', height: '10px', borderRadius: '50%', background: col }} />)}
-        <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)', marginLeft: '6px' }}>ai-first — system deployment</span>
+        <span style={{ fontSize: '11px', color: '#fff', marginLeft: '6px' }}>ai-first: system deployment</span>
       </div>
       <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '6px', minHeight: '240px' }}>
         {lines.map(({ delay, text, color }) => (

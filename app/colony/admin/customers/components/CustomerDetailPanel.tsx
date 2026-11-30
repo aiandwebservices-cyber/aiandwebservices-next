@@ -3,7 +3,7 @@ import ImpersonateButton from './ImpersonateButton'
 import MarkChurnedButton from './MarkChurnedButton'
 
 function fmtDate(iso?: string | null): string {
-  if (!iso) return '—'
+  if (!iso) return 'n/a'
   return new Date(iso).toLocaleString()
 }
 

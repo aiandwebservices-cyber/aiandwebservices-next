@@ -69,7 +69,7 @@ export function deriveRevenueMoves(leads: Lead[], deals: Deal[]): RevenueMove[] 
     moves.push({
       id: `move-audit-${deal.id}`,
       urgency: 'low',
-      title: `Reschedule audit — ${deal.business_name}`,
+      title: `Reschedule audit, ${deal.business_name}`,
       subtitle: `Scheduled ${deal.days_in_stage} days ago · may need a bump`,
       actionLabel: 'View',
       drillTarget: { type: 'deal', id: deal.id },

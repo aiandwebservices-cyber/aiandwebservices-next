@@ -43,7 +43,7 @@ export default function Testimonials() {
     <section
       className="panel"
       id="testimonials"
-      aria-label="Client testimonials — AIandWEBservices results"
+      aria-label="Client testimonials, AIandWEBservices results"
     >
       <div style={{ position:'absolute', inset:0, background:'#111827', zIndex:0 }}>
         <div style={{ position:'absolute', top:'20%', left:'5%', width:400, height:400, borderRadius:'50%', background:'radial-gradient(circle,rgba(42,165,160,.07) 0%,transparent 70%)', filter:'blur(60px)', pointerEvents:'none' }} />
@@ -54,7 +54,7 @@ export default function Testimonials() {
         <motion.div {...fade(0)} style={{ textAlign:'center', marginBottom:40 }}>
           <div className="panel-eyebrow" style={{ color:TEAL }}>Testimonials</div>
           <h2 className="panel-h2" style={{ color:'#fff', marginTop:0 }}>What clients say</h2>
-          <p className="panel-sub" style={{ color:'rgba(255,255,255,.5)' }}>Real results from real businesses.</p>
+          <p className="panel-sub" style={{ color:'#fff' }}>Real results from real businesses.</p>
         </motion.div>
 
         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:24, flex:1 }}>
@@ -83,7 +83,7 @@ export default function Testimonials() {
               </div>
               <div>
                 <div style={{ fontWeight:700, color:'#fff', fontSize:'0.95rem' }}>{t.name}</div>
-                <div style={{ color:'rgba(255,255,255,.4)', fontSize:'0.82rem', marginTop:2 }}>{t.role}</div>
+                <div style={{ color:'#fff', fontSize:'0.82rem', marginTop:2 }}>{t.role}</div>
               </div>
             </motion.div>
           ))}

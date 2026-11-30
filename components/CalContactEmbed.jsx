@@ -49,11 +49,11 @@ export default function CalContactEmbed() {
   }, []);
 
   return (
-    <div style={{ width:'100%', height:'100%', overflow:'hidden', borderRadius:'12px', marginTop:10 }}>
-      <div
-        id="cal-contact-embed"
-        style={{ width:'100%', height:'100%', marginTop:-38, borderRadius:'12px', overflowY:'auto' }}
-      />
-    </div>
+    <div
+      id="cal-contact-embed"
+      tabIndex={0}
+      aria-label="Booking calendar"
+      style={{ position:'absolute', inset:0, borderRadius:'12px', overflowY:'auto' }}
+    />
   );
 }

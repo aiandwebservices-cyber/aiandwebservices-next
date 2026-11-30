@@ -25,7 +25,7 @@ export const SERVICES: Record<string, Service> = {
   'presence': {
     slug: 'presence',
     tier: 'Presence',
-    oneLiner: 'Get Found Online — The Foundation Every Business Needs',
+    oneLiner: 'Get Found Online: The Foundation Every Business Needs',
     priceMonthly: 99,
     setupFee: 39,
     features: [
@@ -67,7 +67,7 @@ export const SERVICES: Record<string, Service> = {
   'ai-automation-starter': {
     slug: 'ai-automation-starter',
     tier: 'AI Automation Starter',
-    oneLiner: 'Your First AI System — Handle Inquiries 24/7',
+    oneLiner: 'Your First AI System: Handle Inquiries 24/7',
     priceMonthly: 99,
     setupFee: 99,
     features: [
@@ -203,7 +203,7 @@ export const SERVICES: Record<string, Service> = {
     features: [
       { icon: '📞', label: 'Voice AI', desc: 'AI answers calls, books appointments, handles inquiries.' },
       { icon: '🤖', label: 'Advanced Automation', desc: 'Custom AI workflows handle complex, multi-step tasks.' },
-      { icon: '🧠', label: 'Advanced AI Assistant', desc: 'AI trained on your knowledge base — handles complex queries across channels.' },
+      { icon: '🧠', label: 'Advanced AI Assistant', desc: 'AI trained on your knowledge base. Handles complex queries across channels.' },
       { icon: '📲', label: 'Social Automation', desc: 'AI generates and schedules posts daily.' },
     ],
     fitBullets: [
@@ -241,7 +241,7 @@ export const SERVICES: Record<string, Service> = {
   'consulting': {
     slug: 'consulting',
     tier: 'À La Carte',
-    oneLiner: 'Pick individual services — no monthly plan required',
+    oneLiner: 'Pick individual services. No monthly plan required',
     priceMonthly: 99,
     setupFee: 99,
     features: [
@@ -254,10 +254,10 @@ export const SERVICES: Record<string, Service> = {
     fitBullets: [
       'Want one capability without committing to a full monthly plan.',
       'Testing a single service before expanding.',
-      'Need a one-time build — website, AI assistant, SEO, or automation.',
+      'Need a one-time build: website, AI assistant, SEO, or automation.',
     ],
     timeline: [
-      { when: 'Step 1', action: 'Tell me what you need — contact form or quick call.' },
+      { when: 'Step 1', action: 'Tell me what you need. Use the contact form or quick call.' },
       { when: 'Step 2', action: 'Receive a clear itemised quote within 24 hours.' },
       { when: 'Step 3', action: 'Approve the quote and I build it.' },
       { when: 'Step 4', action: 'Expand with more services whenever you\'re ready.' },

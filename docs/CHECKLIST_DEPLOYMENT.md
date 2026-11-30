@@ -46,7 +46,7 @@ In the Workflow 2 "Send Customer Email" node, update:
 **Body order:**
 1. Branded header (logo + teal bar)
 2. Warm intro — "Hi {firstName}, here's what your score means..."
-3. **Cal.com booking button — prominent, above the fold** (`https://cal.com/aiandwebservices/30min`)
+3. **Cal.com booking button — prominent, above the fold** (`https://cal.com/aerolot.ai/30min`)
 4. Score display: `{score}/20 — {tier}`
 5. Tier message: `{tierMessage}`
 6. "What Happens Next" section (3 bullets)

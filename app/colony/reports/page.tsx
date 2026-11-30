@@ -20,7 +20,7 @@ export default function ReportsPage() {
           Reports
         </h1>
         <p className="text-sm" style={{ color: 'var(--colony-text-secondary)' }}>
-          Weekly analyses from Bill Nye — your data scientist agent.
+          Weekly analyses from Bill Nye, your data scientist agent.
         </p>
       </header>
 

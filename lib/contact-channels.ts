@@ -1,6 +1,6 @@
 /** Contact details published on the contact page, footer, and Cal.com embeds. */
-export const MEETING_PATH = 'aiandwebservices/30min';
-export const MEETING_URL = 'https://cal.com/aiandwebservices/30min';
+export const MEETING_PATH = 'aerolot.ai/30min';
+export const MEETING_URL = `https://cal.com/${MEETING_PATH}`;
 export const MEETING_MINUTES = 30;
 
 export const CONTACT_EMAIL = 'david@aiandwebservices.com';

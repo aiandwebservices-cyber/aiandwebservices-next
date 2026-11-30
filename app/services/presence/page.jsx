@@ -18,7 +18,7 @@ function WebsiteMockup() {
         <div style={{ display: 'flex', gap: '5px' }}>
           {['#ef4444','#f59e0b','#22c55e'].map(col => <div key={col} style={{ width: '10px', height: '10px', borderRadius: '50%', background: col }} />)}
         </div>
-        <div style={{ flex: 1, background: 'white', borderRadius: '6px', padding: '4px 10px', fontSize: '11px', color: '#6b7280', display: 'flex', alignItems: 'center', gap: '5px' }}>
+        <div style={{ flex: 1, background: 'white', borderRadius: '6px', padding: '4px 10px', fontSize: '11px', color: '#111827', display: 'flex', alignItems: 'center', gap: '5px' }}>
           <Search size={10} /> yoursite.com
         </div>
       </div>
@@ -29,23 +29,23 @@ function WebsiteMockup() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '16px' }}>
           {[0,1,2].map(i => <div key={i} style={{ height: '48px', background: 'rgba(42,165,160,0.12)', borderRadius: '8px', border: '1px solid rgba(42,165,160,0.2)' }} />)}
         </div>
-        <div style={{ background: '#2AA5A0', borderRadius: '6px', padding: '8px', textAlign: 'center', fontSize: '11px', fontWeight: 700, color: '#fff' }}>Contact Us</div>
+        <div style={{ background: 'var(--teal-fill)', borderRadius: '6px', padding: '8px', textAlign: 'center', fontSize: '11px', fontWeight: 700, color: '#fff' }}>Contact Us</div>
       </div>
       <div style={{ padding: '14px 16px', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-        <div style={{ fontSize: '11px', fontWeight: 700, color: '#374151', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 700, color: '#111827', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
           <MapPin size={12} color="#2AA5A0" /> Google Business Profile
         </div>
         <div style={{ display: 'flex', gap: '4px', marginBottom: '6px' }}>
           {[1,2,3,4,5].map(s => <Star key={s} size={12} color="#f59e0b" fill="#f59e0b" />)}
-          <span style={{ fontSize: '11px', color: '#6b7280', marginLeft: '3px' }}>4.9 · 47 reviews</span>
+          <span style={{ fontSize: '11px', color: '#111827', marginLeft: '3px' }}>4.9 · 47 reviews</span>
         </div>
         {['Mon–Fri 9am–6pm','yoursite.com','(555) 000-0000'].map(line => (
-          <div key={line} style={{ fontSize: '11px', color: '#6b7280', marginBottom: '3px' }}>{line}</div>
+          <div key={line} style={{ fontSize: '11px', color: '#111827', marginBottom: '3px' }}>{line}</div>
         ))}
       </div>
       <motion.div
         initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.4 }}
-        style={{ margin: '0 16px 14px', padding: '10px 12px', background: 'rgba(42,165,160,0.08)', borderRadius: '10px', border: '1px solid rgba(42,165,160,0.2)', fontSize: '12px', color: '#2AA5A0', fontWeight: 600 }}
+        style={{ margin: '0 16px 14px', padding: '10px 12px', background: 'rgba(42,165,160,0.08)', borderRadius: '10px', border: '1px solid rgba(42,165,160,0.2)', fontSize: '12px', color: '#19696a', fontWeight: 600 }}
       >
         🤖 AI: &ldquo;Hi! How can I help you today?&rdquo;
       </motion.div>

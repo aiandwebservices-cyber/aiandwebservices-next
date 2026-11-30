@@ -85,7 +85,7 @@ export default function ActiveEnrollmentTable({ initial }: { initial: Enrollment
                   </span>
                 </td>
                 <td className="px-4 py-2 text-xs" style={{ color: 'var(--colony-text-secondary)' }}>
-                  {e.next_send_due_at ? new Date(e.next_send_due_at).toLocaleString() : '—'}
+                  {e.next_send_due_at ? new Date(e.next_send_due_at).toLocaleString() : 'n/a'}
                 </td>
                 <td className="px-4 py-2 text-right">
                   {e.status === 'active' && (

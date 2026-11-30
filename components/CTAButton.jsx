@@ -9,7 +9,7 @@ export default function CTAButton({
   const base = 'inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-bold text-base transition-all duration-150 cursor-pointer';
 
   const variants = {
-    primary:   'bg-[#2AA5A0] text-white hover:bg-[#248F8B]',
+    primary:   'bg-[#1f7e7a] text-white hover:bg-[#19696a]',
     secondary: 'bg-transparent border-2 border-[#2AA5A0] text-[#2AA5A0] hover:bg-[#2AA5A0]/10',
     outline:   'bg-transparent border border-current text-current hover:bg-black/5',
   };

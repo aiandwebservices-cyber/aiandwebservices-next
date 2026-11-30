@@ -31,7 +31,7 @@ export function buildInviteEmailHTML(params: {
 
     <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:16px 20px;margin:24px 0;">
       <p style="color:rgba(255,255,255,.65);font-size:13px;margin:0 0 4px;">What is Colony?</p>
-      <p style="color:rgba(255,255,255,.45);font-size:12px;margin:0;line-height:1.6;">Colony is your AI-powered operations dashboard — lead inbox, pipeline, analytics, and your AI workforce all in one place.</p>
+      <p style="color:rgba(255,255,255,.45);font-size:12px;margin:0;line-height:1.6;">Colony is your AI-powered operations dashboard: lead inbox, pipeline, analytics, and your AI workforce all in one place.</p>
     </div>
 
     <p style="color:rgba(255,255,255,.3);font-size:11px;text-align:center;margin-top:32px;">

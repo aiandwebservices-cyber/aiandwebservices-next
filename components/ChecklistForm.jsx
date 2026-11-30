@@ -222,11 +222,11 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
               <h1 style={{ fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: 800, marginBottom: '8px', lineHeight: 1.15, letterSpacing: '-1px' }}>
                 Free AI Readiness Assessment &amp; Checklist
               </h1>
-              <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.78)', lineHeight: 1.6, marginBottom: '10px' }}>
+              <p style={{ fontSize: '14px', color: '#fff', lineHeight: 1.6, marginBottom: '10px' }}>
                 20 questions across 5 categories. Get a personalised score and see exactly where AI automation would have the biggest impact on your business.
               </p>
-              <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.45)', marginBottom: 0 }}>
-                David reviews every submission personally — no bots, no spam.
+              <p style={{ fontSize: '14px', color: '#fff', marginBottom: 0 }}>
+                David reviews every submission personally. No bots, no spam.
               </p>
             </div>
           </section>
@@ -237,7 +237,7 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#111827', marginBottom: '6px' }}>
               Start your free assessment
             </h2>
-            <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '28px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '14px', color: '#111827', marginBottom: '28px', lineHeight: 1.5 }}>
               Takes 2 minutes. No credit card. David personally reviews every result.
             </p>
 
@@ -249,7 +249,7 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
                     placeholder="Jane" value={formData.firstName} onChange={handleField} style={inputStyle} />
                 </div>
                 <div>
-                  <label htmlFor="cl-companyName" style={labelStyle}>Company <span style={{ color: '#9ca3af', fontWeight: 400 }}>(optional)</span></label>
+                  <label htmlFor="cl-companyName" style={labelStyle}>Company <span style={{ color: '#111827', fontWeight: 400 }}>(optional)</span></label>
                   <input id="cl-companyName" name="companyName" type="text" autoComplete="organization"
                     placeholder="Acme Inc." value={formData.companyName} onChange={handleField} style={inputStyle} />
                 </div>
@@ -277,7 +277,7 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
                 Start Assessment →
               </button>
 
-              <p style={{ fontSize: '12px', color: '#9ca3af', textAlign: 'center', marginTop: '14px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '12px', color: '#111827', textAlign: 'center', marginTop: '14px', lineHeight: 1.5 }}>
                 Your info is never shared or sold.
               </p>
             </form>
@@ -299,12 +299,12 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
         <div className="cl-sticky-bar" style={{ position: 'sticky', top: 0, zIndex: 30, background: '#fff', borderBottom: '1px solid #e5e7eb', padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-              <span style={{ fontSize: '14px', fontWeight: 700, color: '#374151' }}>Score:</span>
+              <span style={{ fontSize: '14px', fontWeight: 700, color: '#111827' }}>Score:</span>
               <span style={{ fontSize: '22px', fontWeight: 800, color: scoreColor(yesCount), lineHeight: 1 }}>{yesCount}</span>
-              <span style={{ fontSize: '14px', color: '#9ca3af' }}>/20</span>
+              <span style={{ fontSize: '14px', color: '#111827' }}>/20</span>
             </div>
-            <div style={{ fontSize: '12px', color: '#6b7280' }}>
-              Answered: <strong style={{ color: '#374151' }}>{answeredCount}</strong>/20
+            <div style={{ fontSize: '12px', color: '#111827' }}>
+              Answered: <strong style={{ color: '#111827' }}>{answeredCount}</strong>/20
             </div>
             {yesCount > 0 && (
               <span style={{ fontSize: '12px', fontWeight: 600, color: scoreColor(yesCount), background: `${scoreColor(yesCount)}15`, borderRadius: '20px', padding: '2px 10px' }}>
@@ -323,8 +323,8 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
 
         <section style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(28px, 5vw, 56px) 20px' }}>
           {answeredCount === 0 && (
-            <div style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: '10px', padding: '14px 18px', marginBottom: '32px', fontSize: '14px', color: '#6b7280', lineHeight: 1.6 }}>
-              Answer Yes or No for each question — or leave blank and submit whenever you&apos;re ready. David will still reach out personally.
+            <div style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: '10px', padding: '14px 18px', marginBottom: '32px', fontSize: '14px', color: '#111827', lineHeight: 1.6 }}>
+              Answer Yes or No for each question, or leave blank and submit whenever you&apos;re ready. David will still reach out personally.
             </div>
           )}
 
@@ -338,7 +338,7 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
           {CATEGORIES.map((cat, cIdx) => (
             <div key={cat.label} className="checklist-category" style={{ marginBottom: '44px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid #e5e7eb' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, background: TEAL, color: '#fff', borderRadius: '20px', padding: '2px 10px', letterSpacing: '0.5px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, background: 'var(--teal-fill)', color: '#fff', borderRadius: '20px', padding: '2px 10px', letterSpacing: '0.5px' }}>
                   {cIdx + 1}/5
                 </span>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#111827', margin: 0 }}>{cat.label}</h3>
@@ -352,26 +352,26 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
                   const cardBg    = isYes ? 'rgba(22,163,74,0.04)' : isNo ? 'rgba(220,38,38,0.04)' : '#fafafa';
                   return (
                     <div key={id} className="checklist-question-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '14px 16px', borderRadius: '10px', border: `1.5px solid ${cardBorder}`, background: cardBg, transition: 'border-color 0.15s, background 0.15s', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '15px', color: '#374151', lineHeight: 1.6, flex: '1 1 240px' }}>{text}</span>
+                      <span style={{ fontSize: '15px', color: '#111827', lineHeight: 1.6, flex: '1 1 240px' }}>{text}</span>
                       <div className="pill-group" style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
                         <button
                           onClick={() => setAnswer(id, 'yes')}
-                          style={{ ...pillBase, background: isYes ? '#16a34a' : '#f3f4f6', color: isYes ? '#fff' : '#374151', border: `1.5px solid ${isYes ? '#16a34a' : '#d1d5db'}`, fontWeight: isYes ? 700 : 500 }}
+                          style={{ ...pillBase, background: isYes ? '#16a34a' : '#f3f4f6', color: isYes ? '#fff' : '#111827', border: `1.5px solid ${isYes ? '#16a34a' : '#d1d5db'}`, fontWeight: isYes ? 700 : 500 }}
                           aria-pressed={isYes}
-                          aria-label={`${text} — Yes`}
+                          aria-label={`${text}, Yes`}
                         >Yes</button>
                         <button
                           onClick={() => setAnswer(id, 'no')}
-                          style={{ ...pillBase, background: isNo ? '#dc2626' : '#f3f4f6', color: isNo ? '#fff' : '#374151', border: `1.5px solid ${isNo ? '#dc2626' : '#d1d5db'}`, fontWeight: isNo ? 700 : 500 }}
+                          style={{ ...pillBase, background: isNo ? '#dc2626' : '#f3f4f6', color: isNo ? '#fff' : '#111827', border: `1.5px solid ${isNo ? '#dc2626' : '#d1d5db'}`, fontWeight: isNo ? 700 : 500 }}
                           aria-pressed={isNo}
-                          aria-label={`${text} — No`}
+                          aria-label={`${text}, No`}
                         >No</button>
                         <button
                           onClick={() => setAnswer(id, undefined)}
-                          style={{ ...pillBase, background: val === undefined ? '#9ca3af' : '#f3f4f6', color: val === undefined ? '#fff' : '#9ca3af', border: `1.5px solid ${val === undefined ? '#9ca3af' : '#e5e7eb'}`, fontWeight: val === undefined ? 700 : 400 }}
+                          style={{ ...pillBase, background: val === undefined ? '#9ca3af' : '#f3f4f6', color: val === undefined ? '#fff' : '#111827', border: `1.5px solid ${val === undefined ? '#9ca3af' : '#e5e7eb'}`, fontWeight: val === undefined ? 700 : 400 }}
                           aria-pressed={val === undefined}
-                          aria-label={`${text} — Skip`}
-                        >—</button>
+                          aria-label={`${text}, Skip`}
+                        >n/a</button>
                       </div>
                     </div>
                   );
@@ -382,9 +382,9 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
 
           {/* Bottom submit */}
           <div className="cl-submit-card" style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '28px', textAlign: 'center', marginTop: '16px' }}>
-            <div style={{ fontSize: '22px', fontWeight: 800, color: scoreColor(yesCount), marginBottom: '4px' }}>{yesCount}/20 — {tier.label}</div>
-            <div style={{ fontSize: '13px', color: '#9ca3af', marginBottom: '10px' }}>Answered: {answeredCount}/20</div>
-            <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '20px', lineHeight: 1.6 }}>{tier.desc}</p>
+            <div style={{ fontSize: '22px', fontWeight: 800, color: scoreColor(yesCount), marginBottom: '4px' }}>{yesCount}/20: {tier.label}</div>
+            <div style={{ fontSize: '13px', color: '#111827', marginBottom: '10px' }}>Answered: {answeredCount}/20</div>
+            <p style={{ fontSize: '14px', color: '#111827', marginBottom: '20px', lineHeight: 1.6 }}>{tier.desc}</p>
             {error && (
               <div style={{ background: '#fef2f2', border: '1px solid #fca5a5', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontSize: '14px', color: '#b91c1c' }}>
                 {error}
@@ -408,8 +408,8 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
               Print as PDF
             </button>
             {answeredCount === 0 && (
-              <p style={{ fontSize: '12px', color: '#9ca3af', marginTop: '12px' }}>
-                You can submit with partial answers — David will still receive your details.
+              <p style={{ fontSize: '12px', color: '#111827', marginTop: '12px' }}>
+                You can submit with partial answers. David will still receive your details.
               </p>
             )}
           </div>
@@ -436,8 +436,8 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
             <h1 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 800, marginBottom: '10px', lineHeight: 1.2 }}>
               Assessment submitted!
             </h1>
-            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.65 }}>
-              David has your results and will be in touch personally — usually within a few hours.
+            <p style={{ fontSize: '16px', color: '#fff', lineHeight: 1.65 }}>
+              David has your results and will be in touch personally, usually within a few hours.
             </p>
           </div>
         </section>
@@ -445,24 +445,24 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
 
       <section style={{ maxWidth: '640px', margin: '0 auto', padding: 'clamp(36px, 6vw, 64px) 20px' }}>
         <div style={{ background: '#fff', border: `2px solid ${scoreColor(finalScore)}30`, borderRadius: '16px', padding: '28px', marginBottom: '24px', textAlign: 'center', boxShadow: '0 4px 20px rgba(0,0,0,0.07)' }}>
-          <div style={{ fontSize: '13px', fontWeight: 700, color: '#6b7280', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>Your Score</div>
+          <div style={{ fontSize: '13px', fontWeight: 700, color: '#111827', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>Your Score</div>
           <div style={{ fontSize: '64px', fontWeight: 900, color: scoreColor(finalScore), lineHeight: 1 }}>{finalScore}</div>
-          <div style={{ fontSize: '18px', color: '#9ca3af', marginBottom: '14px' }}>out of 20</div>
+          <div style={{ fontSize: '18px', color: '#111827', marginBottom: '14px' }}>out of 20</div>
           <div style={{ display: 'inline-block', background: `${scoreColor(finalScore)}15`, border: `1px solid ${scoreColor(finalScore)}40`, borderRadius: '20px', padding: '5px 16px', fontSize: '14px', fontWeight: 700, color: scoreColor(finalScore), marginBottom: '14px' }}>
             {tier.label}
           </div>
-          <p style={{ fontSize: '15px', color: '#374151', lineHeight: 1.65, margin: 0 }}>{tier.desc}</p>
+          <p style={{ fontSize: '15px', color: '#111827', lineHeight: 1.65, margin: 0 }}>{tier.desc}</p>
         </div>
 
         <div ref={emailConfirmRef} style={{ background: 'rgba(42,165,160,0.06)', border: '1px solid rgba(42,165,160,0.2)', borderRadius: '12px', padding: '24px', marginBottom: '20px', textAlign: 'center', scrollMarginTop: '120px' }}>
           <div style={{ fontSize: '16px', fontWeight: 700, color: '#111827', marginBottom: '8px' }}>Check your email</div>
-          <p style={{ fontSize: '14px', color: '#6b7280', lineHeight: 1.65, marginBottom: 0 }}>
-            Your results and a booking link are on their way to <strong style={{ color: '#374151' }}>{formData.email}</strong>. David will review your submission and reach out personally.
+          <p style={{ fontSize: '14px', color: '#111827', lineHeight: 1.65, marginBottom: 0 }}>
+            Your results and a booking link are on their way to <strong style={{ color: '#111827' }}>{formData.email}</strong>. David will review your submission and reach out personally.
           </p>
         </div>
 
         <div style={{ textAlign: 'center' }}>
-          <button onClick={handlePrint} className="cl-print-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: '#f3f4f6', border: '1px solid #e5e7eb', borderRadius: '8px', fontWeight: 600, fontSize: '14px', color: '#374151', cursor: 'pointer' }}>
+          <button onClick={handlePrint} className="cl-print-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: '#f3f4f6', border: '1px solid #e5e7eb', borderRadius: '8px', fontWeight: 600, fontSize: '14px', color: '#111827', cursor: 'pointer' }}>
             <Download size={16} />
             Save as PDF
           </button>
@@ -474,7 +474,7 @@ export default function ChecklistForm({ hideHero = false, defaultSource = 'site'
           <div style={{ fontSize: '20px', fontWeight: 700, color: '#111827', marginBottom: '8px' }}>
             Book your free 30-minute intro call
           </div>
-          <p style={{ fontSize: '14px', color: '#6b7280', lineHeight: 1.65, margin: 0 }}>
+          <p style={{ fontSize: '14px', color: '#111827', lineHeight: 1.65, margin: 0 }}>
             David will walk through your results and map the fastest path to impact for your business.
           </p>
         </div>
@@ -492,7 +492,7 @@ const labelStyle = {
   display: 'block',
   fontSize: '13px',
   fontWeight: 600,
-  color: '#374151',
+  color: '#111827',
   marginBottom: '6px',
 };
 
@@ -512,7 +512,7 @@ const inputStyle = {
 const primaryBtnStyle = {
   width: '100%',
   padding: '13px 24px',
-  background: '#2AA5A0',
+  background: 'var(--teal-fill)',
   color: '#fff',
   border: 'none',
   borderRadius: '8px',

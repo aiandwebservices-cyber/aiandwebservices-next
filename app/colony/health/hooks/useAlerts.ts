@@ -27,7 +27,7 @@ function deriveAlerts(leads: LeadPayload[], deals: DealPayload[]): Alert[] {
         urgency: 'critical',
         icon: '🔥',
         title: `HOT lead aging ${hoursOld}h+: ${l.business_name}`,
-        context: `${l.niche} · ${l.city}, ${l.state} — no outreach recorded`,
+        context: `${l.niche} · ${l.city}, ${l.state}: no outreach recorded`,
         actionLabel: 'View lead',
         drillTarget: { type: 'lead', id: l.id },
       })
@@ -47,7 +47,7 @@ function deriveAlerts(leads: LeadPayload[], deals: DealPayload[]): Alert[] {
         urgency: 'critical',
         icon: '⚠️',
         title: `Churn risk: ${d.business_name}`,
-        context: `Active subscription — no activity in ${days} days`,
+        context: `Active subscription: no activity in ${days} days`,
         actionLabel: 'View deal',
         drillTarget: { type: 'deal', id: d.id },
       })
@@ -62,7 +62,7 @@ function deriveAlerts(leads: LeadPayload[], deals: DealPayload[]): Alert[] {
         urgency: 'important',
         icon: '📋',
         title: `Follow-up needed: ${d.business_name}`,
-        context: `Proposal sent ${d.days_in_stage} days ago — no response recorded`,
+        context: `Proposal sent ${d.days_in_stage} days ago: no response recorded`,
         actionLabel: 'View deal',
         drillTarget: { type: 'deal', id: d.id },
       })
@@ -78,7 +78,7 @@ function deriveAlerts(leads: LeadPayload[], deals: DealPayload[]): Alert[] {
         urgency: 'important',
         icon: '📅',
         title: `Audit check: ${d.business_name}`,
-        context: `Audit scheduled ${d.days_in_stage} days ago — confirm it happened`,
+        context: `Audit scheduled ${d.days_in_stage} days ago: confirm it happened`,
         actionLabel: 'View deal',
         drillTarget: { type: 'deal', id: d.id },
       })

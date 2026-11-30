@@ -26,7 +26,7 @@ interface BobCaseStudy {
 
 export interface BobProfile {
   bot_id: 'bob'
-  display_name: 'Bob — Case Study Writer'
+  display_name: 'Bob, Case Study Writer'
   emoji: '📝'
   status: 'active' | 'idle' | 'unknown'
   last_snapshot: BobSnapshot | null
@@ -115,7 +115,7 @@ export async function fetchBobProfile(cohortId = 'aiandwebservices'): Promise<Bo
 
   return {
     bot_id: 'bob',
-    display_name: 'Bob — Case Study Writer',
+    display_name: 'Bob, Case Study Writer',
     emoji: '📝',
     status,
     last_snapshot: lastSnapshot,

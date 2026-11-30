@@ -54,7 +54,7 @@ interface UnitEconomics {
 }
 
 function fmtUsd(v: number | null): string {
-  if (v === null) return '—'
+  if (v === null) return 'n/a'
   if (v === 0) return '$0'
   if (v < 1) return `$${v.toFixed(3)}`
   if (v < 100) return `$${v.toFixed(2)}`
@@ -62,16 +62,16 @@ function fmtUsd(v: number | null): string {
 }
 
 function fmtUsd2(v: number | null | undefined): string {
-  if (v === null || v === undefined) return '—'
+  if (v === null || v === undefined) return 'n/a'
   return `$${v.toFixed(2)}`
 }
 
 function fmtPct(v: number | null): string {
-  return v === null ? '—' : `${v}%`
+  return v === null ? 'n/a' : `${v}%`
 }
 
 function fmtNum(v: number | null): string {
-  return v === null ? '—' : v.toLocaleString()
+  return v === null ? 'n/a' : v.toLocaleString()
 }
 
 const WINDOWS: TimeWindow[] = ['7d', '30d', '90d', 'all']
@@ -198,7 +198,7 @@ export function UnitEconomicsCard({ cohortId }: { cohortId?: string }) {
         <div className="p-3 rounded" style={panelStyle}>
           <div className="text-xs" style={{ color: 'var(--colony-text-secondary)' }}>Estimated Payback</div>
           <div className="text-2xl font-semibold mt-1" style={{ color: 'var(--colony-text-primary)' }}>
-            {data.estimated_payback_days === null ? '—' : `${data.estimated_payback_days} days`}
+            {data.estimated_payback_days === null ? 'n/a' : `${data.estimated_payback_days} days`}
           </div>
           <div className="text-xs mt-1" style={{ color: 'var(--colony-text-secondary)' }}>
             avg deal {fmtUsd(data.avg_deal_size_usd)}

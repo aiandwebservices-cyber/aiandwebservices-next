@@ -7,7 +7,7 @@ export const COLONY_INCLUDED = [
 export const COLONY_HERO = {
   eyebrow: 'Included with Revenue Engine + AI-First',
   title: 'Your AI workforce, finally visible.',
-  summary: 'Colony is the live operations dashboard we built for ourselves — now available to Revenue Engine and AI-First customers. Watch your agents work, track every lead, see revenue move in real time.',
+  summary: 'Colony is the live operations dashboard we built for ourselves, now available to Revenue Engine and AI-First customers. Watch your agents work, track every lead, see revenue move in real time.',
   url: 'https://www.aiandwebservices.com/product/colony',
 };
 
@@ -26,7 +26,7 @@ export const COLONY_VIEWS = [
   },
 ];
 
-export const COLONY_WHO = 'Colony is designed for small businesses with 1 to 20 employees — dental offices, insurance agencies, restaurants, law firms, any service business where every lead matters and every minute counts.';
+export const COLONY_WHO = 'Colony is designed for small businesses with 1 to 20 employees, such as dental offices, insurance agencies, restaurants, law firms, any service business where every lead matters and every minute counts.';
 
 export const COLONY_STEPS = [
   'We install your agent system and connect it to your business.',

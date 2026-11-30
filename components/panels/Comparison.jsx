@@ -26,19 +26,19 @@ const ROWS = [
   },
   {
     icon: Users, label: 'Who You Talk To',
-    us:     { ok: true,  text: 'David — direct',       detail: 'Same person who built it. Hours, not days.' },
+    us:     { ok: true,  text: 'David, direct',       detail: 'Same person who built it. Hours, not days.' },
     agency: { ok: false, text: 'Account manager'       },
     diy:    { ok: false, text: 'Forums & YouTube'      },
   },
   {
     icon: Search, label: 'SEO & Visibility',
-    us:     { ok: true,  text: 'Included from day 1',  detail: 'Local SEO, GBP, schema — optimised at launch.' },
+    us:     { ok: true,  text: 'Included from day 1',  detail: 'Local SEO, GBP, schema: optimised at launch.' },
     agency: { ok: false, text: 'Separate contract'     },
     diy:    { ok: false, text: 'Default settings'      },
   },
   {
     icon: Shield, label: 'Ownership & Exit',
-    us:     { ok: true,  text: 'You own everything',   detail: 'Code, domain, CRM data — all yours. Always.' },
+    us:     { ok: true,  text: 'You own everything',   detail: 'Code, domain, CRM data. All yours. Always.' },
     agency: { ok: false, text: 'They own the CMS'      },
     diy:    { ok: false, text: 'Platform lock-in'      },
   },
@@ -143,7 +143,7 @@ export default function Comparison() {
             {/* Column headers */}
             <div className="cmp-thead">
               <div className="cmp-th-cat" style={{ display:'flex', alignItems:'center', justifyContent:'center' }}>
-                <span style={{ fontSize:12, fontWeight:800, letterSpacing:2, textTransform:'uppercase', color:'#9ca3af' }}>Category</span>
+                <span style={{ fontSize:12, fontWeight:800, letterSpacing:2, textTransform:'uppercase', color:'#111827' }}>Category</span>
               </div>
               {/* "Us" header with pulse ring */}
               <div className="cmp-th cmp-th-us">
@@ -229,10 +229,10 @@ export default function Comparison() {
         .comparison-inner { height:100%;display:flex;flex-direction:column;padding:90px 6vw 0;overflow-y:auto; }
         .comparison-inner .panel-cta-wrap { margin-top:auto;padding-top:60px;padding-bottom:clamp(16px,2.5vh,28px); }
 
-        .cmp-eyebrow { font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2AA5A0;margin-bottom:10px; }
+        .cmp-eyebrow { font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#19696a;margin-bottom:10px; }
         .cmp-h2 { font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,3.5vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15;color:#111827;margin-bottom:8px; }
-        .cmp-h2-accent { color:#2AA5A0; }
-        .cmp-sub { font-size:13px;color:#6b7280; }
+        .cmp-h2-accent { color:#19696a; }
+        .cmp-sub { font-size:13px;color:#111827; }
 
         /* Table */
         .cmp-table { display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.05); }
@@ -252,7 +252,7 @@ export default function Comparison() {
           background:linear-gradient(135deg,#2AA5A0,#33BDB8);
           color:#fff;
         }
-        .cmp-th-other { background:#f9fafb;color:#9ca3af; }
+        .cmp-th-other { background:#f9fafb;color:#111827; }
 
         /* Pulse ring on Zap icon */
         .cmp-zap-wrap { position:relative;display:flex;align-items:center;justify-content:center; }
@@ -299,7 +299,7 @@ export default function Comparison() {
         .cmp-row-cat {
           display:flex;align-items:center;gap:10px;
           padding:18px 20px;
-          font-size:15px;font-weight:700;color:#374151;
+          font-size:15px;font-weight:700;color:#111827;
           background:#f9fafb;border-right:1px solid #e5e7eb;
         }
 
@@ -321,9 +321,9 @@ export default function Comparison() {
         .cmp-check-ok { background:#2AA5A0; }
         .cmp-check-no { background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2); }
 
-        .cmp-cell-main { font-size:15px;font-weight:700;color:#6b7280;line-height:1.3; }
+        .cmp-cell-main { font-size:15px;font-weight:700;color:#111827;line-height:1.3; }
         .cmp-cell-main-ok { color:#111827; }
-        .cmp-cell-detail { font-size:12px;color:#2AA5A0;margin-top:3px;line-height:1.4;opacity:.85; }
+        .cmp-cell-detail { font-size:12px;color:#19696a;margin-top:3px;line-height:1.4; }
 
 /* Savings strip */
         .cmp-savings { margin-top:10px; }
@@ -333,9 +333,9 @@ export default function Comparison() {
           border:1px solid rgba(42,165,160,.15);border-radius:12px;
           padding:10px 20px;font-size:12px;
         }
-        .cmp-savings-label { color:#6b7280;font-weight:500; }
+        .cmp-savings-label { color:#111827;font-weight:500; }
         .cmp-savings-bad { color:#f87171;font-weight:800; }
-        .cmp-savings-good { color:#2AA5A0;font-weight:800; }
+        .cmp-savings-good { color:#19696a;font-weight:800; }
         .cmp-savings-big { color:#111827;font-weight:900;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif; }
 
         /* Bottom */

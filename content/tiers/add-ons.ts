@@ -1,10 +1,10 @@
 export const addOnsContent = {
-  metaTitle: 'Add-On Services — Crypto Payments, E-commerce & Accessibility | AIandWEBservices',
+  metaTitle: 'Add-On Services: Crypto Payments, E-commerce & Accessibility | AIandWEBservices',
   metaDescription: 'Enhance any AIandWEBservices tier with crypto payment infrastructure, Shopify or WooCommerce e-commerce, or full WCAG accessibility compliance.',
 
   hero: {
     eyebrow: 'Add-On Services',
-    headline: 'Extend Your System —',
+    headline: 'Extend Your System',
     headlineAccent: 'Specialised Capabilities',
     subheadline: 'Three focused add-ons for businesses ready to go further. Bolt onto any existing tier or start here if you have a specific need.',
   },
@@ -60,8 +60,8 @@ export const addOnsContent = {
         'Need inventory and order automation built in',
       ],
       faq: [
-        { q: 'Shopify or WooCommerce — which is better?', a: "Shopify is easier to manage and has better support. WooCommerce is more flexible and cheaper long-term but needs more maintenance. I\'ll recommend based on your product volume, budget, and tech comfort level." },
-        { q: 'Can I add more than 50 products?', a: "Yes — 50 is the setup baseline. I\'ll migrate or load additional products at an agreed hourly rate, or train you to do it yourself. Most small businesses don\'t need more than 50 to start." },
+        { q: 'Shopify or WooCommerce: which is better?', a: "Shopify is easier to manage and has better support. WooCommerce is more flexible and cheaper long-term but needs more maintenance. I\'ll recommend based on your product volume, budget, and tech comfort level." },
+        { q: 'Can I add more than 50 products?', a: "Yes. 50 is the setup baseline. I\'ll migrate or load additional products at an agreed hourly rate, or train you to do it yourself. Most small businesses don\'t need more than 50 to start." },
         { q: 'How does the AI connect to my store?', a: "Your AI assistant can answer product questions, check order status, and handle basic customer service. Your CRM gets updated with every purchase. Abandoned cart emails can be automated." },
       ],
     },
@@ -88,8 +88,8 @@ export const addOnsContent = {
       ],
       faq: [
         { q: 'Do I legally need this?', a: "In the US, the ADA applies to websites for businesses open to the public. Lawsuits for inaccessible websites have increased sharply. If you serve the public, the legal risk is real." },
-        { q: 'What does WCAG 2.1 Level AA mean?', a: "It\'s the globally accepted standard for web accessibility. Level AA is the target for most legal compliance requirements — it covers things like colour contrast, keyboard navigation, alt text, and form labels." },
-        { q: 'What if my site has more than 40 issues?', a: "Most sites don\'t. If yours does, I\'ll give you a full count after the audit and quote the additional work. The $199 setup covers up to 40 — the most common compliance issues are usually well within that." },
+        { q: 'What does WCAG 2.1 Level AA mean?', a: "It\'s the globally accepted standard for web accessibility. Level AA is the target for most legal compliance requirements. It covers things like colour contrast, keyboard navigation, alt text, and form labels." },
+        { q: 'What if my site has more than 40 issues?', a: "Most sites don\'t. If yours does, I\'ll give you a full count after the audit and quote the additional work. The $199 setup covers up to 40, and the most common compliance issues usually fall well within that." },
       ],
     },
   ],

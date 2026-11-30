@@ -76,7 +76,6 @@ export default function ContactExperience({ standalone = false }) {
           .contact-legal-row{ display:none; }
           .contact-grid{ grid-template-columns:1fr!important; }
           .contact-strip{ grid-template-columns:1fr!important; }
-          #cal-contact-embed{ height:clamp(340px,36vh,460px)!important; }
           form > div[style*="grid-template-columns"] > div{ min-width:0; }
           .contact-flex-inner{ gap:25px; justify-content:flex-start; }
         }
@@ -105,9 +104,9 @@ export default function ContactExperience({ standalone = false }) {
         <motion.div {...fade(0)} className="contact-heading-block" style={{ maxWidth: '700px', margin: '0 auto', textAlign: 'center', flexShrink: 0 }}>
           <div style={{ fontSize: 'clamp(9px, 1.2vw, 11px)', fontWeight: 800, letterSpacing: '3px', textTransform: 'uppercase', color: TEAL, marginBottom: 24 }}>GET IN TOUCH</div>
           <Heading style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(20px, 3.2vw, 38px)', fontWeight: 800, letterSpacing: '-1px', lineHeight: 1.08, color: '#fff', marginBottom: 26 }}>
-            Get a Free AI Audit —<br /><span style={{ color: TEAL }}>From a Miami AI Consultant.</span>
+            Get a Free AI Audit<br /><span style={{ color: TEAL }}>From a Miami AI Consultant.</span>
           </Heading>
-          <p style={{ fontSize: 'clamp(11px, 1.5vw, 13px)', color: 'rgba(255,255,255,.65)', lineHeight: 1.5, maxWidth: '560px', margin: '0 auto' }}>
+          <p style={{ fontSize: 'clamp(11px, 1.5vw, 13px)', color: '#fff', lineHeight: 1.5, maxWidth: '560px', margin: '0 auto' }}>
             Share what you&apos;re working on. I&apos;ll personally review your business and identify exactly where AI, a better website, or SEO would move the needle.
           </p>
         </motion.div>
@@ -145,12 +144,12 @@ export default function ContactExperience({ standalone = false }) {
             }}>
               <div style={{ marginBottom: 10, textAlign: 'center', flexShrink: 0 }}>
                 <div style={{ fontSize: 'clamp(13px, 1.6vw, 15px)', fontWeight: 800, color: '#fff', marginBottom: 3, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Prefer to Talk First?</div>
-                <div style={{ fontSize: 12, color: 'rgba(255,255,255,.6)' }}>
+                <div style={{ fontSize: 12, color: '#fff' }}>
                   <div>30 minutes. No sales pitch.</div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,.45)', marginTop: 2 }}>David&apos;s timezone: EST</div>
+                  <div style={{ fontSize: 11, color: '#fff', marginTop: 2 }}>David&apos;s timezone: EST</div>
                 </div>
               </div>
-              <div ref={calRef} style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
+              <div ref={calRef} style={{ flex: 1, minHeight: 0, overflow: 'hidden', position: 'relative' }}>
                 {calVisible && <CalContactEmbed />}
               </div>
             </div>
@@ -174,7 +173,7 @@ export default function ContactExperience({ standalone = false }) {
             </a>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '38px', height: '38px', minWidth: '38px', borderRadius: '10px', background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#f59e0b' }}><Zap size={17} strokeWidth={1.75} /></div>
-              <div><div style={{ fontSize: 12, fontWeight: 600, color: '#fff', marginBottom: 2 }}>Response Guarantee</div><div style={{ fontSize: 12, color: 'rgba(255,255,255,.7)', lineHeight: 1.4 }}>David personally responds within <strong style={{ color: '#fff' }}>6 hours</strong>.</div></div>
+              <div><div style={{ fontSize: 12, fontWeight: 600, color: '#fff', marginBottom: 2 }}>Response Guarantee</div><div style={{ fontSize: 12, color: '#fff', lineHeight: 1.4 }}>David personally responds within <strong style={{ color: '#fff' }}>6 hours</strong>.</div></div>
             </div>
           </div>
         </motion.div>
@@ -192,14 +191,14 @@ export default function ContactExperience({ standalone = false }) {
           gap: '6px',
           padding: '12px 0 10px',
           fontSize: '11px',
-          color: 'rgba(255,255,255,.35)',
+          color: '#fff',
           marginTop: '16px',
         }}>
           <span>© 2026 AIandWEBservices</span>
           <span style={{ opacity: 0.4 }}>·</span>
-          <button onClick={() => window.openModal && window.openModal('privacy')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,.35)', fontSize: '11px', cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>Privacy</button>
+          <button onClick={() => window.openModal && window.openModal('privacy')} style={{ background: 'none', border: 'none', color: '#fff', fontSize: '11px', cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>Privacy</button>
           <span style={{ opacity: 0.4 }}>·</span>
-          <button onClick={() => window.openModal && window.openModal('terms')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,.35)', fontSize: '11px', cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>Terms</button>
+          <button onClick={() => window.openModal && window.openModal('terms')} style={{ background: 'none', border: 'none', color: '#fff', fontSize: '11px', cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>Terms</button>
           <span style={{ opacity: 0.4 }}>·</span>
           <span>Built in Miami, FL</span>
         </div>

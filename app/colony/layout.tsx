@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Colony — Live Operations',
+  title: 'Colony: Live Operations',
   description: 'Operations dashboard for AI-powered small businesses',
   manifest: '/manifest.json',
   appleWebApp: {

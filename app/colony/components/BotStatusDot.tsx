@@ -63,7 +63,7 @@ export function BotStatusDot({
 
   const tooltipText = !status
     ? `${botId}: no heartbeat data`
-    : `${status.bot_name || botId} — ${cfg.label}` +
+    : `${status.bot_name || botId}, ${cfg.label}` +
       (status.age_minutes !== null ? ` (${formatAge(status.age_minutes ?? 0)} ago)` : '') +
       (status.last_summary ? `\n${status.last_summary}` : '')
 

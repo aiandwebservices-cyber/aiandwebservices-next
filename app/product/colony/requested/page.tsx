@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { MEETING_URL } from '@/lib/contact-channels'
 
 export const metadata: Metadata = {
   title: 'Request Received | Colony | AIandWEBservices',
@@ -39,19 +40,20 @@ export default function ColonyRequestedPage() {
           Thanks. We will be in touch within 24 hours.
         </h1>
 
-        <p className="text-base leading-relaxed mb-10" style={{ color: '#94a3b8' }}>
+        <p className="text-base leading-relaxed mb-10" style={{ color: '#fff' }}>
           David reviews every request personally. While you wait, feel free to book
           a call to talk through your business needs directly.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href="https://cal.com/aiandwebservices/30min"
+            href={MEETING_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-xl px-6 py-3.5 font-bold text-white text-sm transition-all"
             style={{
-              background: '#2AA5A0',
+              background: 'var(--teal-fill)',
+              color: '#fff',
               boxShadow: '0 6px 22px rgba(42,165,160,.4)',
             }}
           >
@@ -61,7 +63,7 @@ export default function ColonyRequestedPage() {
             href="/"
             className="rounded-xl px-6 py-3.5 font-semibold text-sm transition-all"
             style={{
-              color: '#94a3b8',
+              color: '#fff',
               border: '1px solid rgba(255,255,255,0.1)',
             }}
           >

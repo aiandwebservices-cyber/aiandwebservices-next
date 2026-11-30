@@ -48,7 +48,7 @@ export default function SocialPage() {
         body: JSON.stringify({ draft_path: path, new_status: status }),
       });
       const data = await resp.json();
-      setMessage(data.ok ? `Marked ${status} — will publish on next cron tick` : `Failed: ${data.reason || data.error}`);
+      setMessage(data.ok ? `Marked ${status}: will publish on next cron tick` : `Failed: ${data.reason || data.error}`);
       await refresh();
     } catch (e) {
       setMessage(`Error: ${(e as Error).message}`);

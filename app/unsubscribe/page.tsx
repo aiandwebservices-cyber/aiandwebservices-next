@@ -13,7 +13,7 @@ export default async function UnsubscribePage({
         <div className="max-w-md w-full border rounded-lg p-6 text-center">
           <div className="text-4xl mb-4">✓</div>
           <h1 className="text-xl font-bold mb-2">You&apos;re unsubscribed</h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-900">
             You won&apos;t receive any more outreach emails from AIandWEBservices.
           </p>
         </div>
@@ -28,7 +28,7 @@ export default async function UnsubscribePage({
           <h1 className="text-xl font-bold mb-2">
             {error === 'failed' ? 'Something went wrong' : 'Invalid or expired link'}
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-900">
             {error === 'failed'
               ? 'We couldn\'t process your request. Please try again or contact david@aiandwebservices.com.'
               : 'This unsubscribe link is invalid or has expired. Please contact david@aiandwebservices.com directly.'}
@@ -45,7 +45,7 @@ export default async function UnsubscribePage({
       <main className="min-h-screen flex items-center justify-center p-6 bg-white">
         <div className="max-w-md w-full border rounded-lg p-6 text-center">
           <h1 className="text-xl font-bold mb-2">Invalid or expired unsubscribe link</h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-900">
             Please contact david@aiandwebservices.com directly.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default async function UnsubscribePage({
     <main className="min-h-screen flex items-center justify-center p-6 bg-white">
       <div className="max-w-md w-full bg-white border rounded-lg p-6 text-center">
         <h1 className="text-xl font-bold mb-3">Unsubscribe?</h1>
-        <p className="text-sm text-gray-600 mb-6">
+        <p className="text-sm text-gray-900 mb-6">
           You&apos;ll stop receiving outreach emails from AIandWEBservices.
         </p>
         <form method="POST" action={`/api/colony/email/unsubscribe?token=${encodeURIComponent(token!)}`}>

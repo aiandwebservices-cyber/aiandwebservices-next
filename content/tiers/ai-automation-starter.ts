@@ -6,7 +6,7 @@
  */
 
 export const starterContent = {
-  metaTitle: 'AI Automation Starter — Custom AI Automation System for Your Business | AIandWEBservices',
+  metaTitle: 'AI Automation Starter: Custom AI Automation System for Your Business | AIandWEBservices',
   metaDescription:
     'Deploy a custom AI automation system trained on your business in 7–14 days. Handles inquiries, qualifies leads, books calls 24/7. No contracts.',
   ogImage:
@@ -15,14 +15,14 @@ export const starterContent = {
   /** Populated at runtime from lib/pricing.ts via getTier('ai-automation-starter') */
   deliveryTime: '7–14 days',
   yearlyTotal: null,
-  pricingCta: 'Get Started — AI Automation Starter',
+  pricingCta: 'Get Started: AI Automation Starter',
 
   hero: {
     eyebrow: 'AI Automation Starter',
-    headline: 'AI Chatbot for Small Business —',
+    headline: 'AI Chatbot for Small Business',
     headlineAccent: 'Handle Inquiries 24/7',
     subheadline:
-      'A custom AI chatbot for small business owners — trained on your business, handles inquiries, qualifies leads, and books calls while you sleep. Done-for-you in 7–14 days.',
+      'A custom AI chatbot for small business owners. Trained on your business, it handles inquiries, qualifies leads, and books calls while you sleep. Done-for-you in 7–14 days.',
     scrollCta: 'See pricing',
   },
 
@@ -34,7 +34,7 @@ export const starterContent = {
       {
         title: "You're Losing Leads to Speed",
         // Stat is illustrative — soften if challenged.
-        body: "The fastest responder usually wins the deal. You're sleeping, in a meeting, or handling other clients when inquiries come in. Lose even a handful of leads per month to slow response and you're leaving serious money on the table.",
+        body: "The fastest responder usually wins the deal. You're sleeping, in a meeting, or handling other clients when inquiries come in. Lose even a handful of leads per month to slow response and you're leaving money on the table.",
       },
       {
         title: 'Qualifying Takes Forever',
@@ -42,10 +42,10 @@ export const starterContent = {
       },
       {
         title: "You Can't Scale Without Hiring",
-        body: "One person can handle ~30–40 inquiries/month manually. After that, you either hire ($2K–$4K/month) or lose leads. Hiring means payroll, training, turnover—and they can't work 24/7.",
+        body: "One person can handle ~30–40 inquiries/month manually. After that, you either hire ($2K–$4K/month) or lose leads. Hiring means payroll, training, turnover, and they can't work 24/7.",
       },
     ],
-    closingLine: 'AI Automation Starter solves all three — without adding headcount.',
+    closingLine: 'AI Automation Starter solves all three without adding headcount.',
   },
 
   features: [
@@ -99,7 +99,7 @@ export const starterContent = {
       label: 'Days 11–14',
       heading: 'Launch & 30-Day Monitoring',
       description:
-        'AI goes live on your website, handling inquiries 24/7. I monitor the first 30 days. Weekly summaries: How many inquiries? What patterns? Any improvements needed?',
+        'AI goes live on your website, handling inquiries 24/7. I monitor the first 30 days. You get a weekly summary of inquiry volume, common questions, and anything that needs fixing.',
     },
   ],
 
@@ -116,7 +116,7 @@ export const starterContent = {
     'Knowledge base updates and refinement',
     'Monthly performance report',
     'AI retraining (new services, pricing, objections)',
-    'Email support — 6-hour response',
+    'Email support, 6-hour response',
   ],
 
   builtForYouIf: [
@@ -128,7 +128,7 @@ export const starterContent = {
   faq: [
     {
       q: "Won't prospects be annoyed talking to a bot?",
-      a: "Not if it's polite and actually answers their questions. The AI is trained to be helpful, not robotic. Most prospects don't mind — they get an instant answer instead of waiting 6 hours. The AI's job is to answer FAQs and qualify. For real conversations, it hands off to you.",
+      a: "Not if it's polite and answers their questions. The AI is trained to be helpful, not robotic. Most prospects don't mind. They get an instant answer instead of waiting 6 hours. The AI's job is to answer FAQs and qualify. For real conversations, it hands off to you.",
     },
     {
       q: 'What if the AI gives a wrong answer?',
@@ -146,7 +146,7 @@ export const starterContent = {
     {
       q: 'What if I need to change how the AI answers?',
       // TODO: confirm turnaround time claim matches actual SLA
-      a: "Tell me what needs updating in your monthly check-in. I retrain the AI in 1–2 days. New service? New pricing? New availability? All included in the monthly fee.",
+      a: "Tell me what needs updating in your monthly check-in. I retrain the AI in 1–2 days. Updates for new services, prices, or availability are included in the monthly fee.",
     },
     {
       q: 'Can the AI work with my specific CRM/calendar?',
@@ -154,7 +154,7 @@ export const starterContent = {
     },
     {
       q: 'What happens if I want to upgrade to a bigger system?',
-      a: "You move to Presence, Growth, or Revenue Engine. All your training, integrations, and conversation data move with you. You're not starting over — you're adding capabilities. The AI stays and gets smarter.",
+      a: "You move to Presence, Growth, or Revenue Engine. All your training, integrations, and conversation data move with you. You're not starting over. You're adding capabilities. The AI stays and gets smarter.",
     },
   ],
 

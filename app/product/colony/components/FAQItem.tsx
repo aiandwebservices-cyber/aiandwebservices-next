@@ -27,7 +27,7 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
       <div
         className={`overflow-hidden transition-all duration-200 ${open ? 'max-h-80 pb-5' : 'max-h-0'}`}
       >
-        <p className="leading-relaxed" style={{ color: '#94a3b8' }}>{answer}</p>
+        <p className="leading-relaxed" style={{ color: '#fff' }}>{answer}</p>
       </div>
     </div>
   )

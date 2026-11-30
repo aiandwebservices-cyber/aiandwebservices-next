@@ -22,11 +22,11 @@ export const metadata = {
 
 export default function IntroPage() {
   const benefits = [
-    "Honest assessment — are you ready for AI automation or should you start with the basics?",
-    "Identify your biggest opportunity — we'll spot which department will benefit most",
-    "Quick wins — specific actions you can take this week to start capturing value",
-    "Implementation roadmap — clear path forward, no surprises, no fluff",
-    "No sales pitch — just expert guidance tailored to your business",
+    "Honest assessment: are you ready for AI automation, or should you start with the basics?",
+    "Identify your biggest opportunity: we'll spot which department will benefit most",
+    "Quick wins: specific actions you can take this week to start capturing value",
+    "Implementation roadmap: a clear path forward, no surprises",
+    "No sales pitch, only expert guidance on your business",
   ];
 
   return (
@@ -40,7 +40,7 @@ export default function IntroPage() {
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: '800', marginBottom: '8px', lineHeight: '1.15', letterSpacing: '-1px' }}>
             30-Minute Intro Call
           </h1>
-          <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.8)', lineHeight: '1.6', marginBottom: '32px' }}>
+          <p style={{ fontSize: '18px', color: '#fff', lineHeight: '1.6', marginBottom: '32px' }}>
             A free, no-pressure conversation to review your business, identify your biggest AI automation opportunities, and show you exactly where to start.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function IntroPage() {
             {benefits.map((benefit, idx) => (
               <div key={idx} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
                 <CheckCircle size={24} color="#2AA5A0" strokeWidth={2} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <p style={{ fontSize: '16px', color: '#374151', lineHeight: '1.6', margin: 0 }}>
+                <p style={{ fontSize: '16px', color: '#111827', lineHeight: '1.6', margin: 0 }}>
                   {benefit}
                 </p>
               </div>
@@ -85,23 +85,23 @@ export default function IntroPage() {
               <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#111827', marginBottom: '8px' }}>
                 How long is the call?
               </h3>
-              <p style={{ fontSize: '15px', color: '#374151', lineHeight: '1.6', margin: 0 }}>
-                A full 30 minutes. Enough time to actually understand your business and give you specific, useful advice — not a rushed overview.
+              <p style={{ fontSize: '15px', color: '#111827', lineHeight: '1.6', margin: 0 }}>
+                A full 30 minutes. Enough time to understand your business and give you specific advice, not a rushed overview.
               </p>
             </div>
             <div>
               <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#111827', marginBottom: '8px' }}>
                 What do I need to prepare?
               </h3>
-              <p style={{ fontSize: '15px', color: '#374151', lineHeight: '1.6', margin: 0 }}>
-                Nothing formal. Just be ready to tell me about your business, what's taking up your team's time, and where you'd like to grow. If you haven't already, you can also take the <Link href="/checklist" style={{ color: '#2AA5A0', fontWeight: '600', textDecoration: 'none' }}>AI Readiness Checklist</Link> beforehand to clarify your situation.
+              <p style={{ fontSize: '15px', color: '#111827', lineHeight: '1.6', margin: 0 }}>
+                Nothing formal. Just be ready to tell me about your business, what's taking up your team's time, and where you'd like to grow. If you haven't already, you can also take the <Link href="/checklist" style={{ color: '#19696a', fontWeight: '600', textDecoration: 'none' }}>AI Readiness Checklist</Link> beforehand to clarify your situation.
               </p>
             </div>
             <div>
               <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#111827', marginBottom: '8px' }}>
                 Will you try to sell me something?
               </h3>
-              <p style={{ fontSize: '15px', color: '#374151', lineHeight: '1.6', margin: 0 }}>
+              <p style={{ fontSize: '15px', color: '#111827', lineHeight: '1.6', margin: 0 }}>
                 No. This call is about understanding your business and giving you honest advice. If you're a good fit for a paid engagement, we'll talk about options. But only if it makes sense for you.
               </p>
             </div>
@@ -109,7 +109,7 @@ export default function IntroPage() {
               <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#111827', marginBottom: '8px' }}>
                 What if I'm not ready yet?
               </h3>
-              <p style={{ fontSize: '15px', color: '#374151', lineHeight: '1.6', margin: 0 }}>
+              <p style={{ fontSize: '15px', color: '#111827', lineHeight: '1.6', margin: 0 }}>
                 That's fine too. We'll tell you exactly what to do first and when to come back. Some businesses need to get their fundamentals in place before AI automation makes sense.
               </p>
             </div>
@@ -121,8 +121,8 @@ export default function IntroPage() {
           <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#111827', marginBottom: '12px' }}>
             Not sure if you're ready yet?
           </h3>
-          <p style={{ fontSize: '15px', color: '#374151', marginBottom: '24px', lineHeight: '1.6' }}>
-            Take the 5-minute <Link href="/checklist" style={{ color: '#f59e0b', fontWeight: '600', textDecoration: 'underline' }}>AI Readiness Checklist</Link> first to get a clear picture of your situation and what you should focus on.
+          <p style={{ fontSize: '15px', color: '#111827', marginBottom: '24px', lineHeight: '1.6' }}>
+            Take the 5-minute <Link href="/checklist" style={{ color: '#92400e', fontWeight: '600', textDecoration: 'underline' }}>AI Readiness Checklist</Link> first to get a clear picture of your situation and what you should focus on.
           </p>
         </div>
       </section>

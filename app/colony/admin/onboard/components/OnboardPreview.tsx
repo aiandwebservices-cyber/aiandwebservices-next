@@ -39,7 +39,7 @@ export default function OnboardPreview({ preview, onConfirm, onBack, loading }: 
         style={{ background: 'rgba(42,165,160,0.08)', border: '1px solid rgba(42,165,160,0.2)', color: 'var(--colony-accent)' }}
       >
         <span className="text-lg">🔍</span>
-        Review what will be created — no writes until you confirm.
+        Review what will be created: no writes until you confirm.
       </div>
 
       <Section title="Identity">
@@ -56,7 +56,7 @@ export default function OnboardPreview({ preview, onConfirm, onBack, loading }: 
 
       <Section title="EspoCRM records">
         <Row label="Account" value={preview.espoRecords.account.name} />
-        <Row label="Contact" value={`${preview.espoRecords.contact.firstName} ${preview.espoRecords.contact.lastName} — ${preview.espoRecords.contact.email}`} />
+        <Row label="Contact" value={`${preview.espoRecords.contact.firstName} ${preview.espoRecords.contact.lastName}, ${preview.espoRecords.contact.email}`} />
         <Row label="Opportunity" value={`${preview.espoRecords.opportunity.name} · $${preview.espoRecords.opportunity.amount}/mo · ${preview.espoRecords.opportunity.stage}`} />
       </Section>
 

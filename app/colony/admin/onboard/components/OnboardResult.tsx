@@ -34,7 +34,7 @@ export default function OnboardResult({ result, onReset }: Props) {
         <span className="text-xl">{allGood ? '✅' : '⚠️'}</span>
         <div>
           <div className="font-bold text-sm">
-            {allGood ? 'Onboarding complete' : 'Partial success — check failures below'}
+            {allGood ? 'Onboarding complete' : 'Partial success: check failures below'}
           </div>
           <div className="text-xs mt-0.5 opacity-80">
             Cohort ID: <span className="font-mono">{result.cohortId}</span>

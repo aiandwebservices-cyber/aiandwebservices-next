@@ -136,7 +136,7 @@ export async function espoCreateCustomerRecords(
   })
 
   const opp = await espoPost<{ id: string }>('Opportunity', {
-    name: `${input.businessName} — ${input.plan.replace('_', ' ')}`,
+    name: `${input.businessName}, ${input.plan.replace('_', ' ')}`,
     accountId,
     salesStage: 'Active',
     amount: monthlyAmount,
@@ -253,7 +253,7 @@ export async function qdrantBootstrapCohort(cohortId: string): Promise<boolean> 
       cohort_id: cohortId,
       bot_name: 'Scheduler',
       ran_at: new Date().toISOString(),
-      summary: `Cohort ${cohortId} bootstrapped — ready for first agent run.`,
+      summary: `Cohort ${cohortId} bootstrapped: ready for first agent run.`,
       output_ids: [],
     })
 

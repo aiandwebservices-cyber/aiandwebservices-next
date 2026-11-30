@@ -94,7 +94,7 @@ export function BillNyeAccuracyWidget({ cohortId }: { cohortId?: string }) {
 
       <div className="flex items-baseline gap-3 mb-3">
         <div className="text-3xl font-semibold" style={{ color: accuracy30dColor }}>
-          {stats.accuracy_pct_30d !== null ? `${stats.accuracy_pct_30d}%` : '—'}
+          {stats.accuracy_pct_30d !== null ? `${stats.accuracy_pct_30d}%` : 'n/a'}
         </div>
         <div className="text-xs" style={{ color: 'var(--colony-text-secondary)' }}>last 30 days</div>
       </div>

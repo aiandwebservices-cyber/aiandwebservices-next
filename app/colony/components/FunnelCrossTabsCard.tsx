@@ -139,7 +139,7 @@ export function FunnelCrossTabsCard() {
       {!loading && data && (
         <>
           <div style={{ fontSize: '0.7rem', color: 'var(--colony-text-muted)', marginBottom: '0.5rem' }}>
-            Baseline: audit {data.baseline_audit_rate_pct ?? '—'}% · proposal {data.baseline_proposal_rate_pct ?? '—'}% · signed {data.baseline_signed_rate_pct ?? '—'}% ({data.total_leads} leads)
+            Baseline: audit {data.baseline_audit_rate_pct ?? 'n/a'}% · proposal {data.baseline_proposal_rate_pct ?? 'n/a'}% · signed {data.baseline_signed_rate_pct ?? 'n/a'}% ({data.total_leads} leads)
           </div>
 
           {data.notes.length > 0 && (

@@ -34,7 +34,7 @@ function fmtUsd(v: number): string {
 }
 
 function fmtResponse(m: number | null): string {
-  if (m === null) return '—'
+  if (m === null) return 'n/a'
   if (m < 1) return `${Math.round(m * 60)}s`
   if (m < 60) return `${Math.round(m)}m`
   if (m < 1440) return `${(m / 60).toFixed(1)}h`
@@ -110,7 +110,7 @@ export function CustomerKPICard({ cohortId }: { cohortId?: string }) {
           Your Results
         </div>
         <div style={{ fontSize: '0.875rem', color: 'var(--colony-text-secondary)' }}>
-          No data yet — metrics will appear as leads and deals come in.
+          No data yet: metrics will appear as leads and deals come in.
         </div>
       </div>
     )
@@ -254,7 +254,7 @@ export function CustomerKPICard({ cohortId }: { cohortId?: string }) {
             Win Rate (30d)
           </div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--colony-text-primary)', marginTop: '0.4rem' }}>
-            {kpis.win_rate_pct === null ? '—' : `${kpis.win_rate_pct}%`}
+            {kpis.win_rate_pct === null ? 'n/a' : `${kpis.win_rate_pct}%`}
           </div>
           <div style={{ fontSize: '0.7rem', color: 'var(--colony-text-secondary)', marginTop: '0.25rem' }}>
             {kpis.wins_30d} won · {kpis.losses_30d} lost

@@ -116,7 +116,7 @@ export const TIERS: Tier[] = [
   {
     slug: 'ai-automation-starter',
     name: 'AI Automation Starter',
-    tagline: 'Your first AI system — handle inquiries 24/7',
+    tagline: 'Your first AI system: handle inquiries 24/7',
     color: '#f59e0b',
     setupFee: 99,
     monthlyFee: 99,

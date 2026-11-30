@@ -7,11 +7,11 @@ import { notFound, redirect } from 'next/navigation';
 // ─────────────────────────────────────────────────────────────
 const CLIENTS = {
   lotcrm: {
-    name: 'LotCRM — Car Dealership Demo',
+    name: 'LotCRM: Car Dealership Demo',
     url: 'https://lotpilot.ai/dealers/lotcrm',
   },
   example005: {
-    name: 'LotCRM — Car Dealership Demo',
+    name: 'LotCRM: Car Dealership Demo',
     url: 'https://lotpilot.ai/dealers/lotcrm',
   },
 };

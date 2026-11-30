@@ -46,7 +46,7 @@ export function InviteForm({ onInvited }: Props) {
       setRole('staff')
       setTimeout(() => setStatus('idle'), 3000)
     } catch {
-      setError('Network error — please try again')
+      setError('Network error: please try again')
       setStatus('error')
     }
   }

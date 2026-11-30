@@ -37,7 +37,7 @@ export function RoleSelect({ value, onChange, disabled, allowOwner }: Props) {
     >
       {options.map(r => (
         <option key={r.value} value={r.value}>
-          {r.label} — {r.description}
+          {r.label}: {r.description}
         </option>
       ))}
     </select>

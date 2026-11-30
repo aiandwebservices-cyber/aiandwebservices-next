@@ -42,7 +42,7 @@ async function qdrantScroll<T>(
 
     if (res.status === 404) {
       if (process.env.NODE_ENV === 'development') {
-        console.warn(`[Colony] Qdrant: collection '${collection}' not found — returning empty`)
+        console.warn(`[Colony] Qdrant: collection '${collection}' not found: returning empty`)
       }
       return []
     }

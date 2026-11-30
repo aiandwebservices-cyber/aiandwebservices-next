@@ -221,7 +221,7 @@ export default function BlogP5() {
     <div
       ref={containerRef}
       style={{ width: '100%', height: 400, overflow: 'hidden' }}
-      aria-label="Interactive blog posts — hover a card to preview, click to read"
+      aria-label="Interactive blog posts. Hover a card to preview, click to read"
     />
   );
 }

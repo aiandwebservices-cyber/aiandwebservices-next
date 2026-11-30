@@ -29,7 +29,7 @@ async function checkEspoCRM(): Promise<HealthCheck> {
       })
     )
     if (res.ok) return { service: 'EspoCRM', status: 'healthy', latency_ms: ms, detail: `HTTP ${res.status}` }
-    if (res.status === 401) return { service: 'EspoCRM', status: 'degraded', latency_ms: ms, detail: 'HTTP 401 — API key rejected' }
+    if (res.status === 401) return { service: 'EspoCRM', status: 'degraded', latency_ms: ms, detail: 'HTTP 401: API key rejected' }
     return { service: 'EspoCRM', status: 'degraded', latency_ms: ms, detail: `HTTP ${res.status}` }
   } catch (err) {
     return { service: 'EspoCRM', status: 'down', detail: err instanceof Error ? err.message : 'unknown error' }

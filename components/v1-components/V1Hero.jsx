@@ -28,7 +28,7 @@ export default function V1Hero({ service }) {
           <span style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: 700 }}>
             ${service.priceMonthly}
           </span>
-          <span style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)' }}>
+          <span style={{ fontSize: '0.9rem', color: '#fff' }}>
             /mo + ${service.setupFee} setup
           </span>
         </div>

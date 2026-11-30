@@ -74,12 +74,12 @@ function PrCard({ tier }) {
 
 export default function Pricing() {
   return (
-    <section className="panel" id="pricing" style={{scrollMarginTop:'100px'}} aria-label="AIandWEBservices pricing — AI automation and web development packages for small business">
+    <section className="panel" id="pricing" style={{scrollMarginTop:'100px'}} aria-label="AIandWEBservices pricing: AI automation and web development packages for small business">
       <div className="pricing-inner">
         <div className="pricing-header">
           <div className="panel-eyebrow">Pricing</div>
           <h2 className="panel-h2" style={{marginBottom:'24px'}}>Transparent pricing.<span className="pricing-br"><br/></span> No surprises.</h2>
-          <div className="no-contract">No contracts — cancel or pause anytime</div>
+          <div className="no-contract">No contracts. Cancel or pause anytime</div>
           <p className="pricing-crosslinks">
             Scroll up to <a href="#services">Services</a> for detailed descriptions, or <a href="/contact">get a free audit</a> for a personalized recommendation.
           </p>
@@ -91,8 +91,8 @@ export default function Pricing() {
             <div className="cs-emoji"><Bot size={32} color="#60a5fa" strokeWidth={1.75} /></div>
             <div className="cs-body">
               <div className="cs-eyebrow">Standalone · Just the chatbot</div>
-              <div className="cs-title">AI Automation Starter — Your First AI System</div>
-              <div className="cs-desc">A custom AI automation and smart assistant system trained on your business, deployed on your website. Handles enquiries, qualifies leads, books calls, and answers FAQs — 24/7, without you.</div>
+              <div className="cs-title">AI Automation Starter: Your First AI System</div>
+              <div className="cs-desc">A custom AI automation and smart assistant system trained on your business, deployed on your website. Handles enquiries, qualifies leads, books calls, and answers FAQs, 24/7, without you.</div>
               <div className="cs-feats">
                 {AI_STARTER.features.map(f => <span key={f} className="cs-feat">{f}</span>)}
               </div>

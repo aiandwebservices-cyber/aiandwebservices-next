@@ -28,7 +28,7 @@ export default function V1FeatureGrid({ features }) {
             </h3>
             <p style={{
               fontSize: '0.8rem',
-              color: 'var(--muted)',
+              color: 'var(--text)',
               lineHeight: 1.5,
               margin: 0,
             }}>
