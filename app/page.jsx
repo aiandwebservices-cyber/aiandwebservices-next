@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { LocalBusinessSchema, HomepageFAQSchema, HomepageServiceSchema } from '@/components/Schema';
+import { HomepageFAQSchema, HomepageServiceSchema } from '@/components/Schema';
 import Hero from '@/components/panels/Hero';
 import HowItWorks from '@/components/panels/HowItWorks';
 import Comparison from '@/components/panels/Comparison';
@@ -22,7 +22,6 @@ const Modals = dynamic(() => import('@/components/Modals'), { ssr: false });
 export default function Home() {
   return (
     <>
-      <LocalBusinessSchema />
       <HomepageFAQSchema />
       <HomepageServiceSchema />
       <a href="#main-content" className="skip-nav">Skip to main content</a>

@@ -31,17 +31,17 @@ export const viewport = {
 
 export const metadata = {
   title: 'AI Automation for Small Business | AIandWEBservices',
-  description: 'AI chatbots, automation, websites, and SEO for small business — built personally by David Pulis. No agency markup. Free audit in 30 minutes.',
-  keywords: 'ai chatbot for small business, ai chatbot for website, custom ai chatbot, ai assistant for business, business ai assistant, lead capture chatbot, ai answering service, done for you chatbot, chatbot service, chatbot agency, ai automation for small business, ai automation services, ai workflow automation, business automation services, custom ai solutions, custom ai agent, ai for service businesses, small business website design, lead generation website, conversion focused web design, local seo for small business, google business profile optimization, ai seo services, voice ai for business, ai voice agent, voice ai answering service, david pulis, david pulis miami, AIandWEBservices',
-  authors: [{ name: 'David Pulis — AIandWEBservices' }],
+  description: 'AI chatbots, automation, websites, and SEO for small business. Built personally by David Pulis in Miami. No agency markup. Free audit in 30 minutes.',
+  keywords: 'ai chatbot for small business, ai chatbot for website, custom ai chatbot, ai assistant for business, business ai assistant, lead capture chatbot, ai answering service, done for you chatbot, chatbot service, chatbot agency, ai automation for small business, ai automation services, ai workflow automation, business automation services, custom ai solutions, custom ai agent, ai for service businesses, small business website design, lead generation website, conversion focused web design, local seo for small business, google business profile optimization, ai seo services, answer engine optimization, generative engine optimization, aeo, geo, voice ai for business, ai voice agent, voice ai answering service, david pulis, david pulis miami, AIandWEBservices',
+  authors: [{ name: 'David Pulis', url: 'https://www.aiandwebservices.com' }],
   robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
   alternates: { canonical: 'https://www.aiandwebservices.com' },
   openGraph: {
     title: 'AI Automation for Small Business | AIandWEBservices',
-    description: 'AI chatbots, automation, websites, and SEO for small business — built personally by David Pulis.',
+    description: 'AI chatbots, automation, websites, and SEO for small business. Built personally by David Pulis.',
     type: 'website',
     url: 'https://www.aiandwebservices.com',
-    images: [{ url: 'https://www.aiandwebservices.com/og-image.jpg', width: 1200, height: 630, alt: 'AIandWEBservices — AI Agents, Chatbots, Automation and Web Services' }],
+    images: [{ url: 'https://www.aiandwebservices.com/og-image.jpg', width: 1200, height: 630, alt: 'AIandWEBservices: AI agents, chatbots, automation and web services' }],
     siteName: 'AIandWEBservices',
     locale: 'en_US',
   },
@@ -67,13 +67,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`} suppressHydrationWarning={true}>
       <head>
-        <link
-          rel="preload"
-          href="/_next/static/media/636a5ac981f94f8b-s.p.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         {/* Block browser scroll restoration before any rendering — must be synchronous */}
         <script dangerouslySetInnerHTML={{ __html: `
           if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -113,8 +106,8 @@ export default function RootLayout({ children }) {
             });
           })();
         `}} />
-        <meta name="geo.region" content="US" />
-        <meta name="geo.placename" content="United States" />
+        <meta name="geo.region" content="US-FL" />
+        <meta name="geo.placename" content="Miami" />
         <OrganizationSchema />
         <LocalBusinessSchema />
         <WebSiteSchema />
