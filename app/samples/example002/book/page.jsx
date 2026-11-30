@@ -152,7 +152,8 @@ export default function BookPage() {
         .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;line-height:1.15;margin-bottom:.5rem;color:${LIGHT}}
         .section-title em{font-style:italic;color:${EM}}
         @media(max-width:700px){
-          .bk-wrap{padding:3rem 1rem 4rem !important}
+          .bk-wrap{padding:3rem 2rem 4rem !important}
+          .bk-proof{flex-direction:column;border-radius:20px !important}
           .bk-lbl{display:none}
           .bk-line{width:28px !important;margin:0 .35rem !important}
           .bk-g{grid-template-columns:1fr !important}
@@ -179,7 +180,7 @@ export default function BookPage() {
           </p>
 
           {/* Social proof */}
-          <div style={{ display:'inline-flex', alignItems:'center', gap:'.75rem', maxWidth:'100%', flexWrap:'wrap', justifyContent:'center', marginTop:'1.5rem', background:`${EM}10`, border:`1px solid ${EM}25`, borderRadius:50, padding:'.6rem 1.5rem' }}>
+          <div className="bk-proof" style={{ display:'inline-flex', alignItems:'center', gap:'.75rem', marginTop:'1.5rem', background:`${EM}10`, border:`1px solid ${EM}25`, borderRadius:50, padding:'.6rem 1.5rem' }}>
             <div style={{ display:'flex' }}>
               {['photo-1494790108377-be9c29b29330','photo-1507003211169-0a1dd7228f2d','photo-1534528741775-53994a69daeb'].map(id => (
                 <img key={id} src={`https://images.unsplash.com/${id}?w=60&q=80&auto=format,compress`} alt="" style={{ width:28, height:28, borderRadius:'50%', objectFit:'cover', border:`2px solid ${DARK}`, marginLeft:-6 }} />
