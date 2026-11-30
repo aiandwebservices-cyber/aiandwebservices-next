@@ -1,19 +1,20 @@
 import './globals.css';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { OrganizationSchema, LocalBusinessSchema, WebSiteSchema, PersonSchema } from '@/components/Schema';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
+// Self-hosted variable fonts: the Google Fonts fetch at build time failed on Vercel.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['700', '800'],
+const plusJakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '200 800',
   variable: '--font-plus-jakarta',
   display: 'swap',
   preload: true,
