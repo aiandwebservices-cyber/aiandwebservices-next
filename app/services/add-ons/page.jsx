@@ -30,7 +30,12 @@ function AddOnCard({ addon, index }) {
   const [openFaq, setOpenFaq] = useState(null);
   const Icon = ICON_MAP[addon.iconName] || Wallet;
   const colors = ['#2AA5A0','#7C3AED','#059669'];
+  // Lighter shades for text on the dark card, deeper ones for white-text buttons (both pass 4.5:1).
+  const texts = ['#2AA5A0','#a78bfa','#34d399'];
+  const fills = ['#1f7e7a','#6d28d9','#047857'];
   const color = colors[index % colors.length];
+  const text = texts[index % texts.length];
+  const fill = fills[index % fills.length];
 
   return (
     <FadeUp delay={index * 0.12}>
@@ -40,41 +45,41 @@ function AddOnCard({ addon, index }) {
           <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: `${color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
             <Icon size={24} color={color} strokeWidth={1.5} />
           </div>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: color, letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '8px' }}>{addon.tagline}</div>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: text, letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '8px' }}>{addon.tagline}</div>
           <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#fff', lineHeight: 1.2, marginBottom: '12px' }}>{addon.name}</h2>
-          <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.7, margin: 0 }}>{addon.description}</p>
+          <p style={{ fontSize: '14px', color: '#fff', lineHeight: 1.7, margin: 0 }}>{addon.description}</p>
         </div>
 
         {/* Pricing */}
         <div style={{ padding: '20px 28px', background: `${color}0a`, borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', gap: '20px', alignItems: 'center' }}>
           <div>
-            <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginBottom: '4px' }}>Setup</div>
+            <div style={{ fontSize: '11px', color: '#fff', marginBottom: '4px' }}>Setup</div>
             <div style={{ fontSize: '26px', fontWeight: 900, color: '#fff' }}>${addon.setupFee}</div>
           </div>
           <div style={{ width: '1px', height: '36px', background: 'rgba(255,255,255,0.1)' }} />
           <div>
-            <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginBottom: '4px' }}>Monthly</div>
-            <div style={{ fontSize: '26px', fontWeight: 900, color }}>+${addon.monthlyFee}/mo</div>
+            <div style={{ fontSize: '11px', color: '#fff', marginBottom: '4px' }}>Monthly</div>
+            <div style={{ fontSize: '26px', fontWeight: 900, color: text }}>+${addon.monthlyFee}/mo</div>
           </div>
         </div>
 
         {/* Includes */}
         <div style={{ padding: '20px 28px', flex: 1 }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '12px' }}>What's Included</div>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '12px' }}>What's Included</div>
           {addon.includes.map((item, i) => (
             <div key={i} style={{ display: 'flex', gap: '9px', alignItems: 'flex-start', marginBottom: '9px' }}>
               <Check size={13} color={color} strokeWidth={2.5} style={{ marginTop: '3px', flexShrink: 0 }} />
-              <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>{item}</span>
+              <span style={{ fontSize: '13px', color: '#fff', lineHeight: 1.5 }}>{item}</span>
             </div>
           ))}
         </div>
 
         {/* Built for */}
         <div style={{ padding: '16px 28px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '10px' }}>Good Fit If</div>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '10px' }}>Good Fit If</div>
           {addon.builtForYouIf.map((item, i) => (
-            <div key={i} style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, marginBottom: '5px', paddingLeft: '14px', position: 'relative' }}>
-              <span style={{ position: 'absolute', left: 0, color }}>›</span> {item}
+            <div key={i} style={{ fontSize: '13px', color: '#fff', lineHeight: 1.6, marginBottom: '5px', paddingLeft: '14px', position: 'relative' }}>
+              <span style={{ position: 'absolute', left: 0, color: text }}>›</span> {item}
             </div>
           ))}
         </div>
@@ -94,7 +99,7 @@ function AddOnCard({ addon, index }) {
               <AnimatePresence initial={false}>
                 {openFaq === i && (
                   <motion.div key="a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} style={{ overflow: 'hidden' }}>
-                    <div style={{ padding: '0 28px 16px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>{item.a}</div>
+                    <div style={{ padding: '0 28px 16px', fontSize: '13px', color: '#fff', lineHeight: 1.7 }}>{item.a}</div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -104,7 +109,7 @@ function AddOnCard({ addon, index }) {
 
         {/* CTA */}
         <div style={{ padding: '20px 28px' }}>
-          <Link href="/contact" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', background: color, color: '#fff', borderRadius: '12px', fontWeight: 700, fontSize: '14px', textDecoration: 'none', boxShadow: `0 8px 24px ${color}40`, transition: 'all .2s' }}>
+          <Link href="/contact" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', background: fill, color: '#fff', borderRadius: '12px', fontWeight: 700, fontSize: '14px', textDecoration: 'none', boxShadow: `0 8px 24px ${color}40`, transition: 'all .2s' }}>
             Add to My Plan <ArrowRight size={15} />
           </Link>
         </div>
@@ -150,12 +155,12 @@ export default function AddOnsPage() {
               </span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-              style={{ fontSize: '18px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, maxWidth: '520px', margin: '0 auto 36px' }}
+              style={{ fontSize: '18px', color: '#fff', lineHeight: 1.7, maxWidth: '520px', margin: '0 auto 36px' }}
             >
               {c.hero.subheadline}
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', background: ACCENT, color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 28px rgba(42,165,160,0.4)' }}>
+              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', background: 'var(--teal-fill)', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 28px rgba(42,165,160,0.4)' }}>
                 Get a Free Audit <ArrowRight size={16} />
               </Link>
             </motion.div>
@@ -172,8 +177,8 @@ export default function AddOnsPage() {
               <h2 style={{ fontSize: 'clamp(26px,4vw,44px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, letterSpacing: '-0.5px' }}>
                 Pick the Capability You Need
               </h2>
-              <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', marginTop: '14px', maxWidth: '500px', margin: '14px auto 0', lineHeight: 1.7 }}>
-                Each add-on layers onto any existing tier — or stands alone if that&apos;s all you need.
+              <p style={{ fontSize: '16px', color: '#fff', marginTop: '14px', maxWidth: '500px', margin: '14px auto 0', lineHeight: 1.7 }}>
+                Each add-on layers onto any existing tier, or stands alone if that&apos;s all you need.
               </p>
             </div>
           </FadeUp>
@@ -185,35 +190,35 @@ export default function AddOnsPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ padding: 'clamp(72px,10vw,110px) 20px', background: '#080d18', position: 'relative', overflow: 'hidden' }}>
-        <div aria-hidden style={{ position: 'absolute', top: '-30%', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '700px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(42,165,160,0.14) 0%,transparent 60%)', filter: 'blur(80px)', pointerEvents: 'none' }} />
-        <FadeUp>
-          <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'center', position: 'relative' }}>
-            <h2 style={{ fontSize: 'clamp(28px,4.5vw,48px)', fontWeight: 900, color: '#fff', lineHeight: 1.05, letterSpacing: '-1px', marginBottom: '16px' }}>
-              Not Sure Which Add-On?
-            </h2>
-            <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.5)', marginBottom: '36px', lineHeight: 1.7 }}>
-              Book a free audit. I&apos;ll tell you which (if any) makes sense for your business right now.
-            </p>
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 32px', background: ACCENT, color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 10px 36px rgba(42,165,160,0.45)' }}>
-                Get My Free Audit <ArrowRight size={16} />
-              </Link>
-              <Link href="/services/compare" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 24px', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.7)', borderRadius: '50px', fontWeight: 600, fontSize: '15px', textDecoration: 'none' }}>
-                Compare All Plans
-              </Link>
-            </div>
-          </div>
-        </FadeUp>
-      </section>
-
       {/* Tier nav */}
       <div style={{ background: '#080d18', borderTop: '1px solid rgba(255,255,255,0.05)', padding: '20px', display: 'flex', justifyContent: 'center' }}>
         <Link href="/services/compare" style={{ fontSize: '13px', color: ACCENT, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: '1px solid rgba(42,165,160,0.3)', fontWeight: 700 }}>
           ← Compare All Plans
         </Link>
       </div>
+
+      {/* CTA */}
+      <section className="page-end-cta" style={{ background: '#080d18' }}>
+        <div aria-hidden style={{ position: 'absolute', top: '-30%', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '700px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(42,165,160,0.14) 0%,transparent 60%)', filter: 'blur(80px)', pointerEvents: 'none' }} />
+        <FadeUp>
+          <div className="page-end-cta-inner">
+            <h2 style={{ fontSize: 'clamp(28px,4.5vw,48px)', fontWeight: 900, color: '#fff', lineHeight: 1.05, letterSpacing: '-1px', marginBottom: '16px' }}>
+              Not Sure Which Add-On?
+            </h2>
+            <p style={{ fontSize: '16px', color: '#fff', marginBottom: '36px', lineHeight: 1.7 }}>
+              Book a free audit. I&apos;ll tell you which (if any) makes sense for your business right now.
+            </p>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 32px', background: 'var(--teal-fill)', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 10px 36px rgba(42,165,160,0.45)' }}>
+                Get My Free Audit <ArrowRight size={16} />
+              </Link>
+              <Link href="/services/compare" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 24px', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: '50px', fontWeight: 600, fontSize: '15px', textDecoration: 'none' }}>
+                Compare All Plans
+              </Link>
+            </div>
+          </div>
+        </FadeUp>
+      </section>
     </>
   );
 }

@@ -31,7 +31,7 @@ const BODY_PREVIEW_MAX = 600  // truncate previews to keep panel scrollable
 const NICHE_SIGNALS: Record<string, string[]> = {
   dental: [
     'Active Google Ads spending $50–100/day (signal: paying for leads)',
-    'Thin social presence — under 300 Facebook followers, 0 posts in 90 days',
+    'Thin social presence: under 300 Facebook followers, 0 posts in 90 days',
     '5-year-old website with no online booking system',
     'Solo practitioner, no associate dentist listed',
     'No insurance-panel transparency on website',
@@ -39,36 +39,36 @@ const NICHE_SIGNALS: Record<string, string[]> = {
   orthodontics: [
     'Active Google Ads on braces/aligners keywords (spending for patient acquisition)',
     'Thin Instagram presence despite visual-first niche',
-    'No online consultation booking — phone-only intake',
+    'No online consultation booking: phone-only intake',
     'Competitor practices running Invisalign promotions in same zip code',
     'Website last updated 4+ years ago based on outdated UI patterns',
   ],
   'pediatric-dental': [
     'Google Ads running on "children\'s dentist near me" queries',
-    'No parental FAQ or "first visit" page — common new patient trigger missing',
+    'No parental FAQ or "first visit" page: common new patient trigger missing',
     'Instagram thin for a family-facing practice',
     '5-star reviews cited but Google review count under 30',
     'No online scheduling for new patient intake',
   ],
   insurance: [
     'Recently licensed as independent broker (LinkedIn, 6 months ago)',
-    'Website says "Call for quote" — no online form',
+    'Website says "Call for quote": no online form',
     'No presence on Nextdoor or local community groups',
     'Google review count: 12 (low for local market)',
     'Active on LinkedIn but running no content marketing',
   ],
   landscaping: [
     'Active Google Ads but thin landing pages per service type',
-    'No before/after portfolio gallery — high-intent visual trigger missing',
+    'No before/after portfolio gallery: high-intent visual trigger missing',
     'Limited presence in neighborhood Facebook groups (key for local services)',
-    'Google review count under 20 — competitors averaging 80+',
-    'No online quote request system — relies on callbacks only',
+    'Google review count under 20: competitors averaging 80+',
+    'No online quote request system: relies on callbacks only',
   ],
   restaurant: [
     'Running Google Ads but Google Business Profile photo count is low',
-    'No reservation widget — third-party dependency losing direct bookings',
-    'Yelp page claimed but unoptimized — low owner response rate on reviews',
-    'No email capture on website — losing repeat customer potential',
+    'No reservation widget: third-party dependency losing direct bookings',
+    'Yelp page claimed but unoptimized: low owner response rate on reviews',
+    'No email capture on website: losing repeat customer potential',
     'Instagram active but no lead-capture call to action in bio',
   ],
 }
@@ -101,13 +101,13 @@ export function LeadDetailPanel({ lead, draft: propDraft }: LeadDetailPanelProps
 
   let outreachLabel: React.ReactNode
   if (draftLoading) {
-    outreachLabel = 'Outreach Email — loading…'
+    outreachLabel = 'Outreach Email: loading…'
   } else if (propDraft?.delivered) {
-    outreachLabel = <>Outreach Email — <span style={{ color: 'var(--colony-text-primary)' }}>Sent via Instantly</span></>
+    outreachLabel = <>Outreach Email: <span style={{ color: 'var(--colony-text-primary)' }}>Sent via Instantly</span></>
   } else if (propDraft) {
-    outreachLabel = <>Outreach Email — <span style={{ color: 'var(--colony-text-primary)' }}>Draft (not sent)</span></>
+    outreachLabel = <>Outreach Email: <span style={{ color: 'var(--colony-text-primary)' }}>Draft (not sent)</span></>
   } else {
-    outreachLabel = <>Outreach Email — <span style={{ color: 'var(--colony-text-secondary)' }}>No outreach email yet</span></>
+    outreachLabel = <>Outreach Email: <span style={{ color: 'var(--colony-text-secondary)' }}>No outreach email yet</span></>
   }
 
   const signals = getSignals(lead.niche)

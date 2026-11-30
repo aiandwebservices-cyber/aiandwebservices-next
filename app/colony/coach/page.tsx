@@ -135,7 +135,7 @@ export default function CoachPage() {
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-zinc-100">Coach Proposals</h1>
         <p className="text-sm text-zinc-400 mt-1">
-          Coach watches your pipelines and proposes config changes. Nothing applies automatically — you approve each change.
+          Coach watches your pipelines and proposes config changes. Nothing applies automatically: you approve each change.
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export default function CoachPage() {
                     )}
                   </div>
                   <div className="text-xs text-zinc-500">
-                    {p.has_hints ? `${p.hints.length} apply hints` : 'No apply hints — manual review only'}
+                    {p.has_hints ? `${p.hints.length} apply hints` : 'No apply hints: manual review only'}
                   </div>
                 </div>
                 <button
@@ -242,7 +242,7 @@ export default function CoachPage() {
                 <span className={row.status === 'SUCCESS' ? 'text-emerald-400' : 'text-red-400'}>{row.action}</span>
                 <span className="ml-2 text-zinc-300">{row.proposal_section}</span>
                 <span className="ml-2 text-zinc-500 truncate">{row.target_file}</span>
-                {row.error_message && <span className="ml-2 text-red-400">— {row.error_message}</span>}
+                {row.error_message && <span className="ml-2 text-red-400">: {row.error_message}</span>}
                 {row.rolled_back_at && <span className="ml-2 text-amber-400">[rolled back]</span>}
               </div>
               <div className="ml-3 flex items-center gap-2">

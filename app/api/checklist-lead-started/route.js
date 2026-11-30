@@ -51,7 +51,7 @@ export async function POST(req) {
       console.error('[checklist-lead-started] HubSpot fetch error:', err.message);
     }
   } else {
-    console.warn('[checklist-lead-started] HUBSPOT_TOKEN not set — skipping HubSpot upsert');
+    console.warn('[checklist-lead-started] HUBSPOT_TOKEN not set, skipping HubSpot upsert');
   }
 
   // ── 2. n8n Workflow 1: fire-and-forget ──

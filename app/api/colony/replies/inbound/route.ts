@@ -35,7 +35,7 @@ interface ClassifyResult {
 
 function verifyResendSignature(rawBody: string, signature: string): boolean {
   if (!RESEND_WEBHOOK_SECRET) {
-    console.warn('[replies/inbound] RESEND_WEBHOOK_SECRET not set — skipping sig verification')
+    console.warn('[replies/inbound] RESEND_WEBHOOK_SECRET not set: skipping sig verification')
     return true
   }
   const expected = createHmac('sha256', RESEND_WEBHOOK_SECRET).update(rawBody).digest('hex')

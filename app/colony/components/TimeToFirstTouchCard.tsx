@@ -27,7 +27,7 @@ interface Stats {
 }
 
 function formatMinutes(m: number | null): string {
-  if (m === null) return '—';
+  if (m === null) return 'n/a';
   if (m < 1) return `${Math.round(m * 60)}s`;
   if (m < 60) return `${Math.round(m)}m`;
   if (m < 1440) return `${(m / 60).toFixed(1)}h`;

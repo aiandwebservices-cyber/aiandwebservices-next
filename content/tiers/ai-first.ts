@@ -1,12 +1,12 @@
 export const aiFirstContent = {
-  metaTitle: 'AI-First — Advanced AI Automation + Voice AI + Social AI | AIandWEBservices',
+  metaTitle: 'AI-First: Advanced AI Automation + Voice AI + Social AI | AIandWEBservices',
   metaDescription: 'Run a bigger business with the same team. Voice AI, advanced AI assistant, automation pipelines, and social media AI. No contracts.',
   deliveryTime: '4–6 weeks',
-  pricingCta: 'Get Started — AI-First',
+  pricingCta: 'Get Started: AI-First',
 
   hero: {
     eyebrow: 'AI-First',
-    headline: 'Voice AI for Business —',
+    headline: 'Voice AI for Business',
     headlineAccent: 'Replace Manual Work With AI',
     subheadline: 'Voice AI for business handles your calls like an AI phone receptionist. Advanced AI handles your knowledge base. Social AI handles your content. Run a bigger small business with the same team.',
     scrollCta: 'See pricing',
@@ -22,20 +22,20 @@ export const aiFirstContent = {
       },
       {
         title: 'Your AI Can\'t Answer Complex Questions',
-        body: 'A basic chatbot handles FAQs. But when a lead asks something nuanced — about pricing, process, or fit — it breaks down. An advanced AI trained on your knowledge base handles the hard questions.',
+        body: 'A basic chatbot handles FAQs. But when a lead asks something nuanced about pricing, process, or fit, it breaks down. An advanced AI trained on your knowledge base handles the hard questions.',
       },
       {
         title: 'Social Content Takes Hours You Don\'t Have',
-        body: 'You know you should post consistently. But creating daily content takes time you don\'t have. AI social automation generates and schedules 365 posts per year — without you.',
+        body: 'You know you should post consistently. But creating daily content takes time you don\'t have. AI social automation generates and schedules 365 posts per year, without you.',
       },
     ],
-    closingLine: 'AI-First is the system for businesses ready to operate at the next level.',
+    closingLine: 'AI-First is for businesses ready to hand most of the repetitive work to AI.',
   },
 
   features: [
-    { iconName: 'Phone', name: 'Voice AI', description: 'AI answers calls, books appointments, and handles inquiries — 24/7.' },
+    { iconName: 'Phone', name: 'Voice AI', description: 'AI answers calls, books appointments, and handles inquiries, 24/7.' },
     { iconName: 'Bot', name: 'Advanced Automation', description: 'Custom multi-step AI workflows handle complex, repetitive tasks.' },
-    { iconName: 'Brain', name: 'Advanced AI Assistant', description: 'AI trained on your full knowledge base — handles complex queries across every channel.' },
+    { iconName: 'Brain', name: 'Advanced AI Assistant', description: 'AI trained on your full knowledge base and handles complex queries across every channel.' },
     { iconName: 'Share2', name: 'Social Automation', description: 'AI generates and schedules social media posts daily.' },
   ],
 
@@ -43,7 +43,7 @@ export const aiFirstContent = {
     { label: 'Week 1', heading: 'Strategy & System Audit', description: '3-hour deep-dive. I audit every tool, workflow, and process in your business. We map what gets automated, what gets AI, and what gets a dashboard metric.' },
     { label: 'Weeks 2–4', heading: 'Deploy Systems', description: 'Voice AI provisioned and trained. Advanced AI assistant built and trained on your knowledge base. Automation pipelines deployed. Social automation scheduled.' },
     { label: 'Month 2', heading: 'Full System Go-Live', description: 'Everything goes live with close monitoring. Weekly check-ins. I\'m watching every metric. If something\'s wrong, I catch it before you do.' },
-    { label: 'Ongoing', heading: 'Weekly → Monthly', description: 'Weekly check-ins for the first 3 months. Monthly after that. The system gets smarter with data — I tune it every month based on real performance.' },
+    { label: 'Ongoing', heading: 'Weekly → Monthly', description: 'Weekly check-ins for the first 3 months. Monthly after that. The system gets smarter with data. I tune it every month based on real performance.' },
   ],
 
   setupIncludes: [
@@ -71,10 +71,10 @@ export const aiFirstContent = {
   ],
 
   faq: [
-    { q: 'How does Voice AI actually work?', a: "I provision a phone number connected to an AI that knows your business. It answers calls with your name, handles common questions, books appointments to your calendar, and escalates to you when something needs a human. Most callers don\'t know it\'s AI." },
-    { q: 'What is the advanced AI assistant?', a: "It's an AI trained on your full business knowledge base — your services, pricing, process, FAQs, case studies, and tone. Unlike a basic chatbot, it handles nuanced questions and complex conversations across your website, CRM, and other channels." },
-    { q: 'How many social posts does the AI generate?', a: "I configure it to your target frequency — typically 1 per day. The AI pulls from your services, local events, industry news, and past content to generate relevant posts. You can review before publishing or let it auto-post." },
-    { q: 'Is there a setup period before the systems work?', a: "Yes — the first 4–6 weeks are build and testing. You won\'t see full output until month 2. I\'m transparent about this. The systems need data and time to optimise." },
+    { q: 'How does Voice AI work?', a: "I provision a phone number connected to an AI that knows your business. It answers calls with your name, handles common questions, books appointments to your calendar, and escalates to you when something needs a human. Most callers don\'t know it\'s AI." },
+    { q: 'What is the advanced AI assistant?', a: "It's an AI trained on your full business knowledge base: your services, pricing, process, FAQs, case studies, and tone. Unlike a basic chatbot, it handles nuanced questions and complex conversations across your website, CRM, and other channels." },
+    { q: 'How many social posts does the AI generate?', a: "I configure it to your target frequency, typically 1 per day. The AI pulls from your services, local events, industry news, and past content to generate relevant posts. You can review before publishing or let it auto-post." },
+    { q: 'Is there a setup period before the systems work?', a: "Yes. The first 4–6 weeks are build and testing. You won\'t see full output until month 2. I\'m transparent about this. The systems need data and time to optimise." },
     { q: 'Can I start here without the lower tiers?', a: "Yes. You don\'t need to have gone through Presence or Growth first. AI-First is a standalone engagement. I\'ll build what\'s missing as part of setup." },
   ],
 

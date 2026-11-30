@@ -4,7 +4,7 @@ import { qdrantUpdateEmailSendStatus } from '@/lib/colony/qdrant'
 export async function POST(req: Request) {
   const secret = process.env.RESEND_WEBHOOK_SECRET
   if (!secret) {
-    console.warn('[Colony Email Webhook] RESEND_WEBHOOK_SECRET not set — skipping verification')
+    console.warn('[Colony Email Webhook] RESEND_WEBHOOK_SECRET not set: skipping verification')
   }
 
   const payload = await req.text()

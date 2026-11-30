@@ -111,7 +111,7 @@ export function buildPreview(
         email: input.primaryContactEmail,
       },
       opportunity: {
-        name: `${input.businessName} — ${input.plan.replace('_', ' ')}`,
+        name: `${input.businessName}, ${input.plan.replace('_', ' ')}`,
         stage: 'Active',
         amount: pricing.monthly,
       },
@@ -204,7 +204,7 @@ export async function executeOnboarding(
     )
     result.steps.squareTagged = { success, customerId: customerId ?? undefined }
     if (!success && !customerId) {
-      result.steps.squareTagged.error = 'Customer not found in Square — tag manually'
+      result.steps.squareTagged.error = 'Customer not found in Square. Tag it manually.'
     }
   } catch (err) {
     result.steps.squareTagged = {
@@ -230,7 +230,7 @@ export async function executeOnboarding(
       type: 'welcome_email',
       to: input.primaryContactEmail,
       subject: `Welcome to Colony, ${input.primaryContactFirstName}`,
-      body: `Hi ${input.primaryContactFirstName}, David here from AIandWEBservices. Your Colony dashboard is ready. Log in at https://colony.aiandwebservices.com/colony — your invite is on its way. Reach out any time with questions.`,
+      body: `Hi ${input.primaryContactFirstName}, David here from AIandWEBservices. Your Colony dashboard is ready. Log in at https://colony.aiandwebservices.com/colony. Your invite is on its way. Reach out any time with questions.`,
       cohortId,
     })
     result.steps.welcomeEmail = { success: true }

@@ -21,7 +21,7 @@ function LeadFunnelMockup() {
   ];
   return (
     <div style={{ borderRadius: '20px', background: '#111827', border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 24px 72px rgba(0,0,0,0.45)', padding: '28px', maxWidth: '400px', margin: '0 auto' }}>
-      <div style={{ fontSize: '13px', fontWeight: 700, color: 'rgba(255,255,255,0.5)', marginBottom: '20px', textTransform: 'uppercase', letterSpacing: '1px' }}>Lead Funnel</div>
+      <div style={{ fontSize: '13px', fontWeight: 700, color: '#fff', marginBottom: '20px', textTransform: 'uppercase', letterSpacing: '1px' }}>Lead Funnel</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {steps.map((step, i) => (
           <motion.div key={i} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.15, duration: 0.4 }}>
@@ -34,7 +34,7 @@ function LeadFunnelMockup() {
                   style={{ height: '100%', background: `linear-gradient(90deg,${step.color}22,${step.color}44)`, borderRadius: '6px', border: `1px solid ${step.color}44` }}
                 />
               </div>
-              <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', width: '32px', textAlign: 'right', flexShrink: 0 }}>{step.w}</div>
+              <div style={{ fontSize: '12px', color: '#fff', width: '32px', textAlign: 'right', flexShrink: 0 }}>{step.w}</div>
             </div>
           </motion.div>
         ))}

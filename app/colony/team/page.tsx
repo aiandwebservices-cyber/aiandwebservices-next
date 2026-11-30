@@ -59,10 +59,10 @@ export default function TeamPage() {
       >
         <p style={{ fontSize: 12, color: 'var(--colony-text-secondary)', margin: 0 }}>
           <strong style={{ color: 'var(--colony-text-primary)' }}>Roles:</strong>{' '}
-          <span style={{ marginRight: 12 }}><strong>Owner</strong> — full access</span>
-          <span style={{ marginRight: 12 }}><strong>Admin</strong> — full access except onboarding</span>
-          <span style={{ marginRight: 12 }}><strong>Staff</strong> — view + send emails</span>
-          <span><strong>Viewer</strong> — read-only</span>
+          <span style={{ marginRight: 12 }}><strong>Owner</strong>: full access</span>
+          <span style={{ marginRight: 12 }}><strong>Admin</strong>: full access except onboarding</span>
+          <span style={{ marginRight: 12 }}><strong>Staff</strong>: view + send emails</span>
+          <span><strong>Viewer</strong>: read-only</span>
         </p>
       </section>
     </main>

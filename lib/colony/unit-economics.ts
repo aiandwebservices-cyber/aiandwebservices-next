@@ -376,14 +376,14 @@ export async function fetchUnitEconomics(
   if (botRuns.length > 0 && runsWithCost === 0) {
     warnings.push(
       `bot_runs has ${botRuns.length} entries in window but 0 have cost_usd. ` +
-        `Cost-tracking instrumentation hasn't shipped yet — cost-per-stage will be 0.`
+        `Cost-tracking instrumentation hasn't shipped yet: cost-per-stage will be 0.`
     )
   }
   if (leadsCount === 0 && botRuns.length > 0) {
-    warnings.push('EspoCRM returned 0 leads in window despite bot activity — confirm Lead.createdAt filter and stage names.')
+    warnings.push('EspoCRM returned 0 leads in window despite bot activity: confirm Lead.createdAt filter and stage names.')
   }
   warnings.push(
-    'Stage mapping is approximate. EspoCRM lacks explicit Audit Scheduled/Proposal Sent stages — using Lead.status proxies (Assigned, In Process) and Opportunity.stage in {Lead, Active}.'
+    'Stage mapping is approximate. EspoCRM lacks explicit Audit Scheduled/Proposal Sent stages: using Lead.status proxies (Assigned, In Process) and Opportunity.stage in {Lead, Active}.'
   )
 
   // Prefer Anthropic-billed total when available; otherwise fall back to bot_runs sum.

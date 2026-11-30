@@ -65,7 +65,7 @@ export default function BotRoster() {
           style={{ fontSize: 12, color: 'var(--colony-text-secondary)' }}
         >
           <span className="colony-pulse" aria-hidden="true" />
-          {bots.length} agents · Last run {mostRecentRun ? formatLastRun(mostRecentRun) : '—'}
+          {bots.length} agents · Last run {mostRecentRun ? formatLastRun(mostRecentRun) : 'n/a'}
         </p>
       </div>
       <div className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>

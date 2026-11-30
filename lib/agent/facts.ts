@@ -20,7 +20,7 @@ import {
   RESPONSE_GUARANTEE,
 } from '../contact-channels.ts';
 import { GUARANTEE } from '../guarantee-content.ts';
-import { HOMEPAGE_FAQS, SCHEMA_FAQS } from '../homepage-faq.ts';
+import { HOMEPAGE_FAQS } from '../homepage-faq.ts';
 import { getTier, TIERS } from '../pricing.ts';
 import { COLONY_FAQS, COLONY_HERO, COLONY_INCLUDED, COLONY_STEPS, COLONY_VIEWS, COLONY_WHO } from '../product-colony.ts';
 
@@ -243,7 +243,6 @@ type FaqHit = { question: string; answer: string; source: string };
 function allFaqs(): FaqHit[] {
   const hits: FaqHit[] = [];
   for (const faq of HOMEPAGE_FAQS) hits.push({ question: faq.q, answer: faq.a, source: page('/#faq') });
-  for (const faq of SCHEMA_FAQS) hits.push({ question: faq.q, answer: faq.a, source: page('/#faq') });
   for (const slug of Object.keys(TIER_COPY)) {
     for (const faq of TIER_COPY[slug].faq ?? []) {
       hits.push({ question: faq.q, answer: faq.a, source: page(`/services/${slug}`) });
@@ -268,5 +267,5 @@ export function searchFaq(q?: unknown) {
 export const SITE = {
   name: 'AIandWEBservices',
   url: ORIGIN,
-  summary: 'AI chatbots, automation, websites, and SEO for small business — built personally by David Pulis. No agency markup. Free audit in 30 minutes.',
+  summary: 'AIandWEBservices builds AI chatbots, automation, websites, and SEO (including AEO and GEO, so AI answer engines can find and cite you) for small businesses. David Pulis does the work personally, from Miami. No agency markup. Free audit in 30 minutes.',
 };

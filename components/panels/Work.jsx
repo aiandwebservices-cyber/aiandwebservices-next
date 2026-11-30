@@ -74,7 +74,7 @@ export default function Work() {
           <motion.div {...f(0)} style={{ marginBottom:24, textAlign:'center' }}>
             <div className="wk-eyebrow">SAMPLE WORK</div>
             <h2 className="wk-h2">Built for your business.<br/><span className="wk-h2-accent">Not from a template.</span></h2>
-            <p className="wk-sub">Click a sample to see the real page — built for that industry.</p>
+            <p className="wk-sub">Click a sample to see the real page, built for that industry.</p>
           </motion.div>
 
           {/* Tab selector row */}
@@ -87,7 +87,7 @@ export default function Work() {
                 style={{
                   borderColor: active === i ? `${smp.accent}60` : 'rgba(0,0,0,.08)',
                   background:  active === i ? `${smp.accent}12` : 'rgba(255,255,255,.7)',
-                  color:       active === i ? smp.accent : '#6b7280',
+                  color:       active === i ? smp.accent : '#111827',
                 }}
               >
                 <span style={{ fontSize:22 }}>{smp.emoji}</span>
@@ -153,10 +153,10 @@ export default function Work() {
         .work-inner { height:100%;display:flex;flex-direction:column;padding:90px 6vw 0;overflow-y:auto; }
         .work-inner .panel-cta-wrap { margin-top:auto;padding-top:60px;padding-bottom:clamp(16px,2.5vh,28px); }
 
-        .wk-eyebrow { display:block;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2AA5A0;margin-bottom:10px; }
+        .wk-eyebrow { display:block;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#19696a;margin-bottom:10px; }
         .wk-h2 { font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,3.5vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15;color:#111827;margin-bottom:6px; }
-        .wk-h2-accent { color:#2AA5A0; }
-        .wk-sub { font-size:13px;color:#6b7280;line-height:1.6; }
+        .wk-h2-accent { color:#19696a; }
+        .wk-sub { font-size:13px;color:#111827;line-height:1.6; }
 
         /* Tab row */
         .wk-tabs { display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;justify-content:center; }
@@ -186,7 +186,7 @@ export default function Work() {
         }
         .wk-url {
           flex:1;background:rgba(255,255,255,.07);border-radius:6px;
-          padding:4px 12px;font-size:11px;color:rgba(255,255,255,.45);
+          padding:4px 12px;font-size:11px;color:#fff;
           text-align:center;font-family:monospace;
           white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
         }

@@ -34,7 +34,7 @@ function buildQaTableHtml(answers) {
     } else if (val === false) {
       answerCell = `<span style="background:#dc2626;color:#fff;font-weight:700;padding:3px 10px;border-radius:4px;font-size:13px;">NO</span>`;
     } else {
-      answerCell = `<span style="color:#9ca3af;font-style:italic;">— not answered —</span>`;
+      answerCell = `<span style="color:#9ca3af;font-style:italic;">Not answered</span>`;
     }
     return `<tr style="background:${bg};"><td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;color:#111827;">Q${num}. ${text}</td><td style="padding:12px 16px;border-bottom:1px solid #e5e7eb;white-space:nowrap;text-align:center;">${answerCell}</td></tr>`;
   });
@@ -53,7 +53,7 @@ function buildQaPlainText(answers) {
 function buildNoteBody({ companyName, source, answers, score, answeredCount, submittedAt }) {
   const div = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
   const header = [
-    `AI Readiness Checklist — Submitted ${submittedAt}`,
+    `AI Readiness Checklist: Submitted ${submittedAt}`,
     `Score: ${score}/20 yes answers`,
     `Answered: ${answeredCount}/20 questions`,
     `Source: ${source}`,
@@ -156,14 +156,14 @@ export async function POST(req) {
       console.error('[checklist-submit] HubSpot notes error:', err.message);
     }
   } else {
-    console.warn('[checklist-submit] HUBSPOT_TOKEN not set — skipping HubSpot note');
+    console.warn('[checklist-submit] HUBSPOT_TOKEN not set, skipping HubSpot note');
   }
 
   // ── 3. Forward to n8n Workflow ──
   const webhookUrl = process.env.N8N_CHECKLIST_WEBHOOK;
   if (!webhookUrl) {
     console.error('[checklist-submit] N8N_CHECKLIST_WEBHOOK not set');
-    return Response.json({ success: false, error: 'Webhook not configured — contact david@aiandwebservices.com' }, { status: 500 });
+    return Response.json({ success: false, error: 'Webhook not configured. Contact david@aiandwebservices.com' }, { status: 500 });
   }
 
   try {

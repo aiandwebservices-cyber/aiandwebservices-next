@@ -79,23 +79,23 @@ export default function AcceptInvitePage() {
         </div>
 
         {status === 'loading' && (
-          <p style={{ color: 'rgba(255,255,255,.6)', fontSize: 14 }}>Loading…</p>
+          <p style={{ color: '#fff', fontSize: 14 }}>Loading…</p>
         )}
         {status === 'accepting' && (
-          <p style={{ color: 'rgba(255,255,255,.6)', fontSize: 14 }}>Accepting your invitation…</p>
+          <p style={{ color: '#fff', fontSize: 14 }}>Accepting your invitation…</p>
         )}
         {status === 'done' && (
           <>
-            <p style={{ color: 'rgba(255,255,255,.85)', fontSize: 15, fontWeight: 600, marginBottom: 6 }}>
+            <p style={{ color: '#fff', fontSize: 15, fontWeight: 600, marginBottom: 6 }}>
               You're in!
             </p>
-            <p style={{ color: 'rgba(255,255,255,.5)', fontSize: 13 }}>
+            <p style={{ color: '#fff', fontSize: 13 }}>
               Redirecting to Colony…
             </p>
           </>
         )}
         {status === 'no-invite' && (
-          <p style={{ color: 'rgba(255,255,255,.5)', fontSize: 13 }}>
+          <p style={{ color: '#fff', fontSize: 13 }}>
             No pending invitation found. Redirecting…
           </p>
         )}

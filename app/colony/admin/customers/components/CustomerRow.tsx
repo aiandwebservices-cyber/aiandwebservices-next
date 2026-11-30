@@ -4,7 +4,7 @@ import ImpersonateButton from './ImpersonateButton'
 import MarkChurnedButton from './MarkChurnedButton'
 
 function formatLastActive(iso: string | null): string {
-  if (!iso) return '—'
+  if (!iso) return 'n/a'
   const diffMs = Date.now() - new Date(iso).getTime()
   const h = Math.floor(diffMs / 3600000)
   if (h < 1) return 'just now'
@@ -55,7 +55,7 @@ export default function CustomerRow({ summary }: { summary: CustomerSummary }) {
             {summary.alert_count}
           </span>
         ) : (
-          <span style={{ color: 'var(--colony-text-secondary)' }}>—</span>
+          <span style={{ color: 'var(--colony-text-secondary)' }}>n/a</span>
         )}
       </td>
       <td className="px-4 py-3">

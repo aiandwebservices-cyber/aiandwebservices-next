@@ -44,7 +44,7 @@ export default function AdminHomePage() {
   return (
     <div>
       <p className="text-sm mb-8" style={{ color: 'var(--colony-text-secondary)' }}>
-        Select a tool below. Each action is logged and idempotent — safe to re-run if something fails.
+        Select a tool below. Each action is logged and idempotent: safe to re-run if something fails.
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {TOOLS.map(({ href, icon: Icon, title, description }) => (

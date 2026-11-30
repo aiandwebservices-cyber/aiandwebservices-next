@@ -11,7 +11,7 @@ const SAMPLES = [
     tagline: 'The CRM built for car dealers.',
     accent: '#D4AF37',
     bg: '#0a0a0a',
-    desc: 'Full dealer CRM demo with inventory management, lead tracking, AI follow-up, and finance tools — powered by LotPilot.',
+    desc: 'Full dealer CRM demo with inventory management, lead tracking, AI follow-up, and finance tools, powered by LotPilot.',
     tags: ['CRM', 'Dealership', 'LotPilot'],
     href: '/samples/lotcrm',
   },
@@ -117,8 +117,8 @@ export default function SamplesPage() {
               actually convert.
             </span>
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 2.5rem' }}>
-            Browse 4 fully-built sample sites across different industries. Each one is custom-designed, scroll-animated, and ready to deploy for your business.
+          <p style={{ color: '#fff', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 2.5rem' }}>
+            Browse 4 fully-built sample sites across different industries. Each one is custom-designed, scroll-animated, and ready to deploy.
           </p>
           {/* Sample selector pills */}
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -132,7 +132,7 @@ export default function SamplesPage() {
                     ? sample.accent
                     : 'rgba(255,255,255,0.06)',
                   boxShadow: i === idx ? `0 0 20px ${sample.accent}50` : 'none',
-                  color: i === idx ? '#000' : 'rgba(255,255,255,0.7)',
+                  color: i === idx ? '#000' : '#fff',
                   fontSize: 13, fontWeight: 700,
                   transition: 'all 0.25s',
                   outline: 'none',
@@ -158,7 +158,7 @@ export default function SamplesPage() {
             style={{
               flexShrink: 0, width: 44, height: 44, borderRadius: '50%',
               background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-              color: 'rgba(255,255,255,0.7)', fontSize: 18, cursor: 'pointer',
+              color: '#fff', fontSize: 18, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all 0.2s', outline: 'none',
             }}
@@ -174,9 +174,7 @@ export default function SamplesPage() {
           >
             {/* number + label row */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: '1.5rem' }}>
-              <span style={{ fontSize: '5rem', fontWeight: 900, color: 'rgba(255,255,255,0.04)', letterSpacing: '-4px', lineHeight: 1, userSelect: 'none' }}>
-                {s.label}
-              </span>
+              <span aria-hidden className="sample-ghost" data-n={s.label} style={{ fontSize: '5rem', fontWeight: 900, color: 'rgba(255,255,255,0.04)', letterSpacing: '-4px', lineHeight: 1, userSelect: 'none' }} />
               <div>
                 <div style={{ color: s.accent, fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 4 }}>{s.industry}</div>
                 <div style={{ color: '#fff', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.5px' }}>{s.name}</div>
@@ -202,15 +200,16 @@ export default function SamplesPage() {
                 </div>
                 <div style={{
                   background: 'rgba(255,255,255,0.07)', borderRadius: 6, padding: '4px 16px',
-                  color: 'rgba(255,255,255,0.4)', fontSize: 11, fontFamily: 'monospace',
+                  color: '#fff', fontSize: 11, fontFamily: 'monospace',
+                  minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: '0 8px',
                 }}>
                   aiandwebservices.com/samples/{s.id}
                 </div>
-                <div style={{ width: 60 }} />
+                <div className="sample-bar-spacer" style={{ width: 60 }} />
               </div>
 
               {/* device mockup area */}
-              <div style={{
+              <div className="sample-devices" style={{
                 padding: '2.5rem',
                 background: `linear-gradient(160deg, ${s.bg}ee 0%, #080810 100%)`,
                 display: 'grid',
@@ -365,7 +364,7 @@ export default function SamplesPage() {
                 background: 'rgba(0,0,0,0.3)',
               }}>
                 <div>
-                  <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, marginBottom: 8 }}>{s.desc}</p>
+                  <p style={{ color: '#fff', fontSize: 14, marginBottom: 8 }}>{s.desc}</p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {s.tags.map(t => (
                       <span key={t} style={{
@@ -395,7 +394,7 @@ export default function SamplesPage() {
             style={{
               flexShrink: 0, width: 44, height: 44, borderRadius: '50%',
               background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-              color: 'rgba(255,255,255,0.7)', fontSize: 18, cursor: 'pointer',
+              color: '#fff', fontSize: 18, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all 0.2s', outline: 'none',
             }}
@@ -405,17 +404,19 @@ export default function SamplesPage() {
         </div>
 
         {/* Dot indicators */}
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: '1.75rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 0, justifyContent: 'center', marginTop: '1.75rem', alignItems: 'center' }}>
           {SAMPLES.map((sample, i) => (
             <button
               key={sample.id}
               onClick={() => setIdx(i)}
               aria-label={`Go to ${sample.name}`}
               style={{
-                width: i === idx ? 28 : 8, height: 8, borderRadius: 4,
+                width: i === idx ? 28 : 8, height: 8, borderRadius: 12,
                 background: i === idx ? s.accent : 'rgba(255,255,255,0.2)',
-                border: 'none', cursor: 'pointer', padding: 0,
-                transition: 'all 0.3s', outline: 'none',
+                // 8px bar, 24px tap target: the padding is clickable but not painted.
+                padding: 8, boxSizing: 'content-box', backgroundClip: 'content-box',
+                border: 'none', cursor: 'pointer',
+                transition: 'all 0.3s',
               }}
             />
           ))}
@@ -434,8 +435,8 @@ export default function SamplesPage() {
             your business?
           </span>
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: 460, margin: '0 auto 2rem' }}>
-          Every site is built custom. No templates, no page builders — just fast, beautiful, conversion-focused design.
+        <p style={{ color: '#fff', fontSize: '1.05rem', marginBottom: '2rem', maxWidth: 460, margin: '0 auto 2rem' }}>
+          Every site is built custom. No templates, no page builders. Just fast, clean design built to convert.
         </p>
         <Link href="/contact" style={{
           display: 'inline-block', padding: '1rem 2.5rem', borderRadius: 12,
@@ -448,10 +449,12 @@ export default function SamplesPage() {
       </section>
 
       <style>{`
+        .sample-ghost::after{content:attr(data-n)}
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
         @keyframes cardEnter { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
         .sample-card-enter { animation: cardEnter 0.4s ease both; }
         @media(max-width:768px){ .sample-info-strip{ padding-top: calc(1.5rem + 10px); } }
+        @media(max-width:520px){ .sample-devices{ padding:1.25rem!important; gap:1rem!important; } .sample-bar-spacer{ display:none; } }
       `}</style>
     </div>
   );

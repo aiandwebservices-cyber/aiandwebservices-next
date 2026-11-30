@@ -98,7 +98,7 @@ function ChatMockup() {
         {[
           { side:'bot', text:"Hi! I'm here to help. What brings you in today? 👋", delay:0.7 },
           { side:'user', text:"How much does a kitchen remodel cost?", delay:1.2 },
-          { side:'bot', text:"Most kitchens run $12K–$45K depending on size and finishes. I can book you a free estimate — want to grab a time? 📅", delay:1.8 },
+          { side:'bot', text:"Most kitchens run $12K–$45K depending on size and finishes. I can book you a free estimate. Want to grab a time? 📅", delay:1.8 },
           { side:'user', text:"Yes please!", delay:2.3 },
         ].map(({ side, text, delay }) => (
           <motion.div key={delay}
@@ -116,7 +116,7 @@ function ChatMockup() {
               borderRadius: side==='bot' ? '16px 16px 16px 4px' : '16px 16px 4px 16px',
               background: side==='bot' ? 'rgba(42,165,160,.15)' : 'rgba(255,255,255,.1)',
               padding:'10px 14px', fontSize:'13px', lineHeight:1.5,
-              color:'rgba(255,255,255,.9)', maxWidth:'260px',
+              color:'#fff', maxWidth:'260px',
             }}>{text}</div>
           </motion.div>
         ))}
@@ -130,7 +130,7 @@ function ChatMockup() {
         </motion.div>
       </div>
 
-      <div style={{ marginTop:'16px', paddingTop:'16px', borderTop:'1px solid rgba(255,255,255,.07)', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', fontSize:'12px', color:'rgba(255,255,255,.3)' }}>
+      <div style={{ marginTop:'16px', paddingTop:'16px', borderTop:'1px solid rgba(255,255,255,.07)', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', fontSize:'12px', color:'#fff' }}>
         <Zap size={11} color="#2AA5A0" /> Responded in 2 seconds · 2:47 AM
       </div>
     </div>
@@ -251,7 +251,7 @@ export default function AIAutomationStarterPage() {
 
                 <motion.p
                   initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.6, delay:0.2 }}
-                  style={{ fontSize:'18px', color:'rgba(255,255,255,.6)', lineHeight:1.7, marginBottom:'40px', maxWidth:'480px' }}
+                  style={{ fontSize:'18px', color:'#fff', lineHeight:1.7, marginBottom:'40px', maxWidth:'480px' }}
                 >
                   {c.hero.subheadline}
                 </motion.p>
@@ -262,13 +262,13 @@ export default function AIAutomationStarterPage() {
                 >
                   <Link
                     href="/contact"
-                    style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', background:'#2AA5A0', color:'#fff', borderRadius:'50px', fontWeight:700, fontSize:'15px', textDecoration:'none', boxShadow:'0 8px 32px rgba(42,165,160,.45)', transition:'all .2s' }}
+                    style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', background:'var(--teal-fill)', color:'#fff', borderRadius:'50px', fontWeight:700, fontSize:'15px', textDecoration:'none', boxShadow:'0 8px 32px rgba(42,165,160,.45)', transition:'all .2s' }}
                   >
                     Get My Free Audit <ArrowRight size={16} />
                   </Link>
                   <a
                     href="#how-it-works"
-                    style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 24px', border:'1px solid rgba(255,255,255,.18)', color:'rgba(255,255,255,.7)', borderRadius:'50px', fontWeight:600, fontSize:'15px', textDecoration:'none', transition:'all .2s' }}
+                    style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 24px', border:'1px solid rgba(255,255,255,.18)', color:'#fff', borderRadius:'50px', fontWeight:600, fontSize:'15px', textDecoration:'none', transition:'all .2s' }}
                   >
                     See how it works
                   </a>
@@ -279,7 +279,7 @@ export default function AIAutomationStarterPage() {
                   style={{ display:'flex', gap:'20px', flexWrap:'wrap' }}
                 >
                   {[`$${tier.setupFee} one-time setup`, `$${tier.monthlyFee}/mo after`, c.deliveryTime+' delivery', 'No contracts'].map(t => (
-                    <div key={t} style={{ display:'flex', alignItems:'center', gap:'6px', fontSize:'13px', color:'rgba(255,255,255,.4)' }}>
+                    <div key={t} style={{ display:'flex', alignItems:'center', gap:'6px', fontSize:'13px', color:'#fff' }}>
                       <Check size={13} color="#2AA5A0" strokeWidth={2.5} /> {t}
                     </div>
                   ))}
@@ -308,7 +308,7 @@ export default function AIAutomationStarterPage() {
             {[
               { Icon:Clock,      val:5,  pre:'<', suf:' sec', label:'Average AI response time' },
               { Icon:TrendingUp, val:80, pre:'',  suf:'%',    label:'Of inquiries handled automatically' },
-              { Icon:Zap,        val:24, pre:'',  suf:'/7',   label:'Always on — nights, weekends, holidays' },
+              { Icon:Zap,        val:24, pre:'',  suf:'/7',   label:'Always on: nights, weekends, holidays' },
             ].map(({ Icon, val, pre, suf, label }) => (
               <FadeUp key={label}>
                 <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'8px' }}>
@@ -316,7 +316,7 @@ export default function AIAutomationStarterPage() {
                   <div style={{ fontSize:'clamp(32px,4.5vw,52px)', fontWeight:900, color:'#fff', lineHeight:1 }}>
                     <Counter to={val} prefix={pre} suffix={suf} />
                   </div>
-                  <div style={{ fontSize:'13px', color:'rgba(255,255,255,.45)', maxWidth:'160px', textAlign:'center', lineHeight:1.5 }}>{label}</div>
+                  <div style={{ fontSize:'13px', color:'#fff', maxWidth:'160px', textAlign:'center', lineHeight:1.5 }}>{label}</div>
                 </div>
               </FadeUp>
             ))}
@@ -335,7 +335,7 @@ export default function AIAutomationStarterPage() {
               <h2 style={{ fontSize:'clamp(28px,4vw,48px)', fontWeight:900, color:'#fff', lineHeight:1.08, letterSpacing:'-0.5px', marginBottom:'20px' }}>
                 {c.problem.heading}
               </h2>
-              <p style={{ fontSize:'16px', color:'rgba(255,255,255,.5)', maxWidth:'580px', margin:'0 auto', lineHeight:1.7 }}>
+              <p style={{ fontSize:'16px', color:'#fff', maxWidth:'580px', margin:'0 auto', lineHeight:1.7 }}>
                 {c.problem.body}
               </p>
             </div>
@@ -348,7 +348,7 @@ export default function AIAutomationStarterPage() {
                   <div style={{ position:'absolute', top:'16px', right:'20px', fontSize:'48px', fontWeight:900, color:'rgba(239,68,68,.1)', lineHeight:1, userSelect:'none' }}>0{i+1}</div>
                   <div style={{ width:'40px', height:'3px', background:'#ef4444', borderRadius:'2px', marginBottom:'20px' }} />
                   <h3 style={{ fontSize:'20px', fontWeight:800, color:'#fff', marginBottom:'12px', lineHeight:1.2 }}>{card.title}</h3>
-                  <p style={{ fontSize:'14px', color:'rgba(255,255,255,.55)', lineHeight:1.75, margin:0 }}>{card.body}</p>
+                  <p style={{ fontSize:'14px', color:'#fff', lineHeight:1.75, margin:0 }}>{card.body}</p>
                 </div>
               </FadeUp>
             ))}
@@ -386,7 +386,7 @@ export default function AIAutomationStarterPage() {
                       <Icon size={22} color="#2AA5A0" strokeWidth={1.5} />
                     </div>
                     <h3 style={{ fontSize:'14px', fontWeight:700, color:'#fff', marginBottom:'8px', lineHeight:1.3 }}>{f.name}</h3>
-                    <p style={{ fontSize:'13px', color:'rgba(255,255,255,.45)', lineHeight:1.6, margin:0 }}>{f.description}</p>
+                    <p style={{ fontSize:'13px', color:'#fff', lineHeight:1.6, margin:0 }}>{f.description}</p>
                   </div>
                 </FadeUp>
               );
@@ -422,7 +422,7 @@ export default function AIAutomationStarterPage() {
                     <div className="ais-hover-card" style={{ padding:'28px 32px', borderRadius:'18px', background:'rgba(255,255,255,.025)', border:'1px solid rgba(255,255,255,.07)' }}>
                       <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.2px', textTransform:'uppercase', color:'#2AA5A0', marginBottom:'8px' }}>{step.label}</div>
                       <h3 style={{ fontSize:'20px', fontWeight:800, color:'#fff', marginBottom:'10px' }}>{step.heading}</h3>
-                      <p style={{ fontSize:'14px', color:'rgba(255,255,255,.55)', lineHeight:1.75, margin:0 }}>{step.description}</p>
+                      <p style={{ fontSize:'14px', color:'#fff', lineHeight:1.75, margin:0 }}>{step.description}</p>
                     </div>
                   </div>
                 </FadeUp>
@@ -454,34 +454,34 @@ export default function AIAutomationStarterPage() {
               {/* Price boxes */}
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'20px', marginBottom:'40px' }}>
                 <div style={{ textAlign:'center', padding:'28px 20px', borderRadius:'18px', background:'rgba(255,255,255,.05)', border:'1px solid rgba(255,255,255,.1)' }}>
-                  <div style={{ fontSize:'12px', color:'rgba(255,255,255,.4)', marginBottom:'10px', fontWeight:600, letterSpacing:'0.5px' }}>One-Time Setup</div>
+                  <div style={{ fontSize:'12px', color:'#fff', marginBottom:'10px', fontWeight:600, letterSpacing:'0.5px' }}>One-Time Setup</div>
                   <div style={{ fontSize:'clamp(40px,6vw,56px)', fontWeight:900, color:'#fff', lineHeight:1 }}>${tier.setupFee}</div>
-                  <div style={{ fontSize:'12px', color:'rgba(255,255,255,.3)', marginTop:'6px' }}>paid once</div>
+                  <div style={{ fontSize:'12px', color:'#fff', marginTop:'6px' }}>paid once</div>
                 </div>
                 <div style={{ textAlign:'center', padding:'28px 20px', borderRadius:'18px', background:'rgba(42,165,160,.18)', border:'1px solid rgba(42,165,160,.35)' }}>
-                  <div style={{ fontSize:'12px', color:'rgba(42,165,160,.8)', marginBottom:'10px', fontWeight:600, letterSpacing:'0.5px' }}>Monthly</div>
+                  <div style={{ fontSize:'12px', color:'#2AA5A0', marginBottom:'10px', fontWeight:600, letterSpacing:'0.5px' }}>Monthly</div>
                   <div style={{ fontSize:'clamp(40px,6vw,56px)', fontWeight:900, color:'#2AA5A0', lineHeight:1 }}>${tier.monthlyFee}</div>
-                  <div style={{ fontSize:'12px', color:'rgba(42,165,160,.55)', marginTop:'6px' }}>cancel anytime</div>
+                  <div style={{ fontSize:'12px', color:'#2AA5A0', marginTop:'6px' }}>cancel anytime</div>
                 </div>
               </div>
 
               {/* Includes */}
               <div className="ais-pricing-includes">
                 <div>
-                  <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.2px', textTransform:'uppercase', color:'rgba(255,255,255,.35)', marginBottom:'16px' }}>Setup Includes</div>
+                  <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.2px', textTransform:'uppercase', color:'#fff', marginBottom:'16px' }}>Setup Includes</div>
                   {c.setupIncludes.map((item, i) => (
                     <div key={i} style={{ display:'flex', gap:'10px', alignItems:'flex-start', marginBottom:'10px' }}>
                       <Check size={13} color="#2AA5A0" strokeWidth={2.5} style={{ marginTop:'3px', flexShrink:0 }} />
-                      <span style={{ fontSize:'13px', color:'rgba(255,255,255,.65)', lineHeight:1.5 }}>{item}</span>
+                      <span style={{ fontSize:'13px', color:'#fff', lineHeight:1.5 }}>{item}</span>
                     </div>
                   ))}
                 </div>
                 <div>
-                  <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.2px', textTransform:'uppercase', color:'rgba(255,255,255,.35)', marginBottom:'16px' }}>Monthly Includes</div>
+                  <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.2px', textTransform:'uppercase', color:'#fff', marginBottom:'16px' }}>Monthly Includes</div>
                   {c.monthlyIncludes.map((item, i) => (
                     <div key={i} style={{ display:'flex', gap:'10px', alignItems:'flex-start', marginBottom:'10px' }}>
                       <Check size={13} color="#2AA5A0" strokeWidth={2.5} style={{ marginTop:'3px', flexShrink:0 }} />
-                      <span style={{ fontSize:'13px', color:'rgba(255,255,255,.65)', lineHeight:1.5 }}>{item}</span>
+                      <span style={{ fontSize:'13px', color:'#fff', lineHeight:1.5 }}>{item}</span>
                     </div>
                   ))}
                 </div>
@@ -491,19 +491,19 @@ export default function AIAutomationStarterPage() {
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 <Link
                   href={tier.setupLinkLong}
-                  style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', padding:'16px', background:'#2AA5A0', color:'#fff', borderRadius:'14px', fontWeight:700, fontSize:'15px', textDecoration:'none', boxShadow:'0 10px 30px rgba(42,165,160,.45)', transition:'all .2s' }}
+                  style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', padding:'16px', background:'var(--teal-fill)', color:'#fff', borderRadius:'14px', fontWeight:700, fontSize:'15px', textDecoration:'none', boxShadow:'0 10px 30px rgba(42,165,160,.45)', transition:'all .2s' }}
                 >
                   {c.pricingCta} <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="/contact"
-                  style={{ display:'flex', alignItems:'center', justifyContent:'center', padding:'14px', border:'1px solid rgba(255,255,255,.12)', color:'rgba(255,255,255,.6)', borderRadius:'14px', fontWeight:600, fontSize:'14px', textDecoration:'none', transition:'all .2s' }}
+                  style={{ display:'flex', alignItems:'center', justifyContent:'center', padding:'14px', border:'1px solid rgba(255,255,255,.12)', color:'#fff', borderRadius:'14px', fontWeight:600, fontSize:'14px', textDecoration:'none', transition:'all .2s' }}
                 >
-                  Get a free audit first — no obligation
+                  Get a free audit first, no obligation
                 </Link>
               </div>
 
-              <div style={{ marginTop:'20px', textAlign:'center', fontSize:'12px', color:'rgba(255,255,255,.28)' }}>
+              <div style={{ marginTop:'20px', textAlign:'center', fontSize:'12px', color:'#fff' }}>
                 1-year total: ${yearTotal} · {c.deliveryTime} delivery · no contracts
               </div>
             </div>
@@ -532,7 +532,7 @@ export default function AIAutomationStarterPage() {
                   <div style={{ width:'36px', height:'36px', borderRadius:'50%', background:'rgba(42,165,160,.2)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                     <Check size={17} color="#2AA5A0" strokeWidth={2.5} />
                   </div>
-                  <p style={{ fontSize:'16px', color:'rgba(255,255,255,.8)', lineHeight:1.5, margin:0, fontWeight:500 }}>{item}</p>
+                  <p style={{ fontSize:'16px', color:'#fff', lineHeight:1.5, margin:0, fontWeight:500 }}>{item}</p>
                 </div>
               </FadeUp>
             ))}
@@ -558,9 +558,9 @@ export default function AIAutomationStarterPage() {
             <div style={{ borderRadius:'20px', overflow:'hidden', border:'1px solid rgba(255,255,255,.08)' }}>
               {/* Header */}
               <div className="ais-cmp-row" style={{ background:'rgba(42,165,160,.15)', padding:'16px 24px' }}>
-                <div style={{ fontSize:'11px', fontWeight:700, color:'rgba(255,255,255,.35)', textTransform:'uppercase', letterSpacing:'1px' }}>Feature</div>
+                <div style={{ fontSize:'11px', fontWeight:700, color:'#fff', textTransform:'uppercase', letterSpacing:'1px' }}>Feature</div>
                 <div style={{ fontSize:'11px', fontWeight:700, color:'#2AA5A0', textTransform:'uppercase', letterSpacing:'1px', textAlign:'center' }}>Us</div>
-                <div style={{ fontSize:'11px', fontWeight:700, color:'rgba(255,255,255,.35)', textTransform:'uppercase', letterSpacing:'1px', textAlign:'center' }}>{c.comparisons.vsLabel}</div>
+                <div style={{ fontSize:'11px', fontWeight:700, color:'#fff', textTransform:'uppercase', letterSpacing:'1px', textAlign:'center' }}>{c.comparisons.vsLabel}</div>
               </div>
 
               {c.comparisons.rows.map((row, i) => {
@@ -571,7 +571,7 @@ export default function AIAutomationStarterPage() {
                     borderTop: isTotal ? '1px solid rgba(42,165,160,.2)' : 'none',
                     borderBottom: i < c.comparisons.rows.length - 1 && !isTotal ? '1px solid rgba(255,255,255,.05)' : 'none',
                   }}>
-                    <div style={{ fontSize:'14px', color:'rgba(255,255,255,.78)', fontWeight: isTotal ? 700 : 400, lineHeight:1.4 }}>{row.feature}</div>
+                    <div style={{ fontSize:'14px', color:'#fff', fontWeight: isTotal ? 700 : 400, lineHeight:1.4 }}>{row.feature}</div>
                     <div style={{ textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center' }}>
                       {row.us === true  ? <Check size={18} color="#10b981" strokeWidth={2.5} /> :
                        row.us === false ? <X size={18} color="#ef4444" strokeWidth={2.5} /> :
@@ -586,7 +586,7 @@ export default function AIAutomationStarterPage() {
                 );
               })}
             </div>
-            <p style={{ fontSize:'13px', color:'rgba(255,255,255,.35)', textAlign:'center', marginTop:'16px' }}>
+            <p style={{ fontSize:'13px', color:'#fff', textAlign:'center', marginTop:'16px' }}>
               {c.comparisons.rows[c.comparisons.rows.length - 1].themCost}
             </p>
           </FadeUp>
@@ -627,7 +627,7 @@ export default function AIAutomationStarterPage() {
                         transition={{ duration:0.26 }}
                         style={{ overflow:'hidden' }}
                       >
-                        <div style={{ padding:'0 24px 22px', fontSize:'14px', color:'rgba(255,255,255,.55)', lineHeight:1.75 }}>
+                        <div style={{ padding:'0 24px 22px', fontSize:'14px', color:'#fff', lineHeight:1.75 }}>
                           {item.a}
                         </div>
                       </motion.div>
@@ -641,12 +641,22 @@ export default function AIAutomationStarterPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════
+          TIER NAV
+      ══════════════════════════════════════════════════════ */}
+      <div style={{ background:'#080d18', borderTop:'1px solid rgba(255,255,255,.05)', padding:'24px' }}>
+        <div className="ais-tier-nav">
+          <Link href="/services/presence" className="ais-link-btn" style={{ fontSize:'13px', color:'#fff', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(255,255,255,.07)', transition:'all .2s' }}>← Presence</Link>
+          <Link href="/services/compare" style={{ fontSize:'13px', color:'#2AA5A0', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(42,165,160,.3)', fontWeight:700 }}>Compare All Plans</Link>
+          <Link href="/services/growth" className="ais-link-btn" style={{ fontSize:'13px', color:'#fff', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(255,255,255,.07)', transition:'all .2s' }}>Growth →</Link>
+        </div>
+      </div>
+      {/* ══════════════════════════════════════════════════════
           FINAL CTA
       ══════════════════════════════════════════════════════ */}
-      <section style={{ padding:'clamp(100px,12vw,140px) 24px', background:'linear-gradient(135deg,#080d18 0%,#111827 50%,#080d18 100%)', position:'relative', overflow:'hidden' }}>
+      <section className="page-end-cta" style={{ background:'linear-gradient(135deg,#080d18 0%,#111827 50%,#080d18 100%)' }}>
         <div aria-hidden style={{ position:'absolute', top:'-40%', left:'50%', transform:'translateX(-50%)', width:'900px', height:'900px', borderRadius:'50%', background:'radial-gradient(circle,rgba(42,165,160,.16) 0%,transparent 60%)', filter:'blur(80px)', pointerEvents:'none' }} />
         <FadeUp>
-          <div style={{ maxWidth:'660px', margin:'0 auto', textAlign:'center', position:'relative' }}>
+          <div className="page-end-cta-inner">
             <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'2px', textTransform:'uppercase', color:'#2AA5A0', marginBottom:'20px' }}>Ready?</div>
             <h2 style={{ fontSize:'clamp(36px,6vw,64px)', fontWeight:900, color:'#fff', lineHeight:1.02, letterSpacing:'-1.5px', marginBottom:'20px' }}>
               Stop Losing Leads<br />
@@ -654,40 +664,30 @@ export default function AIAutomationStarterPage() {
                 While You Sleep
               </span>
             </h2>
-            <p style={{ fontSize:'17px', color:'rgba(255,255,255,.5)', marginBottom:'44px', lineHeight:1.7 }}>
-              Get a free audit first. I'll tell you exactly where AI can help — no pitch, no obligation, within 6 hours.
+            <p style={{ fontSize:'17px', color:'#fff', marginBottom:'44px', lineHeight:1.7 }}>
+              Get a free audit first. I'll tell you exactly where AI can help: no pitch, no obligation, within 6 hours.
             </p>
             <div className="ais-cta-btns">
               <Link
                 href="/contact"
-                style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'17px 38px', background:'#2AA5A0', color:'#fff', borderRadius:'50px', fontWeight:700, fontSize:'16px', textDecoration:'none', boxShadow:'0 14px 48px rgba(42,165,160,.55)', transition:'all .2s' }}
+                style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'17px 38px', background:'var(--teal-fill)', color:'#fff', borderRadius:'50px', fontWeight:700, fontSize:'16px', textDecoration:'none', boxShadow:'0 14px 48px rgba(42,165,160,.55)', transition:'all .2s' }}
               >
                 Get My Free Audit <ArrowRight size={18} />
               </Link>
               <Link
                 href={tier.setupLinkLong}
-                style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'17px 30px', border:'1px solid rgba(255,255,255,.18)', color:'rgba(255,255,255,.75)', borderRadius:'50px', fontWeight:600, fontSize:'15px', textDecoration:'none', transition:'all .2s' }}
+                style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'17px 30px', border:'1px solid rgba(255,255,255,.18)', color:'#fff', borderRadius:'50px', fontWeight:600, fontSize:'15px', textDecoration:'none', transition:'all .2s' }}
               >
-                Pay Setup — ${tier.setupFee}
+                Pay Setup: ${tier.setupFee}
               </Link>
             </div>
-            <p style={{ fontSize:'13px', color:'rgba(255,255,255,.28)', marginTop:'22px' }}>
+            <p style={{ fontSize:'13px', color:'#fff', marginTop:'22px' }}>
               Delivered in {c.deliveryTime} · ${tier.monthlyFee}/mo · No contracts · Cancel anytime
             </p>
           </div>
         </FadeUp>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          TIER NAV
-      ══════════════════════════════════════════════════════ */}
-      <div style={{ background:'#080d18', borderTop:'1px solid rgba(255,255,255,.05)', padding:'24px' }}>
-        <div className="ais-tier-nav">
-          <Link href="/services/presence" className="ais-link-btn" style={{ fontSize:'13px', color:'rgba(255,255,255,.38)', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(255,255,255,.07)', transition:'all .2s' }}>← Presence</Link>
-          <Link href="/services/compare" style={{ fontSize:'13px', color:'#2AA5A0', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(42,165,160,.3)', fontWeight:700 }}>Compare All Plans</Link>
-          <Link href="/services/growth" className="ais-link-btn" style={{ fontSize:'13px', color:'rgba(255,255,255,.38)', textDecoration:'none', padding:'9px 18px', borderRadius:'10px', border:'1px solid rgba(255,255,255,.07)', transition:'all .2s' }}>Growth →</Link>
-        </div>
-      </div>
     </>
   );
 }

@@ -14,10 +14,10 @@ const STAGGER: Variants = {
 };
 
 const METRICS = [
-  { label: 'Active Automations', value: '—', sub: 'Coming soon' },
-  { label: 'Leads This Month', value: '—', sub: 'Coming soon' },
-  { label: 'Hours Saved', value: '—', sub: 'Coming soon' },
-  { label: 'Revenue Impact', value: '—', sub: 'Coming soon' },
+  { label: 'Active Automations', value: 'n/a', sub: 'Coming soon' },
+  { label: 'Leads This Month', value: 'n/a', sub: 'Coming soon' },
+  { label: 'Hours Saved', value: 'n/a', sub: 'Coming soon' },
+  { label: 'Revenue Impact', value: 'n/a', sub: 'Coming soon' },
 ];
 
 export function DashboardContent({ plan }: { plan?: string }) {
@@ -85,7 +85,7 @@ export function DashboardContent({ plan }: { plan?: string }) {
             Phase 0 · Foundation
           </p>
           <p style={{ color: 'var(--col-muted)', fontSize: '0.875rem' }} className="leading-relaxed">
-            Colony is being built. Your AI business dashboard is coming — automations, lead
+            Colony is being built. Your AI business dashboard is coming: automations, lead
             tracking, content performance, and more.
           </p>
         </motion.div>

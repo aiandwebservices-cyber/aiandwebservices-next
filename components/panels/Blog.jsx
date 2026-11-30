@@ -14,12 +14,12 @@ const TAG_ICON = {
 
 export default function Blog() {
   return (
-    <section className="panel" id="p6" aria-label="AIandWEBservices blog — AI automation and small business growth tips">
+    <section className="panel" id="p6" aria-label="AIandWEBservices blog, AI automation and small business growth tips">
       <div className="blog-inner">
         <div className="blog-header">
           <div className="panel-eyebrow">Blog</div>
           <h2 className="panel-h2">AI &amp; growth tips for small businesses</h2>
-          <p className="panel-sub">Easy to understand guides on AI automation, SEO, and web strategy — written for business owners, not developers.</p>
+          <p className="panel-sub">Easy to understand guides on AI automation, SEO, and web strategy, written for business owners, not developers.</p>
         </div>
         <div className="blog-grid">
           {posts.map((post) => (
@@ -43,7 +43,7 @@ export default function Blog() {
         </div>
         <div className="blog-cta">
           <div className="blog-cta-box">
-            <div className="blog-cta-text"><strong>More articles on the way.</strong> Deep dives into AI automation, SEO, and growth strategies — all written for small business owners, not developers.</div>
+            <div className="blog-cta-text"><strong>More articles on the way.</strong> Deep dives into AI automation, SEO, and growth strategies, all written for small business owners, not developers.</div>
             <a href="https://blog.aiandwebservices.com" target="_blank" rel="noopener noreferrer" className="blog-btn">Visit the Blog →</a>
           </div>
         </div>

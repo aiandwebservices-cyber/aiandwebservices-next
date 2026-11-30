@@ -33,7 +33,7 @@ const BOT_DECISIONS: Record<string, string[]> = {
   ],
   'Coach': [
     'Rejected fact claim about practice size',
-    'Flagged declining LinkedIn response rate — 31% drop',
+    'Flagged declining LinkedIn response rate: 31% drop',
     'Recommended source rotation to referral + Google Maps',
   ],
   'Fact Checker': [
@@ -52,8 +52,8 @@ const BOT_DECISIONS: Record<string, string[]> = {
     'Adapted template for orthodontics niche tone',
   ],
   'Scheduler': [
-    'Ran master_pipeline at 8am — 9 leads discovered',
-    'Ran master_pipeline at 1pm — 14 leads, 3 HOT scored',
+    'Ran master_pipeline at 8am: 9 leads discovered',
+    'Ran master_pipeline at 1pm: 14 leads, 3 HOT scored',
     'Queued 6pm run with updated niche filters',
   ],
   'Harvester': [

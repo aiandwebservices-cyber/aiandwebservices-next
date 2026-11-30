@@ -4,9 +4,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import { Bot, Sprout, TrendingUp, Zap, Brain, Settings, Wallet, ShoppingCart, Eye } from 'lucide-react';
 
+// Plan colors sit on white cards, so they use the darker shade of each hue (4.5:1 as text and under white text).
 const PLANS = [
   {
-    icon:Sprout, color:'#34d399', name:'Presence', price:'99', setup:'49', tag:'Foundation', tagC:'#34d399', href:'/services/presence',
+    icon:Sprout, color:'#047857', name:'Presence', price:'99', setup:'49', tag:'Foundation', tagC:'#047857', href:'/services/presence',
     squareSetupUrl:'https://square.link/u/vIhHdVt7',
     desc:'Get found, look professional, and capture leads after hours.',
     bullets:[
@@ -17,9 +18,9 @@ const PLANS = [
     ],
   },
   {
-    icon:Bot, color:'#3b82f6', name:'AI Automation Starter', price:'99', setup:'99', tag:'AI Chatbot', tagC:'#3b82f6', href:'/services/ai-automation-starter',
+    icon:Bot, color:'#1d4ed8', name:'AI Automation Starter', price:'99', setup:'99', tag:'AI Chatbot', tagC:'#1d4ed8', href:'/services/ai-automation-starter',
     squareSetupUrl:'https://square.link/u/jmjUQOOc',
-    desc:'A custom AI trained on your business — captures leads, answers FAQs, books calls 24/7.',
+    desc:'A custom AI trained on your business. It captures leads, answers FAQs, and books calls 24/7.',
     bullets:[
       'Custom AI chatbot trained on your business',
       'Books calls to your calendar',
@@ -29,24 +30,24 @@ const PLANS = [
     ],
   },
   {
-    icon:TrendingUp, color:'#60a5fa', name:'Growth', price:'179', setup:'79', tag:'Most Popular', tagC:'#60a5fa', href:'/services/growth',
+    icon:TrendingUp, color:'#1e40af', name:'Growth', price:'179', setup:'79', tag:'Most Popular', tagC:'#1e40af', href:'/services/growth',
     squareSetupUrl:'https://square.link/u/6XdMcNz1',
     desc:'Everything in Presence, plus automation that keeps your pipeline full.',
     bullets:[
       'Everything in Presence',
-      'CRM-integrated AI — qualifies & books leads',
+      'CRM-integrated AI: qualifies & books leads',
       '5–7 email welcome sequence',
       '2 SEO articles/mo (24+ pages/yr)',
       'Conversion-optimised landing pages',
     ],
   },
   {
-    icon:Zap, color:'#a78bfa', name:'Revenue Engine', price:'249', setup:'149', tag:'Best Value', tagC:'#a78bfa', href:'/services/revenue-engine',
+    icon:Zap, color:'#6d28d9', name:'Revenue Engine', price:'249', setup:'149', tag:'Best Value', tagC:'#6d28d9', href:'/services/revenue-engine',
     squareSetupUrl:'https://square.link/u/nS2lnfhf',
-    desc:'A complete sales machine — funnel, ads, CRM, and automation all connected.',
+    desc:'A complete sales machine: funnel, ads, CRM, and automation all connected.',
     bullets:[
       'Everything in Growth',
-      'Custom sales funnel — click to contract',
+      'Custom sales funnel: click to contract',
       'Workflow automation (no more manual tasks)',
       'Google or Meta ads setup & management',
       'CRM integration across every touchpoint',
@@ -55,14 +56,14 @@ const PLANS = [
     popular:true,
   },
   {
-    icon:Brain, color:'#f59e0b', name:'AI-First', price:'499', setup:'299', tag:'Full Power', tagC:'#f59e0b', href:'/services/ai-first',
+    icon:Brain, color:'#b45309', name:'AI-First', price:'499', setup:'299', tag:'Full Power', tagC:'#b45309', href:'/services/ai-first',
     squareSetupUrl:'https://square.link/u/SX61e3sM',
-    desc:'Advanced AI across your entire operation — voice, content, social, and data.',
+    desc:'Advanced AI across your entire operation: voice, content, social, and data.',
     bullets:[
       'Everything in Revenue Engine',
-      'Voice AI — answers calls, books appointments',
+      'Voice AI: answers calls, books appointments',
       'Programmatic SEO (100s of pages auto-generated)',
-      'AI social media — 365 posts/yr scheduled',
+      'AI social media: 365 posts/yr scheduled',
       'Custom business dashboard (leads, revenue, ads)',
     ],
   },
@@ -104,7 +105,7 @@ function PlanCard({ plan, delay, isMobile }) {
           {consulting ? (
             <>
               <div className="svc-plan-price-row">
-                <span className="svc-plan-price" style={{ fontSize:16, color:'#374151' }}>Pick what you need</span>
+                <span className="svc-plan-price" style={{ fontSize:16, color:'#111827' }}>Pick what you need</span>
               </div>
               <div className="svc-plan-setup">Fair pricing based on scope</div>
             </>
@@ -112,7 +113,7 @@ function PlanCard({ plan, delay, isMobile }) {
             <>
               <div className="svc-plan-price-row">
                 <span className="svc-plan-price">
-                  <span style={{ fontSize:14, verticalAlign:'top', marginTop:4, display:'inline-block', color:'rgba(255,255,255,.6)' }}>$</span>
+                  <span style={{ fontSize:14, verticalAlign:'top', marginTop:4, display:'inline-block', color:'#111827' }}>$</span>
                   {price}
                 </span>
                 <span className="svc-plan-per">{once ? ' one-time' : '/mo'}</span>
@@ -136,7 +137,7 @@ function PlanCard({ plan, delay, isMobile }) {
                 className="svc-plan-btn svc-plan-btn-outline"
                 style={{ flex:'1', borderColor: color, color, '--tier-color': color }}
               >
-                Learn More
+                Learn More<span className="sr-only"> about {name}</span>
               </Link>
               <a
                 href={squareSetupUrl}
@@ -164,7 +165,7 @@ export default function Services() {
   });
 
   return (
-    <section className="panel" id="services" aria-label="AIandWEBservices pricing and packages — AI automation, web development, SEO for small business">
+    <section className="panel" id="services" aria-label="AIandWEBservices pricing and packages: AI automation, web development, SEO for small business">
       {/* Light blue background */}
       <div style={{ position:'absolute', inset:0, background:'#e2e8ee', zIndex:0 }}>
         <div style={{ position:'absolute', inset:0, backgroundImage:'radial-gradient(rgba(59,130,246,.07) 1px,transparent 1px)', backgroundSize:'28px 28px' }} />
@@ -192,8 +193,8 @@ export default function Services() {
 
             {/* Col 1 — identity */}
             <div className="svc-starter-left">
-              <div className="svc-starter-name" style={{ color:'#2AA5A0', fontSize:20 }}>À La Carte</div>
-              <div className="svc-starter-desc">Not every problem fits a tier. Pick exactly what you need — combined however works for your business.</div>
+              <div className="svc-starter-name" style={{ color:'#19696a', fontSize:20 }}>À La Carte</div>
+              <div className="svc-starter-desc">Not every problem fits a tier. Pick exactly what you need, combined however works for your business.</div>
             </div>
 
             {/* Col 2 — bullets left, price+buttons right */}
@@ -205,7 +206,7 @@ export default function Services() {
                     <div className="svc-starter-col-label">Available services</div>
                     {['Professional website (15 pages)', 'Advanced AI assistant (knowledge base)', 'Local SEO + Google Business Profile', 'Voice AI (answers calls)', 'AI automation system (lead qualification)'].map(b => (
                       <div key={b} className="svc-starter-bullet">
-                        <span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>{b}
+                        <span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>{b}
                       </div>
                     ))}
                   </div>
@@ -213,35 +214,35 @@ export default function Services() {
                     <div className="svc-starter-col-label">Also available</div>
                     {['Calendar + CRM integration', 'Sales funnel design + build', 'Email marketing + welcome sequence', 'Any service from the menu', 'Have something else in mind? Let\'s talk'].map(b => (
                       <div key={b} className="svc-starter-bullet">
-                        <span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>{b}
+                        <span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>{b}
                       </div>
                     ))}
                   </div>
                 </div>
                 <ul className="svc-starter-bullets-mobile">
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Professional website (15 pages)</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Advanced AI assistant (knowledge base)</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Local SEO + Google Business Profile</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Voice AI (answers calls)</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>AI automation system (lead qualification)</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Any service from the menu</li>
-                  <li><span className="svc-starter-check" style={{ color:'#2AA5A0' }}>✓</span>Have something else in mind? Let&apos;s talk</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Professional website (15 pages)</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Advanced AI assistant (knowledge base)</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Local SEO + Google Business Profile</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Voice AI (answers calls)</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>AI automation system (lead qualification)</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Any service from the menu</li>
+                  <li><span className="svc-starter-check" style={{ color:'#19696a' }}>✓</span>Have something else in mind? Let&apos;s talk</li>
                 </ul>
               </div>
 
               {/* Price + buttons — right side on desktop, below bullets on mobile */}
               <div className="svc-consulting-cta-col">
                 <div className="svc-starter-price-below" style={{ textAlign:'right' }}>
-                  <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, fontWeight:900, color:'#2AA5A0', lineHeight:1.1 }}>Get a Quote</div>
-                  <div style={{ fontSize:12, color:'#9ca3af', fontWeight:600, marginTop:2 }}>From $99 · scope-based pricing</div>
+                  <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, fontWeight:900, color:'#19696a', lineHeight:1.1 }}>Get a Quote</div>
+                  <div style={{ fontSize:12, color:'#111827', fontWeight:600, marginTop:2 }}>From $99 · scope-based pricing</div>
                 </div>
                 <div className="svc-consulting-btn-row" style={{ position:'relative', zIndex:1 }}>
                   <Link
                     href="/services/consulting"
                     className="svc-starter-btn svc-consulting-btn-learn"
-                    style={{ justifyContent:'center', background:'transparent', color:'#2AA5A0', border:'2px solid #2AA5A0', boxShadow:'none' }}
+                    style={{ justifyContent:'center', background:'transparent', color:'#19696a', border:'2px solid #2AA5A0', boxShadow:'none' }}
                   >
-                    Learn More
+                    Learn More<span className="sr-only"> about à la carte services</span>
                   </Link>
                   <a
                     href="https://square.link/u/axARuYVi"
@@ -273,20 +274,20 @@ export default function Services() {
         <motion.div {...f(0.5)} className="svc-addons-grid">
           {[
             {
-              icon: Eye, color: '#60a5fa', label: 'WCAG Accessibility', price: '$199 setup',
+              icon: Eye, color: '#1e40af', label: 'WCAG Accessibility', price: '$199 setup',
               desc: 'Full WCAG 2.1 AA compliance. Protect your business, reach more customers.',
               bullets: ['WCAG 2.1 AA compliance', 'Screen reader & keyboard audit', 'Compliance report'],
               buyLink: 'https://square.link/u/Bg0py2XN',
             },
             {
-              icon: Wallet, color: '#a78bfa', label: 'Crypto Payments', price: '$299 setup',
+              icon: Wallet, color: '#6d28d9', label: 'Crypto Payments', price: '$299 setup',
               desc: 'Accept Bitcoin, ETH, and stablecoins without the technical headache.',
               bullets: ['Multi-chain wallet support', 'Stablecoin checkout flows', 'Payment analytics'],
               buyLink: 'https://square.link/u/18Hczkij',
             },
             {
-              icon: ShoppingCart, color: '#34d399', label: 'E-commerce Store', price: '$399 setup',
-              desc: 'Shopify or WooCommerce — fast, converting, built to scale.',
+              icon: ShoppingCart, color: '#047857', label: 'E-commerce Store', price: '$399 setup',
+              desc: 'Shopify or WooCommerce, fast and built to scale.',
               bullets: ['Shopify or WooCommerce', 'Speed & conversion optimised', 'Order management'],
               buyLink: 'https://square.link/u/ZcpmwTMR',
             },
@@ -315,7 +316,7 @@ export default function Services() {
               </ul>
               <div style={{ display:'flex', gap:'6px', marginTop:'auto' }}>
                 <Link href="/services/add-ons" className="svc-addon-card-btn" style={{ borderColor: `${color}99`, color, flex:1 }}>
-                  Learn More
+                  Learn More<span className="sr-only"> about {label}</span>
                 </Link>
                 <a
                   href={buyLink}
@@ -336,10 +337,10 @@ export default function Services() {
       </div>
 
       <style>{`
-        .svc-eyebrow { display:block;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2AA5A0;margin-bottom:10px; }
+        .svc-eyebrow { display:block;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#19696a;margin-bottom:10px; }
         .svc-h2 { font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,3.5vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15;color:#111827;margin-bottom:8px; }
-        .svc-h2-accent { color:#2AA5A0; }
-        .svc-sub { font-size:14px;color:#6b7280;max-width:500px;margin:0 auto; }
+        .svc-h2-accent { color:#19696a; }
+        .svc-sub { font-size:14px;color:#111827;max-width:500px;margin:0 auto; }
 
         /* Starter card */
         .svc-starter-card {
@@ -357,11 +358,11 @@ export default function Services() {
         .svc-starter-left { display:flex;flex-direction:column; }
         .svc-starter-eyebrow { display:flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#3b82f6;margin-bottom:8px; }
         .svc-starter-name { font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:900;color:#111827;line-height:1.15;letter-spacing:-0.5px;margin-bottom:8px; }
-        .svc-starter-desc { font-size:11px;color:#6b7280;line-height:1.6; }
+        .svc-starter-desc { font-size:11px;color:#111827;line-height:1.6; }
 
         .svc-starter-col { display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;margin-top:-12px; }
-        .svc-starter-col-label { font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#9ca3af;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #f3f4f6; }
-        .svc-starter-bullet { display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#374151;line-height:1.4;margin-bottom:5px; }
+        .svc-starter-col-label { font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#111827;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #f3f4f6; }
+        .svc-starter-bullet { display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#111827;line-height:1.4;margin-bottom:5px; }
         .svc-starter-check { color:#3b82f6;font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px; }
 
         .svc-starter-grid { position:relative;z-index:1;display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start; }
@@ -370,8 +371,8 @@ export default function Services() {
         .svc-starter-bullets-desktop { display:grid;grid-template-columns:1fr 1fr;gap:24px; }
         .svc-starter-price-below { padding-top:10px;border-top:1px solid #f3f4f6; }
         .svc-starter-price { font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:900;color:#111827;line-height:1;margin-bottom:2px; }
-        .svc-starter-price sup { font-size:14px;vertical-align:top;margin-top:6px;display:inline-block;color:#6b7280; }
-        .svc-starter-per { font-size:10px;color:#9ca3af;line-height:1.7;font-weight:600; }
+        .svc-starter-price sup { font-size:14px;vertical-align:top;margin-top:6px;display:inline-block;color:#111827; }
+        .svc-starter-per { font-size:10px;color:#111827;line-height:1.7;font-weight:600; }
         .svc-starter-btn { display:inline-flex;align-items:center;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;border-radius:50px;padding:9px 18px;font-size:11px;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(59,130,246,.35);margin-top:8px;white-space:nowrap; }
         .svc-starter-btn:hover { transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,130,246,.5); }
 
@@ -400,17 +401,17 @@ export default function Services() {
         .svc-tag { display:inline-block;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px; }
         .svc-plan-icon { width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center; }
         .svc-plan-name { font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#111827;margin-bottom:2px; }
-        .svc-plan-desc { font-size:11px;color:#6b7280;line-height:1.6;margin-bottom:5px; }
+        .svc-plan-desc { font-size:11px;color:#111827;line-height:1.6;margin-bottom:5px; }
         .svc-plan-bullets { margin:0 0 6px;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px; }
-        .svc-plan-bullets li { font-size:11px;color:#374151;padding-left:14px;position:relative;line-height:1.4; }
-        .svc-plan-bullets li::before { content:'✓';position:absolute;left:0;color:#2AA5A0;font-size:10px;font-weight:700; }
+        .svc-plan-bullets li { font-size:11px;color:#111827;padding-left:14px;position:relative;line-height:1.4; }
+        .svc-plan-bullets li::before { content:'✓';position:absolute;left:0;color:#19696a;font-size:10px;font-weight:700; }
         .svc-plan-price-row { display:flex;align-items:baseline;gap:2px;margin-bottom:2px; }
         .svc-plan-price { font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:#111827;line-height:1; }
-        .svc-plan-per { font-size:12px;color:#9ca3af;font-weight:600; }
-        .svc-plan-setup { font-size:10px;color:#9ca3af;margin-bottom:12px; }
+        .svc-plan-per { font-size:12px;color:#111827;font-weight:600; }
+        .svc-plan-setup { font-size:10px;color:#111827;margin-bottom:12px; }
         .svc-plan-btn {
           display:flex;align-items:center;justify-content:center;gap:5px;
-          background:#fff;color:#2AA5A0;text-decoration:none;
+          background:#fff;color:#19696a;text-decoration:none;
           border:1.5px solid #2AA5A0;
           border-radius:50px;padding:8px 14px;font-size:11px;font-weight:700;
           transition:all .2s;margin-top:auto;
@@ -421,7 +422,7 @@ export default function Services() {
 
         /* Add-ons label */
         .svc-addons-label { display:flex;align-items:center;gap:12px;margin-bottom:10px; }
-        .svc-addons-label span { font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#9ca3af; }
+        .svc-addons-label span { font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#111827; }
         .svc-addons-label::before,.svc-addons-label::after { content:'';flex:1;height:1px;background:#e5e7eb; }
 
         /* Add-on cards */
@@ -436,11 +437,11 @@ export default function Services() {
         .svc-addon-card:hover { border-color:#d1d5db;transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08); }
         .svc-addon-card-icon { width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center; }
         .svc-addon-card-name { font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#111827;margin-bottom:2px; }
-        .svc-addon-card-price { font-size:10px;color:#9ca3af;font-weight:600;margin-bottom:6px; }
-        .svc-addon-card-desc { font-size:10px;color:#6b7280;line-height:1.5;margin-bottom:8px; }
+        .svc-addon-card-price { font-size:10px;color:#111827;font-weight:600;margin-bottom:6px; }
+        .svc-addon-card-desc { font-size:10px;color:#111827;line-height:1.5;margin-bottom:8px; }
         .svc-addon-card-bullets { margin:0 0 10px;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px; }
-        .svc-addon-card-bullets li { font-size:10px;color:#374151;padding-left:12px;position:relative;line-height:1.35; }
-        .svc-addon-card-bullets li::before { content:'–';position:absolute;left:0;color:#9ca3af; }
+        .svc-addon-card-bullets li { font-size:10px;color:#111827;padding-left:12px;position:relative;line-height:1.35; }
+        .svc-addon-card-bullets li::before { content:'–';position:absolute;left:0;color:#111827; }
         .svc-addon-card-btn { display:inline-flex;align-items:center;justify-content:center;border:2px solid;border-radius:50px;padding:5px 12px;font-size:10px;font-weight:700;text-decoration:none;transition:all .2s;margin-top:auto; }
         .svc-addon-card-btn:hover { opacity:.8;transform:translateY(-1px); }
 
@@ -475,7 +476,7 @@ export default function Services() {
         }
         /* Mobile-only 3-bullet summary — hidden by default, shown ≤768px */
         .svc-starter-bullets-mobile { display:none;list-style:none;padding:0;margin:0;grid-column:1 / -1; }
-        .svc-starter-bullets-mobile li { display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#374151;line-height:1.5;margin-bottom:5px; }
+        .svc-starter-bullets-mobile li { display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#111827;line-height:1.5;margin-bottom:5px; }
         @media (max-width:768px) {
           .svc-starter-bullets-mobile { display:flex;flex-direction:column; }
           .svc-starter-bullets-desktop { display:none; }

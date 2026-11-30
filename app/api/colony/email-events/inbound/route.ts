@@ -35,7 +35,7 @@ interface ResendDeliveryEvent {
 
 function verifyResendSignature(rawBody: string, signature: string): boolean {
   if (!RESEND_WEBHOOK_SECRET) {
-    console.warn('[email-events/inbound] RESEND_WEBHOOK_SECRET not set — skipping verification (DEV ONLY)')
+    console.warn('[email-events/inbound] RESEND_WEBHOOK_SECRET not set: skipping verification (DEV ONLY)')
     return true
   }
   if (!signature) return false

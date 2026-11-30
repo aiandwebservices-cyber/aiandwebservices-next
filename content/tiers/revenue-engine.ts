@@ -1,20 +1,20 @@
 export const revenueEngineContent = {
-  metaTitle: 'Revenue Engine — Full Sales Funnel + Workflow Automation + Paid Ads | AIandWEBservices',
+  metaTitle: 'Revenue Engine: Full Sales Funnel + Workflow Automation + Paid Ads | AIandWEBservices',
   metaDescription: 'Automate your entire sales process with a custom sales funnel, workflow automation, CRM integration, and paid ads. Advanced AI assistant trained on your knowledge base. No contracts.',
   deliveryTime: '3–5 weeks',
-  pricingCta: 'Get Started — Revenue Engine',
+  pricingCta: 'Get Started: Revenue Engine',
 
   hero: {
     eyebrow: 'Revenue Engine',
-    headline: 'Sales Funnel Design + CRM Setup —',
+    headline: 'Sales Funnel Design + CRM Setup',
     headlineAccent: 'For Small Business',
-    subheadline: 'Sales funnel design, CRM setup for small business, workflow automation, and paid ads — your entire revenue process running on autopilot.',
+    subheadline: 'Sales funnel design, CRM setup for small business, workflow automation, and paid ads, with your entire revenue process running on autopilot.',
     scrollCta: 'See pricing',
   },
 
   problem: {
     heading: 'You\'re the Bottleneck in Your Own Business',
-    body: 'Every lead that comes in requires you personally. Every follow-up. Every quote. Every close. You\'re not running a business — you\'re running yourself ragged.',
+    body: 'Every lead that comes in requires you personally. Every follow-up. Every quote. Every close. You\'re not running a business. You\'re running yourself ragged.',
     cards: [
       {
         title: 'Your Sales Process Lives in Your Head',
@@ -26,7 +26,7 @@ export const revenueEngineContent = {
       },
       {
         title: 'You\'re Doing $50/hr Work on a $500/hr Schedule',
-        body: 'Data entry, follow-up emails, scheduling — manual tasks that automation handles in seconds. Every hour you spend on these is an hour not spent closing deals.',
+        body: 'Data entry, follow-up emails, scheduling: manual tasks that automation handles in seconds. Every hour you spend on these is an hour not spent closing deals.',
       },
     ],
     closingLine: 'Revenue Engine turns your business into a system that runs without you in every step.',
@@ -36,7 +36,7 @@ export const revenueEngineContent = {
     { iconName: 'GitBranch', name: 'Sales Funnel', description: 'Custom funnel maps the buyer journey from first click to signed contract.' },
     { iconName: 'Zap', name: 'Workflow Automation', description: 'Custom workflows eliminate repetitive manual tasks across your entire operation.' },
     { iconName: 'TrendingUp', name: 'Paid Ads', description: 'Google or Meta ads setup, tracking, and monthly optimisation.' },
-    { iconName: 'Database', name: 'CRM Integration', description: 'Unified customer data across every touchpoint — nothing falls through.' },
+    { iconName: 'Database', name: 'CRM Integration', description: 'Unified customer data across every touchpoint. Nothing falls through.' },
     { iconName: 'Globe', name: 'Everything in Growth', description: 'Website, AI automation, email marketing, and SEO content included.' },
   ],
 
@@ -72,11 +72,11 @@ export const revenueEngineContent = {
 
   faq: [
     { q: 'Do I need to already be running ads?', a: "No. I\'ll set up your ad accounts from scratch, structure the campaigns, write the copy, and manage the budget. You don\'t touch the ads platform unless you want to." },
-    { q: 'What\'s a \'sales funnel\' exactly?', a: "It\'s the path from first contact to closed deal — optimised. Landing page → lead magnet or offer → email sequence → booking → follow-up. Every step is designed to move the prospect forward automatically." },
-    { q: 'How much ad budget do I need?', a: "I recommend at least $500/mo to start, ideally $1K+. The management and optimisation is included — you just pay the ad platform directly. I won\'t recommend ads if the numbers don\'t make sense for your business." },
+    { q: 'What\'s a \'sales funnel\' exactly?', a: "It\'s the path from first contact to closed deal, optimised. Landing page → lead magnet or offer → email sequence → booking → follow-up. Every step is designed to move the prospect forward automatically." },
+    { q: 'How much ad budget do I need?', a: "I recommend at least $500/mo to start, ideally $1K+. The management and optimisation is included. You pay the ad platform directly. I won\'t recommend ads if the numbers don\'t make sense for your business." },
     { q: 'What if I don\'t have a CRM?', a: "I\'ll set one up for you. HubSpot has a solid free tier that works for most businesses at this level. We\'ll pick the right tool on the strategy call." },
-    { q: 'Can I get Revenue Engine without the paid ads?', a: "Yes — we can skip ads and focus on funnel + automation. Ads are included but not mandatory. Let\'s talk on the discovery call about what makes sense for your stage." },
-    { q: 'What happens to my funnels and automations if I cancel?', a: "They\'re yours. I\'ll hand over full access to everything. You just lose the monthly management and strategy." },
+    { q: 'Can I get Revenue Engine without the paid ads?', a: "Yes, we can skip ads and focus on funnel + automation. Ads are included but not mandatory. Let\'s talk on the discovery call about what makes sense for your stage." },
+    { q: 'What happens to my funnels and automations if I cancel?', a: "They\'re yours. I\'ll hand over full access to everything. You lose the monthly management and strategy." },
   ],
 
   comparisons: {

@@ -145,7 +145,7 @@ export async function fetchCustomerKPIs(cohortId = 'aiandwebservices'): Promise<
   }
 
   if (!ESPOCRM_API_KEY) {
-    warnings.push('ESPOCRM_API_KEY not configured — KPIs unavailable.')
+    warnings.push('ESPOCRM_API_KEY not configured: KPIs unavailable.')
     return empty
   }
 
@@ -275,7 +275,7 @@ export async function fetchCustomerKPIs(cohortId = 'aiandwebservices'): Promise<
 
   // Stage-mapping warning (mirrors FIX12 honesty)
   warnings.push(
-    'Stage mapping is approximate. EspoCRM lacks explicit Proposal Sent / Churned / Lost stages — using Opportunity.stage in {Lead, Active} as proxies.'
+    'Stage mapping is approximate. EspoCRM lacks explicit Proposal Sent / Churned / Lost stages: using Opportunity.stage in {Lead, Active} as proxies.'
   )
 
   // ============================================

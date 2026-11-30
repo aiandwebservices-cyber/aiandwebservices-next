@@ -67,7 +67,7 @@ export async function matchReplyToThread(inbound: InboundEmail): Promise<ThreadM
         cohort_id: recent.cohort_id,
         lead_id: recent.lead_id,
         original_send_id: recent.id,
-        reason: `Ambiguous subject match — ${candidates.length} candidates, used most recent`,
+        reason: `Ambiguous subject match: ${candidates.length} candidates, used most recent`,
       }
     }
   }

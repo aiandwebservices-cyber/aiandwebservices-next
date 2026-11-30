@@ -6,11 +6,11 @@ import { HOMEPAGE_FAQS as faqs } from '@/lib/homepage-faq';
 const TEAL = '#2AA5A0';
 
 const blogs = [
-  { href:'https://blog.aiandwebservices.com/how-ai-works-while-you-sleep',                 tag:'AI Automation', title:'How AI Works While You Sleep',          desc:'Discover how automated AI systems handle leads, follow-ups, and customer queries around the clock — without you lifting a finger.' },
+  { href:'https://blog.aiandwebservices.com/how-ai-works-while-you-sleep',                 tag:'AI Automation', title:'How AI Works While You Sleep',          desc:'Discover how automated AI systems handle leads, follow-ups, and customer queries around the clock, without you lifting a finger.' },
   { href:'https://blog.aiandwebservices.com/ai-saves-small-businesses-500-2000-per-month', tag:'AI ROI',         title:'66% of SMBs Save $500–$2,000/mo with AI', desc:'Real numbers from real businesses. See exactly where AI cuts costs and how quickly it pays for itself.' },
   { href:'https://blog.aiandwebservices.com/growing-businesses-use-ai-83-percent',         tag:'Growth',         title:'83% of Growing SMBs Now Use AI',          desc:'The gap between AI-adopters and holdouts is widening fast. Here\'s what the top-performing small businesses are doing differently.' },
   { href:'https://blog.aiandwebservices.com/ai-directly-boosts-revenue-91-percent-small-businesses', tag:'AI ROI',      title:'91% of SMBs Say AI Directly Boosts Revenue', desc:'New data shows the majority of small businesses using AI report a direct, measurable impact on their bottom line.' },
-  { href:'https://blog.aiandwebservices.com/businesses-cut-costs-35-percent-first-year-ai',          tag:'Cost Savings', title:'Businesses Cut Costs 35% in Their First Year of AI', desc:'A 1-in-3 cost reduction in year one — here\'s where the savings actually come from and how to replicate them.' },
+  { href:'https://blog.aiandwebservices.com/businesses-cut-costs-35-percent-first-year-ai',          tag:'Cost Savings', title:'Businesses Cut Costs 35% in Their First Year of AI', desc:'A 1-in-3 cost reduction in year one. Here\'s where the savings actually come from and how to replicate them.' },
   { href:'https://blog.aiandwebservices.com/urgency-ai-adoption-8-in-10-companies',                  tag:'AI Trends',    title:'8 in 10 Companies Are Adopting AI Now',      desc:'The window to get ahead of your competitors is closing. Here\'s what the data says about the pace of AI adoption.' },
 ];
 
@@ -60,7 +60,7 @@ export default function FAQ() {
                   aria-controls={`fq-answer-${i}`}
                 >
                   <div className="fq-card-row">
-                    <div className="fq-num" style={{ color: isOpen ? TEAL : 'rgba(15,30,61,.2)' }}>
+                    <div className="fq-num" style={{ color: isOpen ? '#19696a' : '#111827' }}>
                       {String(i + 1).padStart(2, '0')}
                     </div>
                     <div className="fq-question" style={{ color: isOpen ? '#0f1e3d' : '#1e3a5f' }}>
@@ -73,7 +73,7 @@ export default function FAQ() {
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={{ duration:.25, ease:[0.22,1,0.36,1] }}
-                        style={{ fontSize:16, color: TEAL, display:'block', lineHeight:1 }}
+                        style={{ fontSize:16, color: '#19696a', display:'block', lineHeight:1 }}
                       >+</motion.span>
                     </div>
                   </div>
@@ -167,15 +167,15 @@ export default function FAQ() {
         .fq-eyebrow {
           display: block; font-size: 11px; font-weight: 800;
           letter-spacing: 3px; text-transform: uppercase;
-          color: #2AA5A0; margin-bottom: 8px;
+          color: #19696a; margin-bottom: 8px;
         }
         .fq-h2 {
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: clamp(26px, 3.5vw, 46px); font-weight: 800;
           letter-spacing: -1px; line-height: 1.1; color: #0f1e3d; margin: 0 0 8px;
         }
-        .fq-h2-accent { color: #2AA5A0; }
-        .fq-sub { font-size: 13px; color: rgba(15,30,61,.7); margin-bottom: 10px; }
+        .fq-h2-accent { color: #19696a; }
+        .fq-sub { font-size: 13px; color: #111827; margin-bottom: 10px; }
 
         .fq-list {
           display: grid; grid-template-columns: repeat(4, 1fr);
@@ -218,7 +218,7 @@ export default function FAQ() {
           justify-content: center; transition: background .22s, border-color .22s; margin-top: 1px;
         }
         .fq-answer {
-          font-size: 13px; color: rgba(15,30,61,.65); line-height: 1.75;
+          font-size: 13px; color: #111827; line-height: 1.75;
           margin: 10px 0 2px 32px; padding-top: 10px;
           border-top: 1px solid rgba(42,165,160,.2);
         }
@@ -231,14 +231,14 @@ export default function FAQ() {
         }
         .fq-blog-eyebrow {
           display: block; font-size: 10px; font-weight: 800; letter-spacing: 2.5px;
-          text-transform: uppercase; color: #2AA5A0; margin-bottom: 4px;
+          text-transform: uppercase; color: #19696a; margin-bottom: 4px;
         }
         .fq-blog-heading {
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: clamp(16px, 2vw, 22px); font-weight: 800;
           color: #0f1e3d; letter-spacing: -0.3px; line-height: 1.2;
         }
-        .fq-blog-link { font-size: 11px; font-weight: 700; color: #2AA5A0; text-decoration: none; white-space: nowrap; flex-shrink: 0; padding-bottom: 2px; }
+        .fq-blog-link { font-size: 11px; font-weight: 700; color: #19696a; text-decoration: none; white-space: nowrap; flex-shrink: 0; padding-bottom: 2px; }
         .fq-blog-link:hover { color: #1e8a85; }
 
         .fq-blog-grid {
@@ -264,17 +264,17 @@ export default function FAQ() {
           display: inline-block; font-size: 9px; font-weight: 800;
           letter-spacing: 1.5px; text-transform: uppercase;
           border-radius: 50px; padding: 3px 9px; width: fit-content;
-          color: rgba(0,0,0,.55); background: rgba(0,0,0,.06);
+          color: #111827; background: rgba(0,0,0,.06);
         }
         .fq-blog-title {
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 13px; font-weight: 700; color: #0f1e3d; line-height: 1.35;
         }
         .fq-blog-desc {
-          font-size: 11.5px; color: rgba(15,30,61,.55); line-height: 1.6; flex: 1;
+          font-size: 11.5px; color: #111827; line-height: 1.6; flex: 1;
         }
         .fq-blog-read {
-          font-size: 11px; font-weight: 700; margin-top: 2px; color: #2AA5A0;
+          font-size: 11px; font-weight: 700; margin-top: 2px; color: #19696a;
         }
 
         @media (min-width: 1920px) {

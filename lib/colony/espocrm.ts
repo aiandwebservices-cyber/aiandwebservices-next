@@ -105,7 +105,7 @@ export async function espoFetchLeads(cohortId: string, query: LeadsQuery = {}): 
   } catch (err) {
     if (err instanceof ColonyFetchError && err.statusCode === 400) {
       if (process.env.NODE_ENV === 'development') {
-        console.warn('[Colony] EspoCRM: cCohortId field missing on Lead entity — returning empty array')
+        console.warn('[Colony] EspoCRM: cCohortId field missing on Lead entity: returning empty array')
       }
       return []
     }
@@ -189,7 +189,7 @@ async function espoFetchOpportunityDeals(cohortId: string, query: DealsQuery = {
   } catch (err) {
     if (err instanceof ColonyFetchError && err.statusCode === 400) {
       if (process.env.NODE_ENV === 'development') {
-        console.warn('[Colony] EspoCRM: cCohortId field missing on Opportunity entity — returning empty array')
+        console.warn('[Colony] EspoCRM: cCohortId field missing on Opportunity entity: returning empty array')
       }
       return []
     }
@@ -222,7 +222,7 @@ async function espoFetchLeadsAsDeals(cohortId: string, query: DealsQuery = {}): 
   } catch (err) {
     if (err instanceof ColonyFetchError && err.statusCode === 400) {
       if (process.env.NODE_ENV === 'development') {
-        console.warn('[Colony] EspoCRM: cCohortId or salesStage missing on Lead entity — returning empty array for lead-as-deal')
+        console.warn('[Colony] EspoCRM: cCohortId or salesStage missing on Lead entity: returning empty array for lead-as-deal')
       }
       return []
     }
@@ -336,7 +336,7 @@ export async function espoFetchActivities(
   } catch (err) {
     if (err instanceof ColonyFetchError && err.statusCode === 400) {
       if (process.env.NODE_ENV === 'development') {
-        console.warn('[Colony] EspoCRM: Note entity query failed — returning empty array')
+        console.warn('[Colony] EspoCRM: Note entity query failed: returning empty array')
       }
       return []
     }

@@ -44,7 +44,7 @@ export async function classifyReply(reply: {
     return {
       classification: 'UNKNOWN',
       confidence: 0,
-      reasoning: 'ANTHROPIC_API_KEY not set — classifier skipped',
+      reasoning: 'ANTHROPIC_API_KEY not set: classifier skipped',
     }
   }
 

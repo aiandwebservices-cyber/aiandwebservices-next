@@ -39,7 +39,7 @@ export default function V1Comparison({ service }) {
             transition: 'all 0.2s',
             textAlign: 'center',
           }} onMouseEnter={e => e.target.style.borderColor = 'var(--blue)'} onMouseLeave={e => e.target.style.borderColor = 'var(--border)'}>
-            <div style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)', color: 'var(--muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)', color: 'var(--text)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
               Previous
             </div>
             <div style={{ fontSize: 'clamp(0.85rem, 3vw, 1rem)', fontWeight: 700, color: 'var(--text)' }}>
@@ -76,7 +76,7 @@ export default function V1Comparison({ service }) {
             transition: 'all 0.2s',
             textAlign: 'center',
           }} onMouseEnter={e => e.target.style.borderColor = 'var(--blue)'} onMouseLeave={e => e.target.style.borderColor = 'var(--border)'}>
-            <div style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)', color: 'var(--muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)', color: 'var(--text)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
               Next
             </div>
             <div style={{ fontSize: 'clamp(0.85rem, 3vw, 1rem)', fontWeight: 700, color: 'var(--text)' }}>
@@ -95,8 +95,8 @@ export default function V1Comparison({ service }) {
         borderTop: '1px solid var(--border)',
         textAlign: 'center',
       }}>
-        <p style={{ fontSize: '0.95rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
-          Not sure which tier fits? We'll help you figure it out — no commitment required.
+        <p style={{ fontSize: '0.95rem', color: 'var(--text)', marginBottom: '1.25rem' }}>
+          Not sure which tier fits? We'll help you figure it out. No commitment required.
         </p>
         <a href="/contact" className="btn-primary" style={{ display: 'inline-block' }}>
           Get Your Free Audit →

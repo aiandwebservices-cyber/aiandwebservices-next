@@ -204,8 +204,8 @@ describe('agent surfaces', () => {
     expect(slugs).toEqual(['add-ons', 'ai-automation-starter', 'ai-first', 'consulting', 'growth', 'presence', 'revenue-engine']);
     expect(getService('missing')).toMatchObject({ error: 'not_found' });
     const meeting = getMeetingLink();
-    expect(meeting.url).toBe('https://cal.com/aiandwebservices/30min');
-    expect(meeting.cal_link).toBe('aiandwebservices/30min');
+    expect(meeting.url).toBe('https://cal.com/aerolot.ai/30min');
+    expect(meeting.cal_link).toBe('aerolot.ai/30min');
   });
 
   it('advertises tools, skills, prompts, openapi, discovery, and llms.txt', async () => {

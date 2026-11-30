@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import ChecklistForm from '@/components/ChecklistForm';
 
 export const metadata = {
-  title: 'Thank You — AIandWEBservices',
+  title: 'Thank You | AIandWEBservices',
   description: 'Your setup payment was received.',
   robots: { index: false, follow: false },
 };
@@ -54,12 +54,12 @@ export default function ThankYouSetupPage() {
             lineHeight: '1.15',
             letterSpacing: '-1.5px',
           }}>
-            Thank you — let&apos;s get started.
+            Thank you. Let&apos;s get started.
           </h1>
 
           <p style={{
             fontSize: '18px',
-            color: 'rgba(255,255,255,0.85)',
+            color: '#fff',
             lineHeight: '1.6',
             maxWidth: '640px',
             margin: '0 auto 8px',
@@ -69,12 +69,12 @@ export default function ThankYouSetupPage() {
 
           <p style={{
             fontSize: '16px',
-            color: 'rgba(255,255,255,0.85)',
+            color: '#fff',
             lineHeight: '1.6',
             maxWidth: '640px',
             margin: '0 auto',
           }}>
-            While you&apos;re here — please complete the onboarding assessment below. Takes 5 minutes. The more context David has before kickoff, the faster your first wins arrive.
+            While you&apos;re here, please complete the onboarding assessment below. Takes 5 minutes. The more context David has before kickoff, the faster your first wins arrive.
           </p>
         </div>
       </section>

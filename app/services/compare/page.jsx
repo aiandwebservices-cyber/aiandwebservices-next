@@ -6,7 +6,10 @@ import { Check, X, ArrowRight, Zap, Star } from 'lucide-react';
 import { TIERS } from '@/lib/pricing';
 import { COMPARE_TIER_ORDER, FEATURE_ROWS, GROUP_ORDER } from '@/lib/comparison';
 
-const ACCENT = '#2AA5A0';
+const ACCENT = '#19696a';
+// Tier colors are tuned for dark pages. This page is light, so text and fills use darker shades that pass 4.5:1.
+const ON_LIGHT = { '#34d399': '#047857', '#60a5fa': '#1d4ed8', '#a78bfa': '#6d28d9', '#f59e0b': '#92400e' };
+const ink = (c) => ON_LIGHT[c] ?? c;
 
 function FadeUp({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -64,7 +67,7 @@ export default function CompareAllPlansPage() {
         <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(42,165,160,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(42,165,160,0.03) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: 'clamp(88px,12vw,120px) 20px 52px', textAlign: 'center', position: 'relative' }}>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 14px', borderRadius: '50px', background: 'rgba(42,165,160,0.1)', border: '1px solid rgba(42,165,160,0.3)', fontSize: '11px', fontWeight: 700, color: ACCENT, letterSpacing: '1.2px', textTransform: 'uppercase', marginBottom: '24px' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '6px 14px', borderRadius: '50px', background: 'rgba(42,165,160,0.1)', border: '1px solid rgba(42,165,160,0.3)', fontSize: '11px', fontWeight: 700, color: '#19696a', letterSpacing: '1.2px', textTransform: 'uppercase', marginBottom: '24px' }}
           >
             <Zap size={11} /> Compare All Plans
           </motion.div>
@@ -74,9 +77,9 @@ export default function CompareAllPlansPage() {
             Find Your Perfect Plan
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ fontSize: '18px', color: '#4b5563', lineHeight: 1.7, maxWidth: '520px', margin: '0 auto 32px' }}
+            style={{ fontSize: '18px', color: '#111827', lineHeight: 1.7, maxWidth: '520px', margin: '0 auto 32px' }}
           >
-            Five plans designed for where you are today — and where you&apos;re going.
+            Five plans designed for where you are today and where you&apos;re going.
           </motion.p>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
             <a href="#compare" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 28px', background: ACCENT, color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 28px rgba(42,165,160,0.4)' }}>
@@ -91,7 +94,7 @@ export default function CompareAllPlansPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <FadeUp>
             <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: ACCENT, marginBottom: '14px' }}>Side by Side</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#19696a', marginBottom: '14px' }}>Side by Side</div>
               <h2 style={{ fontSize: 'clamp(24px,3.5vw,40px)', fontWeight: 900, color: '#111827', lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: '24px' }}>Full Feature Comparison</h2>
               <div style={{ display: 'inline-flex', gap: '6px', padding: '4px', borderRadius: '50px', background: 'rgba(0,0,0,0.05)' }}>
                 {[{ id: 'list', label: 'List' }, { id: 'grouped', label: 'Grouped' }].map(({ id, label }) => (
@@ -109,7 +112,7 @@ export default function CompareAllPlansPage() {
                       fontWeight: 700,
                       transition: 'background .15s, color .15s, box-shadow .15s',
                       background: view === id ? '#ffffff' : 'transparent',
-                      color: view === id ? '#111827' : '#6b7280',
+                      color: view === id ? '#111827' : '#111827',
                       boxShadow: view === id ? '0 1px 6px rgba(0,0,0,0.10)' : 'none',
                     }}
                   >{label}</button>
@@ -123,13 +126,13 @@ export default function CompareAllPlansPage() {
               <table className="cmp-table" style={{ background: '#fff', minWidth: 'max-content' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '2px solid rgba(0,0,0,0.08)' }}>
-                    <th style={{ padding: '16px', fontWeight: 700, color: '#374151', fontSize: '13px', textAlign: 'left', minWidth: '200px' }}>Feature</th>
+                    <th style={{ padding: '16px', fontWeight: 700, color: '#111827', fontSize: '13px', textAlign: 'left', minWidth: '200px' }}>Feature</th>
                     {TIERS_SORTED.map(tier => {
-                      const color = tier.color || ACCENT;
+                      const color = ink(tier.color || ACCENT);
                       return (
                         <th key={tier.slug} style={{ padding: '16px 10px', fontSize: '12px', fontWeight: 700, color }}>
                           <div>{tier.name}</div>
-                          <div style={{ fontSize: '11px', fontWeight: 500, color: '#9ca3af', marginTop: '2px' }}>${tier.monthlyFee}/mo</div>
+                          <div style={{ fontSize: '11px', fontWeight: 500, color: '#111827', marginTop: '2px' }}>${tier.monthlyFee}/mo</div>
                         </th>
                       );
                     })}
@@ -139,7 +142,7 @@ export default function CompareAllPlansPage() {
                   {view === 'list'
                     ? FEATURE_ROWS.map((row, i) => (
                         <tr key={i} style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.01)' : 'transparent' }}>
-                          <td style={{ fontSize: '13px', color: '#374151', fontWeight: 500, padding: '12px 16px' }}>{row.label}</td>
+                          <td style={{ fontSize: '13px', color: '#111827', fontWeight: 500, padding: '12px 16px' }}>{row.label}</td>
                           {TIERS_SORTED.map(tier => (
                             <td key={tier.slug} style={{ textAlign: 'center' }}>
                               {row.tiers.includes(tier.slug)
@@ -153,13 +156,13 @@ export default function CompareAllPlansPage() {
                         const rows = FEATURE_ROWS.filter(r => r.group === groupName);
                         return [
                           <tr key={`hdr-${groupName}`} style={{ background: '#f8fafc', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-                            <td colSpan={TIERS_SORTED.length + 1} style={{ padding: '10px 16px', fontSize: '10px', fontWeight: 700, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#64748b' }}>
+                            <td colSpan={TIERS_SORTED.length + 1} style={{ padding: '10px 16px', fontSize: '10px', fontWeight: 700, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#111827' }}>
                               {groupName}
                             </td>
                           </tr>,
                           ...rows.map((row, i) => (
                             <tr key={`${groupName}-${i}`} style={{ background: i % 2 === 0 ? 'rgba(0,0,0,0.01)' : 'transparent' }}>
-                              <td style={{ fontSize: '13px', color: '#374151', fontWeight: 500, padding: '12px 16px' }}>{row.label}</td>
+                              <td style={{ fontSize: '13px', color: '#111827', fontWeight: 500, padding: '12px 16px' }}>{row.label}</td>
                               {TIERS_SORTED.map(tier => (
                                 <td key={tier.slug} style={{ textAlign: 'center' }}>
                                   {row.tiers.includes(tier.slug)
@@ -176,20 +179,20 @@ export default function CompareAllPlansPage() {
                   <tr style={{ background: 'rgba(42,165,160,0.05)', borderTop: '2px solid rgba(42,165,160,0.15)' }}>
                     <td style={{ fontSize: '13px', fontWeight: 700, color: '#111827', padding: '16px' }}>Monthly</td>
                     {TIERS_SORTED.map(tier => (
-                      <td key={tier.slug} style={{ textAlign: 'center', fontWeight: 800, fontSize: '15px', color: tier.color || ACCENT }}>${tier.monthlyFee}</td>
+                      <td key={tier.slug} style={{ textAlign: 'center', fontWeight: 800, fontSize: '15px', color: ink(tier.color || ACCENT) }}>${tier.monthlyFee}</td>
                     ))}
                   </tr>
                   <tr style={{ background: 'rgba(42,165,160,0.03)' }}>
                     <td style={{ fontSize: '13px', fontWeight: 700, color: '#111827', padding: '16px' }}>Setup</td>
                     {TIERS_SORTED.map(tier => (
-                      <td key={tier.slug} style={{ textAlign: 'center', fontSize: '13px', color: '#6b7280' }}>${tier.setupFee}</td>
+                      <td key={tier.slug} style={{ textAlign: 'center', fontSize: '13px', color: '#111827' }}>${tier.setupFee}</td>
                     ))}
                   </tr>
                   {/* CTA row */}
                   <tr style={{ background: 'rgba(42,165,160,0.10)' }}>
                     <td style={{ padding: '16px', background: 'rgba(42,165,160,0.10)' }} />
                     {TIERS_SORTED.map(tier => {
-                      const color = tier.color || ACCENT;
+                      const color = ink(tier.color || ACCENT);
                       return (
                         <td key={tier.slug} style={{ padding: '12px 8px', background: 'rgba(42,165,160,0.10)' }}>
                           <Link href={`/services/${tier.slug}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '9px 8px', background: color, color: '#fff', borderRadius: '8px', fontWeight: 700, fontSize: '12px', textDecoration: 'none' }}>
@@ -212,13 +215,13 @@ export default function CompareAllPlansPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <FadeUp>
             <div style={{ textAlign: 'center', marginBottom: '52px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: ACCENT, marginBottom: '14px' }}>All Plans</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#19696a', marginBottom: '14px' }}>All Plans</div>
               <h2 style={{ fontSize: 'clamp(24px,3.5vw,40px)', fontWeight: 900, color: '#111827', lineHeight: 1.1, letterSpacing: '-0.5px' }}>Pick Your Starting Point</h2>
             </div>
           </FadeUp>
           <div className="tier-grid">
             {TIERS_SORTED.map((tier, i) => {
-              const color = tier.color || ACCENT;
+              const color = ink(tier.color || ACCENT);
               return (
                 <FadeUp key={tier.slug} delay={i * 0.08}>
                   <div className="tier-card" style={{ background: tier.popular ? `${color}08` : '#ffffff', borderColor: tier.popular ? color : 'rgba(0,0,0,0.08)', position: 'relative', boxShadow: tier.popular ? `0 4px 24px ${color}20` : 'none' }}>
@@ -231,27 +234,27 @@ export default function CompareAllPlansPage() {
                       <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: color }} />
                     </div>
                     <div style={{ fontSize: '11px', fontWeight: 700, color, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '6px' }}>{tier.name}</div>
-                    <div style={{ fontSize: '13px', color: '#6b7280', marginBottom: '16px', lineHeight: 1.4 }}>{tier.tagline}</div>
+                    <div style={{ fontSize: '13px', color: '#111827', marginBottom: '16px', lineHeight: 1.4 }}>{tier.tagline}</div>
                     <div style={{ marginBottom: '16px' }}>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
                         <span style={{ fontSize: '32px', fontWeight: 900, color: '#111827' }}>${tier.monthlyFee}</span>
-                        <span style={{ fontSize: '13px', color: '#9ca3af' }}>/mo</span>
+                        <span style={{ fontSize: '13px', color: '#111827' }}>/mo</span>
                       </div>
-                      <div style={{ fontSize: '12px', color: '#9ca3af' }}>+ ${tier.setupFee} setup</div>
+                      <div style={{ fontSize: '12px', color: '#111827' }}>+ ${tier.setupFee} setup</div>
                     </div>
                     <div style={{ marginBottom: '20px' }}>
                       {tier.features.slice(0, 3).map((f, fi) => (
                         <div key={fi} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginBottom: '7px' }}>
                           <Check size={13} color={color} strokeWidth={2.5} style={{ marginTop: '2px', flexShrink: 0 }} />
-                          <span style={{ fontSize: '13px', color: '#374151', lineHeight: 1.4 }}>{f}</span>
+                          <span style={{ fontSize: '13px', color: '#111827', lineHeight: 1.4 }}>{f}</span>
                         </div>
                       ))}
                       {tier.features.length > 3 && (
-                        <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '6px' }}>+ {tier.features.length - 3} more included</div>
+                        <div style={{ fontSize: '12px', color: '#111827', marginTop: '6px' }}>+ {tier.features.length - 3} more included</div>
                       )}
                     </div>
                     <Link href={`/services/${tier.slug}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', background: tier.popular ? color : 'transparent', color: tier.popular ? '#fff' : color, border: `1px solid ${color}`, borderRadius: '10px', fontWeight: 700, fontSize: '14px', textDecoration: 'none', transition: 'all .2s' }}>
-                      Learn More <ArrowRight size={14} />
+                      Learn More<span className="sr-only"> about {tier.name}</span> <ArrowRight size={14} />
                     </Link>
                   </div>
                 </FadeUp>
@@ -266,10 +269,10 @@ export default function CompareAllPlansPage() {
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <FadeUp>
             <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: ACCENT, marginBottom: '14px' }}>Two Entry Points</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#19696a', marginBottom: '14px' }}>Two Entry Points</div>
               <h2 style={{ fontSize: 'clamp(22px,3vw,36px)', fontWeight: 900, color: '#111827', lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: '14px' }}>Which starting point is right for you?</h2>
-              <p style={{ fontSize: '15px', color: '#6b7280', maxWidth: '560px', margin: '0 auto', lineHeight: 1.7 }}>
-                Two of the plans are designed as <strong style={{ color: '#111827' }}>parallel entry points</strong> — not steps on the same ladder. Both graduate into Growth.
+              <p style={{ fontSize: '15px', color: '#111827', maxWidth: '560px', margin: '0 auto', lineHeight: 1.7 }}>
+                Two of the plans are designed as <strong style={{ color: '#111827' }}>parallel entry points</strong>, not steps on the same ladder. Both graduate into Growth.
               </p>
             </div>
           </FadeUp>
@@ -282,16 +285,16 @@ export default function CompareAllPlansPage() {
                 bullets: ['Just getting started online', 'Need to show up in local search', 'Want credibility before investing more'],
                 href: '/services/presence',
                 cta: 'See Presence →',
-                color: '#3b82f6',
+                color: '#1d4ed8',
               },
               {
                 tag: 'Already have a website',
                 title: 'Start with AI Automation Starter',
-                desc: "You already exist online and you're getting inquiries — but losing them to slow response. This adds the full AI automation system to whatever you already have.",
+                desc: "You already exist online and you're getting inquiries but losing them to slow response. This adds the full AI automation system to whatever you already have.",
                 bullets: ['Existing website you like', 'Getting 10+ inquiries per week', 'Losing leads to voicemail or slow replies'],
                 href: '/services/ai-automation-starter',
                 cta: 'See AI Automation Starter →',
-                color: '#2AA5A0',
+                color: '#19696a',
               },
             ].map((track, i) => (
               <FadeUp key={i} delay={i * 0.1}>
@@ -300,11 +303,11 @@ export default function CompareAllPlansPage() {
                     {track.tag}
                   </div>
                   <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#111827', marginBottom: '10px' }}>{track.title}</h3>
-                  <p style={{ fontSize: '14px', color: '#6b7280', lineHeight: 1.7, marginBottom: '16px', flex: 1 }}>{track.desc}</p>
+                  <p style={{ fontSize: '14px', color: '#111827', lineHeight: 1.7, marginBottom: '16px', flex: 1 }}>{track.desc}</p>
                   {track.bullets.map((b, bi) => (
                     <div key={bi} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginBottom: '7px' }}>
                       <Check size={13} color={track.color} strokeWidth={2.5} style={{ marginTop: '3px', flexShrink: 0 }} />
-                      <span style={{ fontSize: '13px', color: '#374151' }}>{b}</span>
+                      <span style={{ fontSize: '13px', color: '#111827' }}>{b}</span>
                     </div>
                   ))}
                   <Link href={track.href} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '20px', padding: '12px', background: `${track.color}12`, color: track.color, border: `1px solid ${track.color}30`, borderRadius: '10px', fontWeight: 700, fontSize: '14px', textDecoration: 'none', transition: 'all .2s' }}>
@@ -316,24 +319,31 @@ export default function CompareAllPlansPage() {
           </div>
           <FadeUp delay={0.2}>
             <div style={{ marginTop: '24px', padding: '18px 24px', borderRadius: '12px', background: 'rgba(42,165,160,0.06)', border: '1px solid rgba(42,165,160,0.15)', textAlign: 'center' }}>
-              <p style={{ fontSize: '14px', color: '#374151', margin: 0 }}>
-                Both tracks lead to <strong>Growth</strong> — the first tier that includes a great website <em>and</em> the full AI automation system together.
-                {' '}<Link href="/services/growth" style={{ color: ACCENT, fontWeight: 700, textDecoration: 'none' }}>See Growth →</Link>
+              <p style={{ fontSize: '14px', color: '#111827', margin: 0 }}>
+                Both tracks lead to <strong>Growth</strong>, the first tier that includes a website <em>and</em> the full AI automation system together.
+                {' '}<Link href="/services/growth" style={{ color: '#19696a', fontWeight: 700, textDecoration: 'none' }}>See Growth →</Link>
               </p>
             </div>
           </FadeUp>
         </div>
       </section>
 
+      {/* Add-ons note */}
+      <div style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.06)', padding: '20px', textAlign: 'center' }}>
+        <p style={{ fontSize: '13px', color: '#111827', margin: 0 }}>
+          Need crypto payments, e-commerce, or accessibility compliance? See{' '}
+          <Link href="/services/add-ons" style={{ color: '#19696a', fontWeight: 600, textDecoration: 'none' }}>Add-On Services →</Link>
+        </p>
+      </div>
       {/* CTA */}
-      <section style={{ padding: 'clamp(72px,10vw,110px) 20px', background: '#f8fafc' }}>
+      <section className="page-end-cta" style={{ background: '#f8fafc' }}>
         <FadeUp>
-          <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'center' }}>
+          <div className="page-end-cta-inner">
             <h2 style={{ fontSize: 'clamp(26px,4vw,44px)', fontWeight: 900, color: '#111827', lineHeight: 1.08, letterSpacing: '-0.5px', marginBottom: '16px' }}>
               Not Sure Which Plan Fits You?
             </h2>
-            <p style={{ fontSize: '16px', color: '#6b7280', marginBottom: '36px', lineHeight: 1.7 }}>
-              Take the free AI Readiness Assessment. Answer a few quick questions about your business and get a personalized recommendation — which plan to start with, and exactly where AI will move the needle first.
+            <p style={{ fontSize: '16px', color: '#111827', marginBottom: '36px', lineHeight: 1.7 }}>
+              Take the free AI Readiness Assessment. Answer a few quick questions about your business and get a personalized recommendation: which plan to start with, and where AI will help first.
             </p>
             <Link href="/checklist" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 36px', background: ACCENT, color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', boxShadow: '0 10px 36px rgba(42,165,160,0.4)' }}>
               Take the AI Readiness Assessment <ArrowRight size={18} />
@@ -342,13 +352,6 @@ export default function CompareAllPlansPage() {
         </FadeUp>
       </section>
 
-      {/* Add-ons note */}
-      <div style={{ background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.06)', padding: '20px', textAlign: 'center' }}>
-        <p style={{ fontSize: '13px', color: '#9ca3af', margin: 0 }}>
-          Need crypto payments, e-commerce, or accessibility compliance? See{' '}
-          <Link href="/services/add-ons" style={{ color: ACCENT, fontWeight: 600, textDecoration: 'none' }}>Add-On Services →</Link>
-        </p>
-      </div>
     </>
   );
 }

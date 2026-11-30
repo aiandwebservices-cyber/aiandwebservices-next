@@ -68,7 +68,7 @@ export function VariantPerformanceCard({ cohortId }: { cohortId?: string }) {
           Subject Variant Performance
         </div>
         <div style={{ fontSize: '0.75rem', color: 'var(--colony-text-muted)', marginTop: '0.25rem' }}>
-          {data.total_tagged_sends} of {data.total_sends} sends tagged · baseline reply rate {data.baseline_reply_rate_pct ?? '—'}%
+          {data.total_tagged_sends} of {data.total_sends} sends tagged · baseline reply rate {data.baseline_reply_rate_pct ?? 'n/a'}%
         </div>
       </div>
 
@@ -100,8 +100,8 @@ export function VariantPerformanceCard({ cohortId }: { cohortId?: string }) {
                   </td>
                   <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-text-secondary)' }}>{v.sends}</td>
                   <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-text-secondary)' }}>{v.replies}</td>
-                  <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-text-primary)' }}>{v.reply_rate_pct !== null ? `${v.reply_rate_pct}%` : '—'}</td>
-                  <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-success, #10b981)' }}>{v.interested_rate_pct !== null ? `${v.interested_rate_pct}%` : '—'}</td>
+                  <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-text-primary)' }}>{v.reply_rate_pct !== null ? `${v.reply_rate_pct}%` : 'n/a'}</td>
+                  <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: 'var(--colony-success, #10b981)' }}>{v.interested_rate_pct !== null ? `${v.interested_rate_pct}%` : 'n/a'}</td>
                 </tr>
               );
             })}

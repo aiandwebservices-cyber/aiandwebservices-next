@@ -62,7 +62,7 @@ export function CohortComparison() {
             { label: 'Active clients',    value: String(metrics.active_deals) },
             { label: 'Est. MRR',          value: `$${metrics.estimated_mrr.toLocaleString()}` },
             { label: 'Conversion rate',   value: `${metrics.conversion_rate}%` },
-            { label: 'Avg days active',   value: metrics.avg_days_in_pipeline !== null ? `${metrics.avg_days_in_pipeline}d` : '—' },
+            { label: 'Avg days active',   value: metrics.avg_days_in_pipeline !== null ? `${metrics.avg_days_in_pipeline}d` : 'n/a' },
           ].map(({ label, value }) => (
             <div key={label} className="flex items-center justify-between">
               <dt className="text-xs" style={{ color: 'var(--colony-text-secondary)' }}>{label}</dt>

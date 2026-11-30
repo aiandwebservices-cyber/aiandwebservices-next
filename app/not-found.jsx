@@ -8,7 +8,7 @@ export default function NotFound() {
       backgroundColor: '#0a0a0a', color: '#e4e4e7', fontFamily: 'system-ui',
     }}>
       <h1 style={{ fontSize: '4rem', fontWeight: 800, color: '#2AA5A0', margin: 0 }}>404</h1>
-      <p style={{ fontSize: '1.25rem', marginTop: '0.5rem', color: '#a1a1aa' }}>
+      <p style={{ fontSize: '1.25rem', marginTop: '0.5rem', color: '#fff' }}>
         Page not found
       </p>
       <button

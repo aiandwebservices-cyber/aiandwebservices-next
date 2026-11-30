@@ -1,3 +1,4 @@
+import { HOMEPAGE_FAQS } from '../homepage-faq.ts';
 import { getContactChannels, getMeetingLink, getPricing, listServices, SITE } from './facts.ts';
 
 /** Plain-text guide for agents. Prices are copied from getPricing(), which reads the page modules. */
@@ -12,6 +13,11 @@ export function llmsText(): string {
     `> ${SITE.summary}`,
     '',
     `Site: ${SITE.url}`,
+    '',
+    '## About',
+    '- Who: David Pulis, founder. He builds every project personally.',
+    '- Where: Miami, Florida. Works with small businesses across the United States.',
+    '- What: AI chatbots and automation, websites, and SEO, including answer engine optimization (AEO) and generative engine optimization (GEO) so that ChatGPT, Perplexity, Gemini and Google AI answers can find and cite a business.',
     '',
     '## Services',
     ...services.services.map((service) => `- ${service.name} (${service.slug}): ${service.summary} ${service.url}`),
@@ -29,6 +35,8 @@ export function llmsText(): string {
     `- Meeting: ${meeting.url} (${meeting.cal_link})`,
     `- ${contact.response}`,
     '',
+    '## FAQ',
+    ...HOMEPAGE_FAQS.flatMap((faq) => [`### ${faq.q}`, faq.a, '']),
     '## Agent API',
     `- MCP: ${SITE.url}/mcp and ${SITE.url}/api/mcp`,
     `- REST: ${SITE.url}/api/agent/v1/`,

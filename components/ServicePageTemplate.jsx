@@ -31,12 +31,12 @@ export function getTheme(mode) {
     cardBorder:  'rgba(0,0,0,0.07)',
     cardShadow:  '0 2px 16px rgba(0,0,0,0.06)',
     heading:     '#111827',
-    body:        '#374151',
-    muted:       '#6b7280',
-    accent:      '#2AA5A0',
+    body:        '#111827',
+    muted:       '#111827',
+    accent:      '#19696a',
     accentBg:    'rgba(42,165,160,0.08)',
     accentBorder:'rgba(42,165,160,0.2)',
-    eyebrow:     '#2AA5A0',
+    eyebrow:     '#19696a',
     stripBg:     'rgba(42,165,160,0.06)',
     stripBorder: 'rgba(42,165,160,0.15)',
     problemCard: 'rgba(255,255,255,0.8)',
@@ -54,8 +54,8 @@ export function getTheme(mode) {
     orb2:        'rgba(42,165,160,0.06)',
     heroBg:      'linear-gradient(135deg,#f0fdfc 0%,#f8fafc 60%,#e6f7f6 100%)',
     heroText:    '#111827',
-    heroSub:     '#4b5563',
-    heroMeta:    '#9ca3af',
+    heroSub:     '#111827',
+    heroMeta:    '#111827',
     gridLine:    'rgba(42,165,160,0.04)',
     timelineLine:'#2AA5A0',
     timelineDot: '#ffffff',
@@ -65,13 +65,13 @@ export function getTheme(mode) {
     badge1Border:'rgba(0,0,0,0.08)',
     badge2Bg:    'rgba(42,165,160,0.12)',
     badge2Border:'rgba(42,165,160,0.3)',
-    badge1Text:  '#374151',
-    badge2Text:  '#2AA5A0',
+    badge1Text:  '#111827',
+    badge2Text:  '#19696a',
     checkBg:     'rgba(42,165,160,0.12)',
     gradText:    'linear-gradient(135deg,#1B8F8A,#2AA5A0)',
     tagBg:       'rgba(42,165,160,0.1)',
     tagBorder:   'rgba(42,165,160,0.3)',
-    tagText:     '#2AA5A0',
+    tagText:     '#19696a',
   };
   // dark
   return {
@@ -82,8 +82,8 @@ export function getTheme(mode) {
     cardBorder:  'rgba(255,255,255,0.07)',
     cardShadow:  'none',
     heading:     '#ffffff',
-    body:        'rgba(255,255,255,0.6)',
-    muted:       'rgba(255,255,255,0.35)',
+    body:        '#ffffff',
+    muted:       '#ffffff',
     accent:      '#2AA5A0',
     accentBg:    'rgba(42,165,160,0.1)',
     accentBorder:'rgba(42,165,160,0.2)',
@@ -105,8 +105,8 @@ export function getTheme(mode) {
     orb2:        'rgba(42,165,160,0.07)',
     heroBg:      '#080d18',
     heroText:    '#ffffff',
-    heroSub:     'rgba(255,255,255,0.6)',
-    heroMeta:    'rgba(255,255,255,0.35)',
+    heroSub:     '#ffffff',
+    heroMeta:    '#ffffff',
     gridLine:    'rgba(42,165,160,0.03)',
     timelineLine:'#2AA5A0',
     timelineDot: '#111827',
@@ -199,6 +199,8 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
         .spt-card-hover { transition: border-color .2s, box-shadow .2s, transform .2s; }
         .spt-card-hover:hover { border-color: rgba(42,165,160,.35) !important; transform: translateY(-2px); }
         .spt-faq-btn { transition: background .2s; }
+        /* Decorative watermark number: drawn by CSS so it is not read as page text. */
+        .spt-ghost-num::after { content: attr(data-n); }
         .spt-link-soft { transition: color .2s, background .2s; }
         .spt-link-soft:hover { background: rgba(42,165,160,.08) !important; color: ${t.accent} !important; }
       `}</style>
@@ -240,7 +242,7 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
                   style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '28px' }}
                 >
-                  <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 26px', background: '#2AA5A0', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 28px rgba(42,165,160,.4)', transition: 'all .2s' }}>
+                  <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 26px', background: 'var(--teal-fill)', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 28px rgba(42,165,160,.4)', transition: 'all .2s' }}>
                     Get My Free Audit <ArrowRight size={16} />
                   </Link>
                   <a href="#pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 22px', border: `1px solid ${themeMode === 'light' ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.18)'}`, color: t.heroSub, borderRadius: '50px', fontWeight: 600, fontSize: '15px', textDecoration: 'none', transition: 'all .2s' }}>
@@ -310,7 +312,7 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
             {c.problem.cards.map((card, i) => (
               <FadeUp key={i} delay={i * 0.1}>
                 <div className="spt-card-hover" style={{ position: 'relative', borderRadius: '18px', padding: '28px', background: t.problemCard, border: `1px solid ${t.problemBorder}`, boxShadow: t.cardShadow, overflow: 'hidden', height: '100%' }}>
-                  <div aria-hidden style={{ position: 'absolute', top: '14px', right: '18px', fontSize: '44px', fontWeight: 900, color: themeMode === 'light' ? 'rgba(239,68,68,0.07)' : 'rgba(239,68,68,0.1)', lineHeight: 1, userSelect: 'none' }}>0{i + 1}</div>
+                  <div aria-hidden style={{ position: 'absolute', top: '14px', right: '18px', fontSize: '44px', fontWeight: 900, color: themeMode === 'light' ? 'rgba(239,68,68,0.07)' : 'rgba(239,68,68,0.1)', lineHeight: 1, userSelect: 'none' }} className="spt-ghost-num" data-n={`0${i + 1}`} />
                   <div style={{ width: '38px', height: '3px', background: '#ef4444', borderRadius: '2px', marginBottom: '18px' }} />
                   <h3 style={{ fontSize: '18px', fontWeight: 800, color: t.heading, marginBottom: '10px', lineHeight: 1.25 }}>{card.title}</h3>
                   <p style={{ fontSize: '14px', color: t.body, lineHeight: 1.75, margin: 0 }}>{card.body}</p>
@@ -407,9 +409,9 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
                     <div style={{ fontSize: '12px', color: t.muted, marginTop: '5px' }}>paid once</div>
                   </div>
                   <div style={{ textAlign: 'center', padding: '24px 18px', borderRadius: '16px', background: t.badge2Bg, border: `1px solid ${t.badge2Border}` }}>
-                    <div style={{ fontSize: '12px', color: t.badge2Text, marginBottom: '8px', fontWeight: 600, letterSpacing: '0.5px', opacity: 0.85 }}>Monthly</div>
+                    <div style={{ fontSize: '12px', color: t.badge2Text, marginBottom: '8px', fontWeight: 600, letterSpacing: '0.5px' }}>Monthly</div>
                     <div style={{ fontSize: 'clamp(36px,6vw,52px)', fontWeight: 900, color: t.badge2Text, lineHeight: 1 }}>${tier.monthlyFee}</div>
-                    <div style={{ fontSize: '12px', color: t.badge2Text, marginTop: '5px', opacity: 0.6 }}>cancel anytime</div>
+                    <div style={{ fontSize: '12px', color: t.badge2Text, marginTop: '5px' }}>cancel anytime</div>
                   </div>
                 </div>
                 <div className="spt-includes-grid">
@@ -433,11 +435,11 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
                   </div>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <Link href={tier.setupLinkLong} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '15px', background: '#2AA5A0', color: '#fff', borderRadius: '12px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 24px rgba(42,165,160,0.4)', transition: 'all .2s' }}>
+                  <Link href={tier.setupLinkLong} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '15px', background: 'var(--teal-fill)', color: '#fff', borderRadius: '12px', fontWeight: 700, fontSize: '15px', textDecoration: 'none', boxShadow: '0 8px 24px rgba(42,165,160,0.4)', transition: 'all .2s' }}>
                     {c.pricingCta} <ArrowRight size={16} />
                   </Link>
                   <Link href="/contact" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '13px', border: `1px solid ${themeMode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.12)'}`, color: t.body, borderRadius: '12px', fontWeight: 600, fontSize: '14px', textDecoration: 'none', transition: 'all .2s' }}>
-                    Get a free audit first — no obligation
+                    Get a free audit first, no obligation
                   </Link>
                 </div>
                 <div style={{ marginTop: '18px', textAlign: 'center', fontSize: '12px', color: t.muted }}>
@@ -487,7 +489,7 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
               <div style={{ borderRadius: '18px', overflow: 'hidden', border: `1px solid ${t.cardBorder}`, boxShadow: t.cardShadow }}>
                 <div className="spt-cmp-row" style={{ background: t.cmpHeader }}>
                   <div style={{ fontSize: '11px', fontWeight: 700, color: t.muted, textTransform: 'uppercase', letterSpacing: '1px' }}>Feature</div>
-                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#2AA5A0', textTransform: 'uppercase', letterSpacing: '1px', textAlign: 'center' }}>{c.comparisons.usLabel || 'Us'}</div>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: t.eyebrow, textTransform: 'uppercase', letterSpacing: '1px', textAlign: 'center' }}>{c.comparisons.usLabel || 'Us'}</div>
                   <div style={{ fontSize: '11px', fontWeight: 700, color: t.muted, textTransform: 'uppercase', letterSpacing: '1px', textAlign: 'center' }}>{c.comparisons.vsLabel}</div>
                 </div>
                 {c.comparisons.rows.map((row, i) => {
@@ -498,12 +500,12 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
                       <div style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {row.us === true ? <Check size={18} color="#10b981" strokeWidth={2.5} /> :
                          row.us === false ? <X size={18} color="#ef4444" strokeWidth={2.5} /> :
-                         <span style={{ fontSize: '14px', fontWeight: 800, color: '#2AA5A0' }}>${yearTotal}</span>}
+                         <span style={{ fontSize: '14px', fontWeight: 800, color: t.eyebrow }}>${yearTotal}</span>}
                       </div>
                       <div style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {row.them === true ? <Check size={18} color="#10b981" strokeWidth={2.5} /> :
                          row.them === false ? <X size={18} color="#ef4444" strokeWidth={2.5} /> :
-                         <span style={{ fontSize: '13px', fontWeight: 700, color: themeMode === 'light' ? '#dc2626' : '#f87171' }}>{row.them}</span>}
+                         <span style={{ fontSize: '13px', fontWeight: 700, color: themeMode === 'light' ? '#b91c1c' : '#f87171' }}>{row.them}</span>}
                       </div>
                     </div>
                   );
@@ -554,11 +556,29 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
         </section>
       )}
 
+      {/* ══ TIER NAV ══════════════════════════════════════════════════ */}
+      <div style={{ background: t.navBg, borderTop: `1px solid ${t.navBorder}` }}>
+        <div className="spt-tier-nav">
+          {prevTier && (
+            <Link href={`/services/${prevTier.slug}`} className="spt-link-soft" style={{ fontSize: '13px', color: t.muted, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: `1px solid ${t.cardBorder}` }}>
+              ← {prevTier.name}
+            </Link>
+          )}
+          <Link href="/services/compare" style={{ fontSize: '13px', color: t.eyebrow, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: '1px solid rgba(42,165,160,0.3)', fontWeight: 700 }}>
+            Compare All Plans
+          </Link>
+          {nextTier && (
+            <Link href={`/services/${nextTier.slug}`} className="spt-link-soft" style={{ fontSize: '13px', color: t.muted, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: `1px solid ${t.cardBorder}` }}>
+              {nextTier.name} →
+            </Link>
+          )}
+        </div>
+      </div>
       {/* ══ FINAL CTA ═════════════════════════════════════════════════ */}
-      <section style={{ padding: 'clamp(90px,12vw,130px) 20px', background: t.ctaBg, position: 'relative', overflow: 'hidden' }}>
+      <section className="page-end-cta" style={{ background: t.ctaBg }}>
         <div aria-hidden style={{ position: 'absolute', top: '-40%', left: '50%', transform: 'translateX(-50%)', width: '800px', height: '800px', borderRadius: '50%', background: `radial-gradient(circle,${t.orb1} 0%,transparent 60%)`, filter: 'blur(80px)', pointerEvents: 'none' }} />
         <FadeUp>
-          <div style={{ maxWidth: '620px', margin: '0 auto', textAlign: 'center', position: 'relative' }}>
+          <div className="page-end-cta-inner">
             <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: t.eyebrow, marginBottom: '18px' }}>Ready?</div>
             <h2 style={{ fontSize: 'clamp(32px,5.5vw,58px)', fontWeight: 900, color: t.heading, lineHeight: 1.03, letterSpacing: '-1.5px', marginBottom: '18px' }}>
               Let&apos;s Build Something<br />
@@ -567,15 +587,15 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
               </span>
             </h2>
             <p style={{ fontSize: '17px', color: t.body, marginBottom: '40px', lineHeight: 1.7 }}>
-              Get a free audit first. I&apos;ll tell you exactly where AI can help — no pitch, no obligation, within 6 hours.
+              Get a free audit first. I&apos;ll tell you exactly where AI can help. No pitch, no obligation, within 6 hours.
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 36px', background: '#2AA5A0', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', boxShadow: '0 12px 40px rgba(42,165,160,0.45)', transition: 'all .2s' }}>
+              <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 36px', background: 'var(--teal-fill)', color: '#fff', borderRadius: '50px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', boxShadow: '0 12px 40px rgba(42,165,160,0.45)', transition: 'all .2s' }}>
                 Get My Free Audit <ArrowRight size={18} />
               </Link>
               {tier && (
                 <Link href={tier.setupLinkLong} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 26px', border: `1px solid ${themeMode === 'light' ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.2)'}`, color: t.body, borderRadius: '50px', fontWeight: 600, fontSize: '15px', textDecoration: 'none', transition: 'all .2s' }}>
-                  Pay Setup — ${tier.setupFee}
+                  Pay Setup: ${tier.setupFee}
                 </Link>
               )}
             </div>
@@ -588,24 +608,6 @@ export default function ServicePageTemplate({ content: c, tier, theme: themeMode
         </FadeUp>
       </section>
 
-      {/* ══ TIER NAV ══════════════════════════════════════════════════ */}
-      <div style={{ background: t.navBg, borderTop: `1px solid ${t.navBorder}` }}>
-        <div className="spt-tier-nav">
-          {prevTier && (
-            <Link href={`/services/${prevTier.slug}`} className="spt-link-soft" style={{ fontSize: '13px', color: t.muted, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: `1px solid ${t.cardBorder}` }}>
-              ← {prevTier.name}
-            </Link>
-          )}
-          <Link href="/services/compare" style={{ fontSize: '13px', color: '#2AA5A0', textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: '1px solid rgba(42,165,160,0.3)', fontWeight: 700 }}>
-            Compare All Plans
-          </Link>
-          {nextTier && (
-            <Link href={`/services/${nextTier.slug}`} className="spt-link-soft" style={{ fontSize: '13px', color: t.muted, textDecoration: 'none', padding: '9px 18px', borderRadius: '10px', border: `1px solid ${t.cardBorder}` }}>
-              {nextTier.name} →
-            </Link>
-          )}
-        </div>
-      </div>
     </>
   );
 }

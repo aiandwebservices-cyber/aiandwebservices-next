@@ -236,7 +236,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
     }
     if (!LEAD_EVENTS_SECRET) {
-      console.warn('[lead-events/inbound] LEAD_EVENTS_WEBHOOK_SECRET not set — accepting unauthenticated (DEV ONLY)');
+      console.warn('[lead-events/inbound] LEAD_EVENTS_WEBHOOK_SECRET not set: accepting unauthenticated (DEV ONLY)');
     }
 
     let raw: InboundPayload | InboundPayload[];

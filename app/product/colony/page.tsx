@@ -15,11 +15,11 @@ const BREADCRUMB_ITEMS = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Colony — AI Workforce Dashboard | AIandWEBservices',
+  title: 'Colony: AI Workforce Dashboard | AIandWEBservices',
   description:
     'Colony is the live operations dashboard for your AI agents. Watch leads arrive, track every outreach, and see your revenue pipeline move in real time.',
   openGraph: {
-    title: 'Colony — AI Workforce Dashboard',
+    title: 'Colony: AI Workforce Dashboard',
     description:
       'Watch your agents work, track every lead, see revenue move in real time.',
     url: 'https://www.aiandwebservices.com/product/colony',
@@ -57,16 +57,17 @@ export default function ColonyMarketingPage() {
               </h1>
               <p
                 className="text-lg leading-relaxed mb-8"
-                style={{ color: '#94a3b8' }}
+                style={{ color: '#fff' }}
               >
-                Colony is the live operations dashboard we built for ourselves — now available to Revenue Engine and AI-First customers. Watch your agents work, track every lead, see revenue move in real time.
+                Colony is the live operations dashboard we built for ourselves, now available to Revenue Engine and AI-First customers. Watch your agents work, track every lead, see revenue move in real time.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#request-access"
                   className="rounded-xl px-7 py-3.5 font-bold text-white text-sm transition-all"
                   style={{
-                    background: '#2AA5A0',
+                    background: 'var(--teal-fill)',
+                    color: '#fff',
                     boxShadow: '0 6px 22px rgba(42,165,160,.4)',
                   }}
                 >
@@ -78,7 +79,7 @@ export default function ColonyMarketingPage() {
                   rel="noopener noreferrer"
                   className="rounded-xl px-7 py-3.5 font-semibold text-sm transition-all"
                   style={{
-                    color: '#94a3b8',
+                    color: '#fff',
                     border: '1px solid rgba(255,255,255,0.1)',
                   }}
                 >
@@ -116,7 +117,7 @@ export default function ColonyMarketingPage() {
           <h2 className="text-3xl font-black text-white mb-3 lg:text-4xl">
             What you get
           </h2>
-          <p className="text-lg mb-16 max-w-xl" style={{ color: '#64748b' }}>
+          <p className="text-lg mb-16 max-w-xl" style={{ color: '#fff' }}>
             Three views that give you full visibility into your AI-powered operation.
           </p>
           <div className="space-y-24">
@@ -156,8 +157,8 @@ export default function ColonyMarketingPage() {
           <h2 className="text-3xl font-black text-white mb-6 lg:text-4xl">
             Who Colony is for
           </h2>
-          <p className="text-lg leading-relaxed" style={{ color: '#94a3b8' }}>
-            Colony is designed for small businesses with 1 to 20 employees — dental
+          <p className="text-lg leading-relaxed" style={{ color: '#fff' }}>
+            Colony is designed for small businesses with 1 to 20 employees: dental
             offices, insurance agencies, restaurants, law firms, any service business
             where every lead matters and every minute counts.
           </p>
@@ -167,7 +168,7 @@ export default function ColonyMarketingPage() {
       {/* Pricing anchor */}
       <section className="px-6 py-10">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-base" style={{ color: '#64748b' }}>
+          <p className="text-base" style={{ color: '#fff' }}>
             Colony is included with our{' '}
             <span className="font-semibold text-white">
               {COLONY_INCLUDED[0].plan} (${COLONY_INCLUDED[0].monthlyFee}/month)
@@ -195,7 +196,7 @@ export default function ColonyMarketingPage() {
           <h2 className="text-3xl font-black text-white mb-3 lg:text-4xl">
             How it works
           </h2>
-          <p className="text-lg mb-14" style={{ color: '#64748b' }}>
+          <p className="text-lg mb-14" style={{ color: '#fff' }}>
             From zero to a live AI workforce in three steps.
           </p>
           <div className="space-y-10">
@@ -213,7 +214,7 @@ export default function ColonyMarketingPage() {
                 </div>
                 <p
                   className="text-lg leading-relaxed pt-1.5"
-                  style={{ color: '#94a3b8' }}
+                  style={{ color: '#fff' }}
                 >
                   {text}
                 </p>
@@ -253,7 +254,7 @@ export default function ColonyMarketingPage() {
           <h2 className="text-3xl font-black text-white mb-3 lg:text-4xl">
             Request Access
           </h2>
-          <p className="text-base mb-10" style={{ color: '#64748b' }}>
+          <p className="text-base mb-10" style={{ color: '#fff' }}>
             David reviews every request personally. Tell us about your business and
             he will reach out within 24 hours.
           </p>

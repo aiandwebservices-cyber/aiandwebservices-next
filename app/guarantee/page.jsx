@@ -38,7 +38,7 @@ export default function GuaranteePage() {
         <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 800, lineHeight: 1.2, marginBottom: '24px' }}>
           {GUARANTEE.title}
         </h1>
-        <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, marginBottom: '40px' }}>
+        <p style={{ fontSize: '18px', color: '#fff', lineHeight: 1.7, marginBottom: '40px' }}>
           {GUARANTEE.summary}
         </p>
       </section>
@@ -52,15 +52,15 @@ export default function GuaranteePage() {
 
         <div style={{ backgroundColor: 'rgba(42, 165, 160, 0.1)', border: '1px solid rgba(42, 165, 160, 0.3)', borderRadius: '8px', padding: '24px', marginBottom: '24px' }}>
           <p style={{ fontSize: '16px', lineHeight: 1.8, marginBottom: '16px' }}>
-            <strong>{GUARANTEE.countsLead.split(' — ')[0]}</strong> — {GUARANTEE.countsLead.split(' — ')[1]}
+            <strong>{GUARANTEE.countsLead}</strong>
           </p>
-          <ul style={{ fontSize: '15px', lineHeight: 1.8, marginLeft: '20px', color: 'rgba(255,255,255,0.85)' }}>
+          <ul style={{ fontSize: '15px', lineHeight: 1.8, marginLeft: '20px', color: '#fff' }}>
             {GUARANTEE.counts.map((item) => <li key={item}>✓ {item}</li>)}
             {GUARANTEE.doesNotCount.map((item) => <li key={item}>✗ {item}</li>)}
           </ul>
         </div>
 
-        <p style={{ fontSize: '15px', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
+        <p style={{ fontSize: '15px', color: '#fff', lineHeight: 1.7 }}>
           {GUARANTEE.clock}
         </p>
       </section>
@@ -76,12 +76,12 @@ export default function GuaranteePage() {
           <p style={{ fontSize: '16px', fontWeight: 600, marginBottom: '12px' }}>
             {GUARANTEE.hoursTitle}
           </p>
-          <p style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(255,255,255,0.85)' }}>
+          <p style={{ fontSize: '15px', lineHeight: 1.8, color: '#fff' }}>
             {GUARANTEE.hoursBody.split('24 hours a day, 7 days a week')[0]}
             <strong>24 hours a day, 7 days a week</strong>
             {GUARANTEE.hoursBody.split('24 hours a day, 7 days a week')[1]}
           </p>
-          <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.6)', marginTop: '16px', fontStyle: 'italic' }}>
+          <p style={{ fontSize: '14px', color: '#fff', marginTop: '16px', fontStyle: 'italic' }}>
             {GUARANTEE.hoursNote}
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function GuaranteePage() {
           {GUARANTEE.missHeading}
         </h2>
 
-        <p style={{ fontSize: '16px', lineHeight: 1.8, marginBottom: '32px', color: 'rgba(255,255,255,0.85)' }}>
+        <p style={{ fontSize: '16px', lineHeight: 1.8, marginBottom: '32px', color: '#fff' }}>
           {GUARANTEE.missLead.split('Premium Audit')[0]}<strong>Premium Audit</strong>{GUARANTEE.missLead.split('Premium Audit')[1]}
         </p>
 
@@ -102,7 +102,7 @@ export default function GuaranteePage() {
           {/* Standard Audit */}
           <div style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '24px' }}>
             <div style={{ fontSize: '16px', fontWeight: 700, marginBottom: '16px', color: '#999' }}>Standard Audit</div>
-            <ul style={{ fontSize: '14px', lineHeight: 1.8, color: 'rgba(255,255,255,0.75)' }}>
+            <ul style={{ fontSize: '14px', lineHeight: 1.8, color: '#fff' }}>
               {GUARANTEE.standardAudit.map((item) => <li key={item}>✓ {item}</li>)}
             </ul>
           </div>
@@ -113,7 +113,7 @@ export default function GuaranteePage() {
               YOU GET THIS
             </div>
             <div style={{ fontSize: '16px', fontWeight: 700, marginBottom: '16px', marginTop: '8px' }}>Premium Audit Upgrade</div>
-            <ul style={{ fontSize: '14px', lineHeight: 1.8, color: 'rgba(255,255,255,0.85)' }}>
+            <ul style={{ fontSize: '14px', lineHeight: 1.8, color: '#fff' }}>
               {GUARANTEE.premiumAudit.map((item) => item.startsWith('60-minute strategy call')
                 ? <li key={item}>✓ <strong>60-minute strategy call</strong> (instead of 30)</li>
                 : <li key={item}>✓ {item}</li>)}
@@ -121,7 +121,7 @@ export default function GuaranteePage() {
           </div>
         </div>
 
-        <div style={{ backgroundColor: 'rgba(248, 113, 113, 0.1)', border: '1px solid rgba(248, 113, 113, 0.3)', borderRadius: '8px', padding: '20px', fontSize: '14px', lineHeight: 1.7, color: 'rgba(255,255,255,0.8)' }}>
+        <div style={{ backgroundColor: 'rgba(248, 113, 113, 0.1)', border: '1px solid rgba(248, 113, 113, 0.3)', borderRadius: '8px', padding: '20px', fontSize: '14px', lineHeight: 1.7, color: '#fff' }}>
           <p style={{ marginBottom: '0' }}>
             {GUARANTEE.missNote.split('automatically triggered')[0]}<strong>automatically triggered</strong>{GUARANTEE.missNote.split('automatically triggered')[1]}
           </p>
@@ -134,7 +134,7 @@ export default function GuaranteePage() {
           {GUARANTEE.whyHeading}
         </h2>
 
-        <div style={{ fontSize: '16px', lineHeight: 1.8, color: 'rgba(255,255,255,0.85)' }}>
+        <div style={{ fontSize: '16px', lineHeight: 1.8, color: '#fff' }}>
           <p style={{ marginBottom: '20px' }}>
             {GUARANTEE.why[0]}
           </p>
@@ -151,20 +151,19 @@ export default function GuaranteePage() {
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ padding: '60px 20px', maxWidth: '900px', margin: '0 auto', borderTop: '1px solid rgba(255,255,255,0.1)', textAlign: 'center' }}>
+      <section className="page-end-cta" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <div className="page-end-cta-inner">
         <h2 style={{ fontSize: '28px', fontWeight: 700, marginBottom: '24px' }}>
           {GUARANTEE.ctaHeading}
         </h2>
-        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.7)', marginBottom: '32px', lineHeight: 1.7 }}>
+        <p style={{ fontSize: '16px', color: '#fff', marginBottom: '32px', lineHeight: 1.7 }}>
           {GUARANTEE.ctaBody}
         </p>
         <Link href={GUARANTEE.ctaHref} style={{ display: 'inline-block', backgroundColor: '#2AA5A0', color: '#111827', padding: '14px 32px', borderRadius: '6px', fontWeight: 700, fontSize: '16px', textDecoration: 'none', cursor: 'pointer' }}>
           {GUARANTEE.ctaLabel}
         </Link>
+        </div>
       </section>
-
-      {/* ── FOOTER SPACING ── */}
-      <div style={{ height: '40px' }}></div>
     </main>
   );
 }

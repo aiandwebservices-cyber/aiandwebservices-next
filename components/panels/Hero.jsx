@@ -74,7 +74,7 @@ function AIDashboard() {
       <div className="h-dash-header">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%' }}>
           <img src="/logo-final/logoFINAL-graph-transparent.svg" alt="AIandWEB" width="20" height="20" style={{ width:20, height:20, borderRadius:5, flexShrink:0 }} />
-          <span style={{ fontSize: 12, fontWeight: 700, color: 'rgba(255,255,255,.8)', letterSpacing: .3 }}>Your AI — working right now</span>
+          <span style={{ fontSize: 12, fontWeight: 700, color: '#fff', letterSpacing: .3 }}>Your AI, working right now</span>
           <div className="h-dash-pulse" />
         </div>
       </div>
@@ -88,14 +88,14 @@ function AIDashboard() {
         ].map(({ label, val, c }) => (
           <div key={label} className="h-dash-metric">
             <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 24, fontWeight: 800, color: c, lineHeight: 1 }}>{val}</div>
-            <div style={{ fontSize: 9, color: 'rgba(255,255,255,.7)', marginTop: 4, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
+            <div style={{ fontSize: 9, color: '#fff', marginTop: 4, fontWeight: 700, textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
           </div>
         ))}
       </div>
 
       {/* Feed */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <div style={{ fontSize: 9, color: 'rgba(255,255,255,.55)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 2 }}>Recent Activity</div>
+        <div style={{ fontSize: 9, color: '#fff', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 2 }}>Recent Activity</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, height: 'clamp(100px, 14vh, 186px)', overflow: 'hidden' }}>
           <AnimatePresence mode="popLayout">
             {FEED.slice(0, visible).map(({ icon: Icon, label, detail, ago, c }, i) => (
@@ -111,9 +111,9 @@ function AIDashboard() {
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 11, fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>{label}</div>
-                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,.5)', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{detail}</div>
+                  <div style={{ fontSize: 10, color: '#fff', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{detail}</div>
                 </div>
-                <div style={{ fontSize: 9, color: 'rgba(255,255,255,.2)', flexShrink: 0, fontWeight: 600 }}>{ago}</div>
+                <div style={{ fontSize: 9, color: '#fff', flexShrink: 0, fontWeight: 600 }}>{ago}</div>
               </motion.div>
             ))}
           </AnimatePresence>
@@ -129,7 +129,7 @@ export default function Hero() {
   const ease = [0.21, 0.47, 0.32, 0.98];
 
   return (
-    <section className="panel" id="p0" aria-label="AIandWEBservices — AI automation, web development and SEO for small business">
+    <section className="panel" id="p0" aria-label="AIandWEBservices: AI automation, web development and SEO for small business">
       {/* ── Background ── */}
       <div className="h-bg" aria-hidden="true">
         <div className="h-orb h-orb-1" />
@@ -154,7 +154,7 @@ export default function Hero() {
           </h1>
 
           <p className="h-sub">
-            AI chatbots and AI automation for small business — plus a converting website and SEO that ranks. One person. One price.
+            AI chatbots and AI automation for small business, plus a website that converts and SEO that gets you found on Google and in AI answers. One person. One price.
           </p>
 
           <div className="h-ctas">

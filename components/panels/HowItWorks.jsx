@@ -7,12 +7,12 @@ import { Search, PenTool, Globe, Bot, BarChart3, TrendingUp, Clock } from 'lucid
 const CHAT = [
   { from: 'user', text: 'Hi, I need a quote for a new roof' },
   { from: 'bot',  text: "Hey! Happy to help. What's your zip code?" },
-  { from: 'user', text: '33142 — Miami' },
+  { from: 'user', text: '33142, Miami' },
   { from: 'bot',  text: 'Got it. Flat or pitched roof?' },
   { from: 'user', text: 'Pitched, about 2,200 sq ft' },
   { from: 'bot',  text: 'Want to book a free inspection this week?' },
   { from: 'user', text: 'Yes please' },
-  { from: 'book', text: 'Booked — Fri 10am · CRM updated · Owner notified' },
+  { from: 'book', text: 'Booked: Fri 10am · CRM updated · Owner notified' },
 ];
 
 function ChatMockup() {
@@ -41,7 +41,7 @@ function ChatMockup() {
           <div className="hiw-chat-avatar"><Bot size={14} color="#fff" /></div>
           <div>
             <div style={{ fontSize: 11, fontWeight: 700, color: '#111827' }}>Your AI Assistant</div>
-            <div style={{ fontSize: 9, color: '#2AA5A0', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+            <div style={{ fontSize: 9, color: '#19696a', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
               <span className="hiw-chat-dot" />Online 24/7
             </div>
           </div>
@@ -71,17 +71,17 @@ function ChatMockup() {
 
 /* ── Client Dashboard mockup ── */
 const METRICS = [
-  { label: 'Leads today',   value: 47, suffix: '',  color: '#2AA5A0' },
-  { label: 'Response time',  value: 3,  suffix: 's', color: '#60a5fa' },
-  { label: 'Calls booked',  value: 12, suffix: '',  color: '#a78bfa' },
-  { label: 'Open rate',     value: 94, suffix: '%', color: '#34d399' },
+  { label: 'Leads today',   value: 47, suffix: '',  color: '#19696a' },
+  { label: 'Response time',  value: 3,  suffix: 's', color: '#1d4ed8' },
+  { label: 'Calls booked',  value: 12, suffix: '',  color: '#6d28d9' },
+  { label: 'Open rate',     value: 94, suffix: '%', color: '#047857' },
 ];
 
 const DASH_FEED = [
-  { dot: '#34d399', text: 'New lead — Maria S., Miami FL',    time: 'Just now' },
-  { dot: '#60a5fa', text: 'Appointment booked — Thu 2pm',     time: '4m ago'   },
-  { dot: '#2AA5A0', text: 'FAQ answered — pricing inquiry',   time: '11m ago'  },
-  { dot: '#a78bfa', text: 'Lead qualified — roofing estimate',time: '23m ago'  },
+  { dot: '#34d399', text: 'New lead: Maria S., Miami FL',    time: 'Just now' },
+  { dot: '#60a5fa', text: 'Appointment booked: Thu 2pm',     time: '4m ago'   },
+  { dot: '#2AA5A0', text: 'FAQ answered: pricing inquiry',   time: '11m ago'  },
+  { dot: '#a78bfa', text: 'Lead qualified: roofing estimate',time: '23m ago'  },
 ];
 
 function DashCounter({ value, suffix, color }) {
@@ -133,19 +133,19 @@ function ClientDashboard() {
         <div style={{ fontSize: 11, fontWeight: 700, color: '#111827' }}>Client Dashboard</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span className={`hiw-dash-live${pulse ? ' hiw-dash-live-pulse' : ''}`} />
-          <span style={{ fontSize: 9, color: '#2AA5A0', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Live</span>
+          <span style={{ fontSize: 9, color: '#19696a', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Live</span>
         </div>
       </div>
       <div className="hiw-dash-metrics">
         {METRICS.map(m => (
           <div key={m.label} className="hiw-dash-metric">
             <DashCounter value={m.value} suffix={m.suffix} color={m.color} />
-            <div style={{ fontSize: 9, color: '#9ca3af', marginTop: 3, fontWeight: 600, textTransform: 'uppercase', letterSpacing: .5 }}>{m.label}</div>
+            <div style={{ fontSize: 9, color: '#111827', marginTop: 3, fontWeight: 600, textTransform: 'uppercase', letterSpacing: .5 }}>{m.label}</div>
           </div>
         ))}
       </div>
-      <div className="hiw-dash-feed">
-        <div style={{ fontSize: 9, color: '#9ca3af', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 8 }}>Recent Activity</div>
+      <div className="hiw-dash-feed" tabIndex={0} aria-label="Live activity feed">
+        <div style={{ fontSize: 9, color: '#111827', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 8 }}>Recent Activity</div>
         <AnimatePresence mode="popLayout">
           {visibleFeed.map((item, i) => (
             <motion.div
@@ -157,8 +157,8 @@ function ClientDashboard() {
               transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
             >
               <div style={{ width: 6, height: 6, borderRadius: '50%', background: item.dot, flexShrink: 0 }} />
-              <span style={{ flex: 1, fontSize: 11, color: '#374151', lineHeight: 1.3 }}>{item.text}</span>
-              <span style={{ fontSize: 10, color: '#9ca3af', flexShrink: 0 }}>{item.time}</span>
+              <span style={{ flex: 1, fontSize: 11, color: '#111827', lineHeight: 1.3 }}>{item.text}</span>
+              <span style={{ fontSize: 10, color: '#111827', flexShrink: 0 }}>{item.time}</span>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -171,7 +171,7 @@ function ClientDashboard() {
 const STEPS = [
   {
     num: '01', icon: Search, title: 'Free Audit',
-    body: '30-minute call. I analyse your business, competitors, and gaps. You get a clear plan — no pitch.',
+    body: '30-minute call. I analyse your business, competitors, and gaps. You get a clear plan. No pitch.',
     time: 'Day 1', accent: '#2AA5A0',
   },
   {
@@ -186,7 +186,7 @@ const STEPS = [
   },
   {
     num: '04', icon: Bot, title: 'AI Setup',
-    body: 'Your AI assistant is trained on your business — pricing, services, FAQs. It captures leads and books calls 24/7.',
+    body: 'Your AI assistant is trained on your business: pricing, services, FAQs. It captures leads and books calls 24/7.',
     time: 'Days 10–12', accent: '#f59e0b',
   },
   {
@@ -208,7 +208,7 @@ export default function HowItWorks() {
   const ease = [0.21, 0.47, 0.32, 0.98];
 
   return (
-    <section className="panel" id="p2" aria-label="How AIandWEBservices works — six steps from audit to live">
+    <section className="panel" id="p2" aria-label="How AIandWEBservices works, six steps from audit to live">
       {/* ── Background — matches FAQ panel exactly ── */}
       <div className="hiw-bg">
         <div className="hiw-orb hiw-orb-1" />
@@ -318,7 +318,7 @@ export default function HowItWorks() {
         .hiw-eyebrow { font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2AA5A0;margin-bottom:10px; }
         .hiw-h2 { font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,5vw,46px);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-1px;margin-bottom:8px; }
         .hiw-h2-accent { color:#2AA5A0; }
-        .hiw-sub { font-size:14px;color:rgba(255,255,255,0.78);max-width:440px;margin:0 auto 10px;line-height:1.6; }
+        .hiw-sub { font-size:14px;color:#fff;max-width:440px;margin:0 auto 10px;line-height:1.6; }
 
         /* ── Steps 3×2 grid (centered) ── */
         .hiw-steps {
@@ -361,7 +361,7 @@ export default function HowItWorks() {
           margin-bottom:6px;line-height:1.2;position:relative;
         }
         .hiw-card-text {
-          font-size:12px;color:#6b7280;line-height:1.7;position:relative;margin:0;
+          font-size:12px;color:#111827;line-height:1.7;position:relative;margin:0;
         }
 
         /* ── Graphics row ── */
@@ -372,7 +372,7 @@ export default function HowItWorks() {
         .hiw-graphic-col { display:flex;flex-direction:column;gap:10px; }
         .hiw-graphic-label {
           font-size:10px;font-weight:800;letter-spacing:2px;
-          text-transform:uppercase;color:#2AA5A0;text-align:center;
+          text-transform:uppercase;color:#19696a;text-align:center;
         }
 
         /* ── Dashboard mockup ── */
@@ -441,10 +441,10 @@ export default function HowItWorks() {
           font-size:12px;line-height:1.5;
         }
         .hiw-bubble-user {
-          background:#2AA5A0;color:#fff;border-bottom-right-radius:4px;
+          background:var(--teal-fill);color:#fff;border-bottom-right-radius:4px;
         }
         .hiw-bubble-bot {
-          background:#f3f4f6;color:#374151;border-bottom-left-radius:4px;
+          background:#f3f4f6;color:#111827;border-bottom-left-radius:4px;
         }
         .hiw-msg-book {
           width:100%;
@@ -452,7 +452,7 @@ export default function HowItWorks() {
         .hiw-msg-book .hiw-msg-book {
           background:rgba(42,165,160,.08);border:1px solid rgba(42,165,160,.2);
           border-radius:10px;padding:8px 12px;
-          font-size:11px;color:#2AA5A0;font-weight:600;width:100%;
+          font-size:11px;color:#19696a;font-weight:600;width:100%;
         }
 
         /* ── CTA ── */
@@ -465,7 +465,7 @@ export default function HowItWorks() {
           transition:all .3s cubic-bezier(.21,.47,.32,.98);
         }
         .hiw-cta:hover { transform:translateY(-3px);box-shadow:0 16px 44px rgba(42,165,160,.5); }
-        .hiw-cta-note { font-size:12px;color:#9ca3af;margin-top:10px;font-weight:500; }
+        .hiw-cta-note { font-size:12px;color:#111827;margin-top:10px;font-weight:500; }
 
         /* ── Responsive ── */
         @media (max-width:768px) {

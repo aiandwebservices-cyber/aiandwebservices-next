@@ -96,7 +96,7 @@ export function BotCostDayCard() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: 'clamp(11px, 1vw, 14px)', color: 'rgba(255,255,255,.3)' }}>Avg cost / run</span>
           <span style={{ fontSize: 'clamp(11px, 1vw, 14px)', fontWeight: 700, color: 'rgba(255,255,255,.6)' }}>
-            {avgCostPerRun !== null ? `$${avgCostPerRun.toFixed(4)}` : '—'}
+            {avgCostPerRun !== null ? `$${avgCostPerRun.toFixed(4)}` : 'n/a'}
           </span>
         </div>
         {topBot && (

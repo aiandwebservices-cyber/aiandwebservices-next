@@ -1,4 +1,5 @@
-import { SCHEMA_FAQS as HOME_FAQS } from '@/lib/homepage-faq';
+import { HOMEPAGE_FAQS as HOME_FAQS } from '@/lib/homepage-faq';
+import { getService, listServices } from '@/lib/agent/facts';
 
 const PRICE_VALID_UNTIL = `${new Date().getFullYear() + 1}-12-31`;
 
@@ -29,7 +30,7 @@ const ORG = {
   },
   founder: { '@type': 'Person', name: 'David Pulis', jobTitle: 'Founder & AI Systems Specialist' },
   description:
-    'AIandWEBservices designs custom AI chatbots, AI automation, websites, and SEO for small business — built personally by David Pulis.',
+    'AIandWEBservices builds custom AI chatbots, AI automation, websites, and SEO, AEO and GEO for small businesses. David Pulis does the work himself.',
   keywords: [
     'ai chatbot for small business',
     'custom ai chatbot',
@@ -140,125 +141,54 @@ export function LocalBusinessSchema() {
   );
 }
 
-// ─── 3. Service schemas — one per pricing tier, homepage ──────────────────────
+// ─── 3. Service schemas — one per service, homepage ───────────────────────────
+// Names, summaries and prices come from the same modules the service pages render.
 
-const SERVICES = [
-  {
-    name: 'AI Automation Starter',
-    description:
-      'A custom AI automation and smart assistant system trained on your business. Handles enquiries, qualifies leads, books calls, and answers FAQs — 24/7, without you.',
-    url: 'https://www.aiandwebservices.com/services/compare',
-    offers: { price: '99', priceCurrency: 'USD', priceSpecification: '$99 one-time setup, then $99/month' },
-    keywords: [
-      'ai chatbot for small business',
-      'custom ai chatbot',
-      'lead capture chatbot',
-      'ai answering service',
-      'ai assistant for business',
-      'chatbot setup service',
-      '24/7 chatbot',
-    ],
-  },
-  {
-    name: 'Presence Package',
-    description:
-      'Professional website, local SEO, Google Business Profile optimisation, and a basic AI inquiry assistant. The foundation every small business needs to get found online.',
-    url: 'https://www.aiandwebservices.com/#pricing',
-    offers: { price: '99', priceCurrency: 'USD', priceSpecification: '$99/month + $49 one-time setup' },
-    keywords: [
-      'small business website design',
-      'lead generation website',
-      'local seo for small business',
-      'google business profile optimization',
-      'small business presence package',
-    ],
-  },
-  {
-    name: 'Growth Package',
-    description:
-      'AI automation, email marketing, SEO content, and a conversion-optimised landing page. For established businesses ready to generate consistent leads.',
-    url: 'https://www.aiandwebservices.com/#pricing',
-    offers: { price: '179', priceCurrency: 'USD', priceSpecification: '$179/month + $79 one-time setup' },
-    keywords: [
-      'ai automation for small business',
-      'email marketing automation',
-      'seo content service',
-      'landing page conversion optimization',
-      'lead generation small business',
-    ],
-  },
-  {
-    name: 'Revenue Engine Package',
-    description:
-      'Full sales funnel, workflow automation, paid ads setup, and AI-powered CRM integration. For businesses serious about scaling revenue without scaling headcount.',
-    url: 'https://www.aiandwebservices.com/#pricing',
-    offers: { price: '249', priceCurrency: 'USD', priceSpecification: '$249/month + $149 one-time setup' },
-    keywords: [
-      'sales funnel design',
-      'ai workflow automation',
-      'paid ads setup',
-      'ai crm integration',
-      'business automation services',
-      'revenue automation',
-    ],
-  },
-  {
-    name: 'AI-First Package',
-    description:
-      'Advanced AI automation pipelines, voice AI, knowledge-base-trained AI assistant, and social media AI scheduling. Replace manual work with AI at scale.',
-    url: 'https://www.aiandwebservices.com/#pricing',
-    offers: { price: '499', priceCurrency: 'USD', priceSpecification: '$499/month + $299 one-time setup' },
-    keywords: [
-      'voice ai for business',
-      'voice ai answering service',
-      'custom ai agent',
-      'knowledge base ai assistant',
-      'social media ai automation',
-      'enterprise ai automation',
-    ],
-  },
-  {
-    name: 'A La Carte Services',
-    description:
-      'Pick exactly what you need — AI chatbot build, landing page, CRM setup, sales funnel, Voice AI, or advisory calls. Custom quote, no lock-in, no subscription required.',
-    url: 'https://www.aiandwebservices.com/services/consulting',
-    offers: { price: '0', priceCurrency: 'USD', priceSpecification: 'Custom quote — project-based pricing' },
-    keywords: [
-      'ai consulting',
-      'ai strategy consultant',
-      'custom chatbot build',
-      'crm setup service',
-      'project based ai work',
-    ],
-  },
-];
+function serviceOffer(svc) {
+  if (svc.monthly_fee != null) {
+    return {
+      '@type': 'Offer',
+      price: String(svc.monthly_fee),
+      priceCurrency: 'USD',
+      description: `$${svc.monthly_fee}/month + $${svc.setup_fee} one-time setup`,
+    };
+  }
+  if (svc.starting_price != null) {
+    return {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: svc.starting_price, priceCurrency: 'USD' },
+      description: `Starting at $${svc.starting_price}`,
+    };
+  }
+  return undefined;
+}
 
 export function HomepageServiceSchema() {
+  const { services } = listServices();
   return (
     <SchemaScript
       data={{
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'AIandWEBservices — Packages & Services',
-        url: 'https://www.aiandwebservices.com/#pricing',
-        itemListElement: SERVICES.map((svc, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          item: {
-            '@type': 'Service',
-            name: svc.name,
-            description: svc.description,
-            url: svc.url,
-            provider: { '@id': 'https://www.aiandwebservices.com/#organization' },
-            ...(svc.keywords && svc.keywords.length > 0 ? { keywords: svc.keywords } : {}),
-            offers: {
-              '@type': 'Offer',
-              price: svc.offers.price,
-              priceCurrency: svc.offers.priceCurrency,
-              description: svc.offers.priceSpecification,
+        name: 'AIandWEBservices packages and services',
+        url: 'https://www.aiandwebservices.com/#services',
+        itemListElement: services.map((svc, i) => {
+          const offers = serviceOffer(svc);
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'Service',
+              name: svc.name,
+              description: svc.summary,
+              url: svc.url,
+              provider: { '@id': 'https://www.aiandwebservices.com/#organization' },
+              areaServed: { '@type': 'Country', name: 'United States' },
+              ...(offers ? { offers } : {}),
             },
-          },
-        })),
+          };
+        }),
       }}
     />
   );
@@ -316,7 +246,7 @@ export function BlogPostingSchema({ post, slug }) {
   );
 }
 
-// ─── 6. WebSite schema — sitelinks searchbox ──────────────────────────────────
+// ─── 6. WebSite schema ──────────────────────────────────
 
 export function WebSiteSchema() {
   return (
@@ -327,14 +257,7 @@ export function WebSiteSchema() {
         '@id': 'https://www.aiandwebservices.com/#website',
         url: 'https://www.aiandwebservices.com',
         name: 'AIandWEBservices',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://www.aiandwebservices.com/blog?q={search_term_string}',
-          },
-          'query-input': 'required name=search_term_string',
-        },
+        publisher: { '@id': 'https://www.aiandwebservices.com/#organization' },
       }}
     />
   );
@@ -391,14 +314,17 @@ export function ServicePageSchema({ tier }) {
   const monthly = Number(tier.monthlyFee) || 0;
   const setup = Number(tier.setupFee) || 0;
   const keywords = TIER_KEYWORDS[tier.slug];
+  const page = getService(tier.slug);
+  const faq = Array.isArray(page.faq) ? page.faq : [];
   return (
+    <>
     <SchemaScript
       data={{
         '@context': 'https://schema.org',
         '@type': 'Service',
         '@id': `https://www.aiandwebservices.com/services/${tier.slug}/#service`,
         name: tier.name,
-        description: tier.tagline,
+        description: typeof page.summary === 'string' ? page.summary : tier.tagline,
         url: `https://www.aiandwebservices.com/services/${tier.slug}`,
         provider: {
           '@id': 'https://www.aiandwebservices.com/#organization',
@@ -416,11 +342,25 @@ export function ServicePageSchema({ tier }) {
           priceValidUntil: PRICE_VALID_UNTIL,
           description: monthly > 0
             ? `$${monthly}/month${setup > 0 ? ` + $${setup} setup` : ''}`
-            : 'Custom quote — project-based pricing',
+            : 'Custom quote, project-based pricing',
           availability: 'https://schema.org/InStock',
         },
       }}
     />
+    {faq.length > 0 && (
+      <SchemaScript
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }}
+      />
+    )}
+    </>
   );
 }
 

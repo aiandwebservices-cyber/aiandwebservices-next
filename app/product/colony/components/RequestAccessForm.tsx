@@ -125,7 +125,7 @@ export default function RequestAccessForm() {
         : 'border border-white/10 bg-white/5 hover:border-white/20 focus:ring-[#2AA5A0]/50',
     ].join(' ')
 
-  const lbl = 'block text-sm font-medium mb-1.5' + ' ' + 'text-[#cbd5e1]'
+  const lbl = 'block text-sm font-medium mb-1.5' + ' ' + 'text-white'
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -252,8 +252,9 @@ export default function RequestAccessForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className={lbl}>Business type</label>
+          <label htmlFor="ra-business-type" className={lbl}>Business type</label>
           <select
+            id="ra-business-type"
             className={inp('businessType')}
             value={form.businessType}
             onChange={field('businessType')}
@@ -268,8 +269,9 @@ export default function RequestAccessForm() {
           </select>
         </div>
         <div>
-          <label className={lbl}>Business size</label>
+          <label htmlFor="ra-business-size" className={lbl}>Business size</label>
           <select
+            id="ra-business-size"
             className={inp('businessSize')}
             value={form.businessSize}
             onChange={field('businessSize')}
@@ -284,8 +286,9 @@ export default function RequestAccessForm() {
       </div>
 
       <div>
-        <label className={lbl}>Current monthly marketing spend</label>
+        <label htmlFor="ra-marketing-spend" className={lbl}>Current monthly marketing spend</label>
         <select
+          id="ra-marketing-spend"
           className={inp('monthlyMarketingSpend')}
           value={form.monthlyMarketingSpend}
           onChange={field('monthlyMarketingSpend')}
@@ -314,14 +317,14 @@ export default function RequestAccessForm() {
         disabled={submitting}
         className="w-full rounded-xl py-4 text-base font-bold text-white transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
-          background: '#2AA5A0',
+          background: 'var(--teal-fill)',
           boxShadow: submitting ? 'none' : '0 6px 22px rgba(42,165,160,.4)',
         }}
       >
         {submitting ? 'Sending...' : 'Request Access'}
       </button>
 
-      <p className="text-center text-xs" style={{ color: '#475569' }}>
+      <p className="text-center text-xs" style={{ color: '#fff' }}>
         David reviews every request personally. You will hear back within 24 hours.
       </p>
     </form>

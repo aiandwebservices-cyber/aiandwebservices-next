@@ -85,7 +85,7 @@ export function CostPerLeadCard() {
             )}
             {!hasRealCost && status === 'ok' && (
               <div style={{ fontSize: 9, color: 'rgba(245,158,11,.6)', marginTop: 2, lineHeight: 1.4 }}>
-                ⚠ No cost_usd in bot_runs yet — external API costs not tracked
+                ⚠ No cost_usd in bot_runs yet: external API costs not tracked
               </div>
             )}
           </div>
